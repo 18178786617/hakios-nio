@@ -51,6 +51,8 @@
   `kern.hakios.brightness` sysctl（0..1000 permille），固件已配置的面板/DSC 不动。
 - `devices/nio/drivers/input/hakios.nio_keys.c`：按 HakiOS 10S 的 PM8150 观察者通道读取方式实现
   电源/音量键（PON.0 电源、GPIO6.0 音量加、PON.1 音量减），`buttons=1` 门控；GPIO14 助手键待接。
+- `devices/nio/drivers/power/hakios.nio_{board,cpufreq,thermal}.c`：同 SoC 复用 thyme 的
+  `board_<block>=` 地址覆盖、EPSS/RPMh 调频与 TSENS 温控（禁用 thyme 专属温度 trip，走 SM8250 通用限值）。
 - `devices/nio/ram.args`：与 `nio_defconfig` 对齐的 RAM 启动参数。
 - `drivers/core/hakios.stubs.c`：两处条件扩展（`!defined(HAKIOS_NIO_TOUCH)` /
   `!defined(HAKIOS_NIO_KEYS)`），使 NIO 驱动接入公共 input core 的 hook。

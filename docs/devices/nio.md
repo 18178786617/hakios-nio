@@ -18,7 +18,7 @@
 | display | partly | Tianma 1080x2520 DSI video-mode + DSC LCD, 60/90 Hz; inherited GOP framebuffer at 0x9c000000; PM8150L WLED5 brightness sysctl written, not yet run on hardware |
 | touch | partly | Novatek NT36672C on qupv3_se13 SPI @0xa94000, MODE_0, reset GPIO50, IRQ GPIO24; NT36672C protocol + TLMM GPIO bit-bang transport (SE13 GPIO36-39, dual TLMM base probe) written, not yet run on hardware |
 | buttons | partly | Power and Vol- on PM8150 PON, Vol+ on PM8150 GPIO6 (same topology as thyme); hakios.nio_keys.c written, not yet run on hardware |
-| cpu | partly | SM8250-AC (msm-id 0x164), 8 cores at 0,0x100..0x700; same SoC layer as thyme, not run under HakiOS |
+| cpu | partly | SM8250-AC (msm-id 0x164), 8 cores at 0,0x100..0x700; EPSS/RPMh cpufreq driver reused from thyme (same SoC), not yet run on hardware |
 | gpu | partly | Adreno 650, same GPU generation as thyme; thyme A650 path needs NIO zap/firmware validation |
 | battery | partly | PM8150B fuel gauge and PM8150 PON; HakiOS battery/charging not yet run on nio |
 | storage | partly | UFS host @0x1d84000 on LUN4 (sde), 4096-byte logical blocks, A/B slots; 6 LUN layout needs dual-boot design |
@@ -30,7 +30,7 @@
 | bluetooth | no | not ported |
 | cellular | no | modem and telephony path not implemented |
 | network | no | depends on Wi-Fi/cellular bring-up |
-| thermal | partly | 27 TSENS inputs on SM8250; same SoC path as thyme, not run on nio |
+| thermal | partly | 27 TSENS inputs on SM8250; thermal governor reused from thyme with generic SM8250 limits (thyme-specific trips disabled), not yet run on hardware |
 | usb | no | dwc3 gadget/USB-C path not ported |
 | sensors | no | Moto CapSense / VL53L1 / SLPI sensor map not ported |
 

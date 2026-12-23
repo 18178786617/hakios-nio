@@ -391,14 +391,14 @@ Layers: **K** the kernel, **L** the loader, **U** user space (through `sysctl ke
 
 | Argument | Layer | Read by | Configuration | Set by |
 |---|---|---|---|---|
-| `cpufreq` | K | `hakios.cpufreq.c`, `hakios.thyme_cpufreq.c` | `CONFIG_CPUFREQ` |  |
-| `cpufreq_dvfs` | K | `hakios.thyme_cpufreq.c` | `CONFIG_CPUFREQ_DVFS` |  |
-| `cpufreq_startup` | K | `hakios.thyme_cpufreq.c` | `CONFIG_CPUFREQ_STARTUP` |  |
-| `cpuload` | K | `hakios.cpufreq.c`, `hakios.thyme_cpufreq.c` | `CONFIG_CPULOAD` |  |
-| `ddr` | K | `hakios.cpufreq.c`, `hakios.thyme_cpufreq.c` | `CONFIG_DDR` |  |
-| `ddr_rest` | K | `hakios.cpufreq.c`, `hakios.thyme_cpufreq.c` | `CONFIG_DDR_REST` |  |
-| `ddr_vote` | K | `hakios.cpufreq.c`, `hakios.thyme_cpufreq.c` | `CONFIG_DDR_VOTE` |  |
-| `membench` | K | `hakios.cpufreq.c`, `hakios.thyme_cpufreq.c` | `CONFIG_MEMBENCH` |  |
+| `cpufreq` | K | `hakios.cpufreq.c`, `hakios.nio_cpufreq.c`, `hakios.thyme_cpufreq.c` | `CONFIG_CPUFREQ` |  |
+| `cpufreq_dvfs` | K | `hakios.nio_cpufreq.c`, `hakios.thyme_cpufreq.c` | `CONFIG_CPUFREQ_DVFS` |  |
+| `cpufreq_startup` | K | `hakios.nio_cpufreq.c`, `hakios.thyme_cpufreq.c` | `CONFIG_CPUFREQ_STARTUP` |  |
+| `cpuload` | K | `hakios.cpufreq.c`, `hakios.nio_cpufreq.c`, `hakios.thyme_cpufreq.c` | `CONFIG_CPULOAD` |  |
+| `ddr` | K | `hakios.cpufreq.c`, `hakios.nio_cpufreq.c`, `hakios.thyme_cpufreq.c` | `CONFIG_DDR` |  |
+| `ddr_rest` | K | `hakios.cpufreq.c`, `hakios.nio_cpufreq.c`, `hakios.thyme_cpufreq.c` | `CONFIG_DDR_REST` |  |
+| `ddr_vote` | K | `hakios.cpufreq.c`, `hakios.nio_cpufreq.c`, `hakios.thyme_cpufreq.c` | `CONFIG_DDR_VOTE` |  |
+| `membench` | K | `hakios.cpufreq.c`, `hakios.nio_cpufreq.c`, `hakios.thyme_cpufreq.c` | `CONFIG_MEMBENCH` |  |
 | `pmic` | K | `hakios.pmic.c` | `CONFIG_PMIC` |  |
 | `pmic_charge` | K | `hakios.pmic.c` | `CONFIG_PMIC_CHARGE` |  |
 | `pmic_charger` | K | `hakios.pmic.c` | `CONFIG_PMIC_CHARGER` |  |
@@ -406,15 +406,15 @@ Layers: **K** the kernel, **L** the loader, **U** user space (through `sysctl ke
 | `pmic_list` | K | `hakios.pmic.c` | `CONFIG_PMIC_LIST` |  |
 | `pmic_modem_pon` | K | `hakios.pmic.c` | `CONFIG_PMIC_MODEM_PON` |  |
 | `pmic_modem_pon_sid` | K | `hakios.pmic.c` | `CONFIG_PMIC_MODEM_PON_SID` |  |
-| `power_trace` | K | `hakios.thyme_thermal.c` | `CONFIG_POWER_TRACE` |  |
+| `power_trace` | K | `hakios.nio_thermal.c`, `hakios.thyme_thermal.c` | `CONFIG_POWER_TRACE` |  |
 | `soc_smem_size` | K | `hakios.socinfo.c` | `CONFIG_SOC_SMEM_SIZE` |  |
 | `socinfo` | K | `hakios.socinfo.c` | `CONFIG_SOCINFO` |  |
-| `thermal` | K | `hakios.thermal.c`, `hakios.thyme_thermal.c` | `CONFIG_THERMAL` |  |
-| `thermal_battery_stop` | K | `hakios.thyme_thermal.c` | `CONFIG_THERMAL_BATTERY_STOP` |  |
+| `thermal` | K | `hakios.nio_thermal.c`, `hakios.thermal.c`, `hakios.thyme_thermal.c` | `CONFIG_THERMAL` |  |
+| `thermal_battery_stop` | K | `hakios.nio_thermal.c`, `hakios.thyme_thermal.c` | `CONFIG_THERMAL_BATTERY_STOP` |  |
 | `thermal_log` | K | `hakios.thermal.c` | `CONFIG_THERMAL_LOG` |  |
 | `thermal_poll` | K | `hakios.thermal.c` | `CONFIG_THERMAL_POLL` |  |
-| `thermal_rise_stop` | K | `hakios.thyme_thermal.c` | `CONFIG_THERMAL_RISE_STOP` |  |
-| `thermal_stop` | K | `hakios.thermal.c`, `hakios.thyme_thermal.c` | `CONFIG_THERMAL_STOP` |  |
+| `thermal_rise_stop` | K | `hakios.nio_thermal.c`, `hakios.thyme_thermal.c` | `CONFIG_THERMAL_RISE_STOP` |  |
+| `thermal_stop` | K | `hakios.nio_thermal.c`, `hakios.thermal.c`, `hakios.thyme_thermal.c` | `CONFIG_THERMAL_STOP` |  |
 | `thermal_tm0` | K | `hakios.thermal.c` | `CONFIG_THERMAL_TM0` |  |
 | `thermal_tm1` | K | `hakios.thermal.c` | `CONFIG_THERMAL_TM1` |  |
 

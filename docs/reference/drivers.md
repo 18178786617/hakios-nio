@@ -119,6 +119,12 @@ Every driver the kernel can be built with. `CONFIG_HAKIOS_<NAME>=y` in a defconf
 | **`HAKIOS_NIO_TOUCH`**<br>Novatek NT36672C on the MOTO Edge S qupv3_se13 SPI host @0xa94000 (9.6 MHz MODE_0, reset GPIO50, IRQ GPIO24 edge, touchscreen=1), with the SE13 lines driven as TLMM GPIOs by hakios.nio_spi.c. | `hakios.nio_touch.c`<br>`hakios.nio_spi.c` |  | `touchscreen=` | built | built | built | |
 | **`HAKIOS_NIO_KEYS`**<br>PM8150 PON power/volume-down and PM8150 GPIO6 volume-up on nio (buttons=1), using the same observer-channel read as thyme. | `hakios.nio_keys.c` |  | `buttons=` | built | built | built | |
 
+## power (devices\nio)
+
+| Driver | Files | Requires | Boot arguments | nio | qemu | thyme | |
+|---|---|---|---|---|---|---|
+| **`HAKIOS_NIO_POWER`**<br>SM8250 board_<block>= boot-arg overrides, EPSS/RPMh CPU frequency control and TSENS thermal governors on nio (cpufreq=1, thermal=1) | `hakios.nio_board.c`<br>`hakios.nio_cpufreq.c`<br>`hakios.nio_thermal.c` |  | `cpufreq=`, `cpufreq_dvfs=`, `cpufreq_startup=`, `cpuload=`, `ddr=`, `ddr_rest=`, `ddr_vote=`, `membench=` and 5 more | built | built | built | |
+
 ## audio (devices\thyme)
 
 | Driver | Files | Requires | Boot arguments | nio | qemu | thyme | |

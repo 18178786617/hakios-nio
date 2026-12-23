@@ -26,7 +26,7 @@ Physical reference: `XT2125-4`, `nio_retcn`, Android 12 `S1RN32.55-16-13`, 8 GB 
 
 | Subsystem | thyme (Mi 10S) | nio (MOTO Edge S) | Porting action |
 |---|---|---|---|
-| SoC / CPU | SM8250-AC, `0x164`, 8 cores | identical | `soc/` layer copied unchanged; `bootcpu=7 cpus=7` |
+| SoC / CPU | SM8250-AC, `0x164`, 8 cores | identical | `soc/` layer copied unchanged; `bootcpu=7 cpus=7`; `drivers/power/hakios.nio_{board,cpufreq,thermal}.c` reused from thyme's SM8250 EPSS/TSENS paths |
 | GPU | Adreno 650 (`0x06050002`) | identical | `THYME_ADRENO` is the closest base; validate NIO zap/firmware before enabling |
 | Display | 1080×2340 OLED, DSI command mode, DCS `0x51`, 89 Hz TE | **1080×2520 Tianma LCD**, `mipi_mot_vid_tm_1080x2520_670`, DSI video mode + DSC, 60/90 Hz, inherited GOP FB `0x9c000000` (36.5 MB), PM8150L WLED5 backlight | `THYME_DISPLAY` (DCS 0x51 command-mode) does **not** apply; `hakios.nio_display.c` provides the same `kern.hakios.brightness` sysctl via WLED5 SPMI (12-bit, CABC 1) |
 | Touch | FocalTech FTS521, I2C, GPIO36/37 SDA/SCL, reset38, IRQ39, 1079×2339 | **Novatek NT36672C, qupv3_se13 SPI @0xa94000, 9.6 MHz MODE_0, reset GPIO50, IRQ GPIO24 edge, 1080×2520**, `EVENT_BUF_ADDR=0x22D00` | `hakios.nio_touch.c` (NT36672C protocol/report) + `hakios.nio_spi.c` (SE13 GPIO36-39 bit-bang transport, dual TLMM base probe); IRQ24 backend pending, 10 ms polling for now |

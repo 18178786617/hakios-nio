@@ -1,0 +1,8 @@
+# drivers/power/conf: SM8250 board address overrides, CPU clocks and thermal policy for nio.
+
+driver NIO_POWER
+	file    bsd/dev/hakios.nio_board.c
+	file    bsd/dev/hakios.nio_cpufreq.c
+	file    bsd/dev/hakios.nio_thermal.c
+	help    SM8250 board_<block>= boot-arg overrides, EPSS/RPMh CPU frequency
+	help    control and TSENS thermal governors on nio (cpufreq=1, thermal=1)
