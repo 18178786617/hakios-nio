@@ -27,7 +27,7 @@ Physical reference: `XT2125-4`, `nio_retcn`, Android 12 `S1RN32.55-16-13`, 8 GB 
 | SoC / CPU | SM8250-AC, `0x164`, 8 cores | identical | `soc/` layer copied unchanged; `bootcpu=7 cpus=7` |
 | GPU | Adreno 650 (`0x06050002`) | identical | `THYME_ADRENO` is the closest base; validate NIO zap/firmware before enabling |
 | Display | 1080×2340 OLED, DSI command mode, DCS `0x51`, 89 Hz TE | **1080×2520 Tianma LCD**, `mipi_mot_vid_tm_1080x2520_670`, DSI video mode + DSC, 60/90 Hz, inherited GOP FB `0x9c000000` (36.5 MB) | `THYME_DISPLAY` (DCS 0x51 command-mode) does **not** apply; start from inherited GOP framebuffer, then add NIO brightness path |
-| Touch | FocalTech FTS521, I2C, GPIO36/37 SDA/SCL, reset38, IRQ39, 1079×2339 | **Novatek NT36672C, qupv3_se13 SPI @0xa94000, 9.6 MHz MODE_0, reset GPIO50, IRQ GPIO24 edge, 1080×2520**, `EVENT_BUF_ADDR=0x22D00` | `drivers/input/hakios.nio_touch.c` implements the NT36672C protocol/report layer; Geni SPI host transport still needed (biggest single item) |
+| Touch | FocalTech FTS521, I2C, GPIO36/37 SDA/SCL, reset38, IRQ39, 1079×2339 | **Novatek NT36672C, qupv3_se13 SPI @0xa94000, 9.6 MHz MODE_0, reset GPIO50, IRQ GPIO24 edge, 1080×2520**, `EVENT_BUF_ADDR=0x22D00` | `hakios.nio_touch.c` (NT36672C protocol/report) + `hakios.nio_spi.c` (SE13 GPIO36-39 bit-bang transport, dual TLMM base probe); IRQ24 backend pending, 10 ms polling for now |
 | Buttons | PM8150 PON + PM8150 GPIO6 | PM8150 PON (Power/Vol-) + TLMM GPIO keys (Vol+/assist) | PON path reusable; GPIO mapping must come from nio's dtbo fragment 56/57 |
 | UFS / storage | UFS @0x1d84000, `boot_b` + `darwin` | UFS @0x1d84000, **6 LUN, userdata on LUN4 (`sde`, 4096 B/LBA)**, A/B slots | SoC UFS driver shared; dual-boot layout needs a nio-specific design |
 | Wi-Fi / BT | QCA6390 PCIe/MHI + H4 | QCA6390 expected; firmware pairing unverified | reuse `THYME_WIFI` only after pulling NIO's own `fw-wifi/` |
@@ -53,7 +53,7 @@ Physical reference: `XT2125-4`, `nio_retcn`, Android 12 `S1RN32.55-16-13`, 8 GB 
 1. `tools/hakios-device.py check nio` and `tools/hakios-config.py defconfig nio_defconfig` — static gates.
 2. Minimal RAM boot with `CONFIG_FIRMWARE="none"` to `launchd` and back to Android, using a
    nio UEFI platform (Mu-Silicium). UEFI GOP provides the first framebuffer.
-3. Geni SPI host at `0xa94000` → NT36672C chip-ID handshake (`0C ?? ?? 72 66 03`) → HID touch.
+3. TLMM GPIO bit-bang transport on SE13 GPIO36-39 (no GENI clock driver needed) → NT36672C chip-ID handshake (`0C ?? ?? 72 66 03`) → HID touch; GPIO24 interrupt backend replaces the 10 ms poll.
 4. Buttons (PM8150 PON + nio GPIOs), inherited framebuffer + brightness.
 5. UFS on LUN4 (read-only first), then Adreno 650 / zap, Wi-Fi QCA6390, audio, haptics, sensors.
 6. Persistent/dual-boot design that respects nio's 6 LUNs and A/B slots; never write `boot_a`,

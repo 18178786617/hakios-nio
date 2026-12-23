@@ -14,9 +14,10 @@
  *   event page   0x22D00 (NT36675_memory_map), 66 data bytes per report
  *
  * Only with boot-arg touchscreen=1. The protocol layer here is complete; the
- * Geni SPI host transport hakios_nio_spi_transfer() is a weak hook that must be
- * linked before this driver touches the bus. Nothing guesses a register value:
- * a failed step logs its name and stops.
+ * transport hakios_nio_spi_transfer() is provided by hakios.nio_spi.c, which
+ * drives the SE13 lines as TLMM GPIOs (MODE_0 bit-bang). Both TLMM base windows
+ * are probed with the chip-ID handshake before the event page is enabled.
+ * Nothing guesses a register value: a failed step logs its name and stops.
  *
  * Status: written, not yet run on hardware.
  */
@@ -67,27 +68,12 @@ nvt_wait_ms(unsigned ms)
 #define NVT_RST_IDLE        0xAAu
 #define NVT_ENG_RST_VALUE   0x5Au
 
-/* Transport provided by the NIO Geni SPI host driver. */
-__attribute__((weak)) int
-hakios_nio_spi_transfer(uint64_t controller_phys, const uint8_t *tx,
-                        uint8_t *rx, size_t len)
-{
-	(void)controller_phys; (void)tx; (void)rx; (void)len;
-	printf("nio_touch: Geni SPI transport not linked; bus untouched\n");
-	return -1;
-}
-
-__attribute__((weak)) void
-hakios_nio_touch_gpio_set(unsigned gpio, int high)
-{
-	(void)gpio; (void)high;
-}
-
-__attribute__((weak)) void
-hakios_nio_touch_irq_enable(unsigned gpio)
-{
-	(void)gpio;
-}
+/* Transport provided by hakios.nio_spi.c (compiled in the same NIO_TOUCH block). */
+extern int hakios_nio_tlmm_set_base(uint64_t base);
+extern int hakios_nio_spi_transfer(uint64_t controller_phys, const uint8_t *tx,
+                                   uint8_t *rx, size_t len);
+extern void hakios_nio_touch_reset(void);
+extern void hakios_nio_touch_irq_enable(unsigned gpio);
 
 struct nio_nvt_state {
 	bool enabled;
@@ -187,12 +173,10 @@ nvt_chip_id_match(const uint8_t *b)
 static int
 nvt_handshake(void)
 {
-	/* eng-reset happens while the reset GPIO is still LOW (vendor comment:
-	 * "---eng reset before TP_RESX high"). */
-	(void)nvt_write(NVT_ENG_RST_ADDR, NVT_ENG_RST_VALUE);
-	nvt_wait_ms(1);
-	hakios_nio_touch_gpio_set(NIO_TOUCH_GPIO_RST, 1);
-	nvt_wait_ms(10);
+	/* Release reset with the 5 ms low / 100 ms firmware-boot timing used by
+	 * NioTouchDxe.c, then use the vendor bootloader-reset + trim-ID sequence. */
+	hakios_nio_touch_reset();
+	nvt.page = 0;
 
 	for (unsigned attempt = 0; attempt < 5; attempt++) {
 		uint8_t id[7];
@@ -284,11 +268,22 @@ static void *
 nio_touch_thread(void *arg)
 {
 	(void)arg;
+	static const uint64_t tlmm_bases[2] = { 0x0f100000ULL, 0x0f500000ULL };
+	bool handshake_ok = false;
+
 	memset(&nvt, 0, sizeof(nvt));
 	nvt.enabled = true;
-	hakios_nio_touch_gpio_set(NIO_TOUCH_GPIO_RST, 0); /* held low for eng-reset */
-	if (nvt_handshake())
+
+	for (unsigned try = 0; try < 2 && !handshake_ok; try++) {
+		if (hakios_nio_tlmm_set_base(tlmm_bases[try]))
+			continue;
+		printf("nio_touch: probing TLMM base %#llx\n", tlmm_bases[try]);
+		handshake_ok = (nvt_handshake() == 0);
+	}
+	if (!handshake_ok) {
+		printf("nio_touch: chip ID handshake failed on both TLMM bases; stopping\n");
 		return NULL;
+	}
 	if (nvt_set_page(NVT_EVENT_BUF_ADDR)) {
 		printf("nio_touch: event page setup failed\n");
 		return NULL;
@@ -297,6 +292,12 @@ nio_touch_thread(void *arg)
 	hakios_nio_touch_irq_enable(NIO_TOUCH_GPIO_IRQ);
 	printf("nio_touch: ready (spi=%#llx irq=%u rst=%u page=%#x)\n",
 	       NIO_SPI_PHYS, NIO_TOUCH_GPIO_IRQ, NIO_TOUCH_GPIO_RST, NVT_EVENT_BUF_ADDR);
+
+	/* Poll the event buffer until the GPIO24 interrupt backend is wired. */
+	for (;;) {
+		nvt_wait_ms(10);
+		hakios_nio_touch_irq();
+	}
 	return NULL;
 }
 

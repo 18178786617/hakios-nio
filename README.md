@@ -41,9 +41,11 @@
 - `devices/nio/`：官方 `tools/hakios-device.py new nio --soc sm8250` 生成的完整设备层，含
   `device.conf`（18 项状态按真机证据填写，无虚报 `works`）、`configs/nio_defconfig`、
   `configs/nio.config`（`CONFIG_FIRMWARE="none"` 安全起步）、`soc/`、`metal.args`、`pull-firmware.sh`。
-- `devices/nio/drivers/input/hakios.nio_touch.c`：NT36672C SPI 协议层（读写方向位、`set_page`、
-  ID 握手 `0C ?? ?? 72 66 03`、66 字节报文解码、前两指 10 位压力），`touchscreen=1` 门控；
-  Geni SPI 主机传输以弱符号 hook 接出，待实现。
+- `devices/nio/drivers/input/hakios.nio_touch.c` + `hakios.nio_spi.c`：NT36672C SPI 协议层
+  （读写方向位、`set_page`、ID 握手 `0C ?? ?? 72 66 03`、66 字节报文解码、前两指 10 位压力）
+  与 TLMM GPIO bit-bang 传输后端（SE13 GPIO36/37/38/39，MODE_0，双 TLMM 基址探测
+  `0x0f100000` / `0x0f500000`，reset GPIO50 / IRQ GPIO24），`touchscreen=1` 门控；
+  中断后端待接，当前用 10 ms 轮询。
 - `drivers/core/hakios.stubs.c`：一行条件扩展 `&& !defined(HAKIOS_NIO_TOUCH)`，使 NIO 触摸驱动
   接入公共 input core 的 `hakios_goodix_init()` hook。
 - `Makefile` 默认 `DEVICE ?= nio`，`devices/manifest.conf` 注册 `device nio`。
@@ -61,7 +63,7 @@ python3 tools/hakios-config.py defconfig nio_defconfig
 
 ## 5. 下一步（按顺序）
 
-1. 实现 `0xa94000` 的 Geni SPI 主机驱动 + GPIO50/24 后端，完成 NT36672C 芯片 ID 握手。
+1. 真机验证 TLMM GPIO bit-bang 传输与 NT36672C 芯片 ID 握手，再接 GPIO24 中断后端替换 10 ms 轮询。
 2. 建立 nio 的 Mu-Silicium UEFI 平台，验证继承 GOP framebuffer（`0x9c000000`）与最小 RAM 启动。
 3. 接入按键、亮度、LUN4 UFS，再逐项启用 Adreno 650 / QCA6390 / 音频 / 震动 / 传感器。
 4. 按 nio 的 6 LUN 与 A/B 双槽设计持久化双启动；绝不写 `boot_a`、GPT 或 `userdata`，除非已完成备份与单独授权。
