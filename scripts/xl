@@ -1,0 +1,614 @@
+#!/bin/bash
+# xl — drive the XNU loader on the phone over USB (fastboot protocol).
+#
+#   xl enter            get the phone into the resident loader (from Android or stock fastboot)
+#   xl check-payload    build and check the current run payload on the host only
+#   xl run [N]          upload the current kernel, run it (optionally stop at checkpoint N), fetch the log
+#   xl ramdisk [FILE]   upload the big system image (default userland/system.apfs) once; it stays in
+#                       the phone's RAM across kernel runs and is the root filesystem (/dev/md0)
+#                       ("xl ramdisk none" forgets it; the image sent with the kernel is then the root)
+#   xl screenshot [F]   save what is in the phone's framebuffer as a PNG (default logs/screen.png);
+#                       works during a run too (from another terminal)
+#   xl screenshot-live [F]  capture only an already-running kernel; never enter the loader
+#   xl recording [F]    fetch the screen recording the last run made (rec_secs=N among XL_CMDLINE) and
+#                       make a video of it (default logs/recording.mp4)
+#   xl sound [F]        fetch the sound the last run recorded (rec_sound=N among XL_CMDLINE: the first N
+#                       seconds of what Darwin played) and make a WAV file of it (default logs/sound.wav)
+#   xl camera [P]       fetch the frames the last run's camera left (cam=3 and up among XL_CMDLINE) and make
+#                       pictures of them (P-0.png, ...; default prefix logs/camera)
+#   xl selftest         exercise only the kernel->loader return path
+#   xl log              fetch the loader's current log; during a run, the kernel's log so far as well
+#   xl stop             end the run in progress now (the kernel returns as when its time is up)
+#   xl hang             watchdog test: make the loader hang on purpose
+#   xl reboot           cold-reset the phone (back to Android)
+#   xl reload           restart the phone into a freshly built loader (after changing xnuloader/)
+#   xl memmap           the phone's memory map as its firmware reports it
+#   xl state            where is the phone right now
+#
+# Logs land in logs/. Environment for `run`:
+#   XL_CMDLINE  extra kernel boot-args; default "-v": the boot is shown as text on the phone's screen
+#               (XL_CMDLINE="" for a blank screen, XL_CMDLINE="-v systrace=1" to trace failing syscalls)
+#   XL_USB_HANDOFF=1   thyme developer run with EFI USB stopped and a cold reset on kernel return.
+#               Use with the guarded soak workflow and an authenticated LAN debug scene.
+#   XL_SECS     seconds after which the kernel returns to the loader on its own (default 8)
+#   XL_FOLLOW=N fetch the kernel's log every N seconds during a run (default 10; XL_FOLLOW= for never), so that a kernel
+#               that hangs leaves what it said in logs/<time>-run.log.live; after a hang `run` brings the phone back to
+#               Android itself, or says what to press if it is stuck on the logo
+#   XL_LOG_TAIL=1  request at most 32767 bytes for the terminal log, for hosts with short fastboot uploads
+#   XL_HOME=fastboot   after a hang, keep the phone in its bootloader instead of sending it to Android (and send it
+#               there from Android): a long session of runs never waits for Android to start
+#   XL_REBOOT_AFTER=1  when the run is over, send the phone back to Android (it charges there; in the loader it does not,
+#               0 or empty leaves the phone in the loader, for a series of runs on the resident image,
+#               and its screen stays on: a phone left in the loader overnight is a flat one by morning)
+#   XL_FIRMWARE=u-boot|silicium   what the phone's bootloader starts the loader with (default: Silicium's UEFI when its
+#               image is built, else HakiOS's U-Boot: docs/u-boot.md); either way from RAM, nothing is flashed
+#   XL_ADB_SERIAL=serial   the Android device to reboot when more than one is attached. Fastboot is
+#               left alone because its loader has its own serial.
+#   XL_BOOT_IMAGE=file   boot this ready-made image from RAM instead of repacking the loader and
+#               payload. XL_LOADER selects the loader used when an image is repacked.
+#   XL_SB_DELAY seconds SpringBoard waits before it starts (default 8; see userland/src/inject_sb.c)
+#               Among XL_CMDLINE, for the phone: bootcpu=7 runs the kernel on the biggest core instead of
+#               the small one the firmware starts on (the loader then watches from the first core, and a
+#               kernel that hangs still gets its log out); cpufreq=1 sets that core to its top speed;
+#               touchscreen=1 turns the touch screen on.
+#   XL_MAX_PAYLOAD  optional maximum run payload size in bytes, checked before staging
+#   XL_KERNEL  use an explicitly selected kernel built outside the normal output path.
+#   XL_RAMDISK  the image sent with the kernel: the small one that is mounted on /redwood
+#               (default userland/root.apfs; "none" sends none). Without a system image in the
+#               phone's RAM it is the root itself (e.g. XL_RAMDISK=userland/hello).
+# One phone, several working copies: a run holds a lock, and `stop` and `reboot` from another working
+# copy than the one it was started from are refused (XL_FORCE=1 to end it all the same). While a run
+# is in progress every other command is refused too, `ramdisk` among them.
+# The lock says whether a run is live; it says nothing about the image resident in the phone's memory,
+# which outlives both the lock and any note beside it and belongs to whoever uploaded it last. So
+# `ramdisk` records who uploaded what, and how big it was, in $PHONE.ramdisk, and `run` prints that
+# when the last upload was not from this copy. The record starts empty -- an upload by a copy without
+# this change leaves none -- and `run` says so rather than assuming.
+cd "$(dirname "$(readlink -f "$0")")/.." || exit 1
+# On a Mac: flock, GNU timeout and stat, and Android's platform-tools, from tools/macos-bin (see its README)
+[ "$(uname)" = Darwin ] && PATH=$PWD/tools/macos-bin:$PWD/tools/macos-bin/platform-tools:$PATH
+# the kernel and the loader built here, or else the ones that come with the repository
+K=${XL_KERNEL:-hakios-kernel}     # make kernel makes the default
+if [ -n "${XL_KERNEL:-}" ]; then
+	[ -s "$K" ] || { echo "xl: selected kernel is missing or empty: $K" >&2; exit 1; }
+elif [ ! -f "$K" ]; then
+	K=prebuilt/hakios-kernel
+fi
+L=${XL_LOADER:-xnuloader/loader.efi}
+if [ ! -f $L ]; then
+	L=prebuilt/loader.efi
+	echo "xl: no xnuloader/loader.efi: using prebuilt/loader.efi, which has no iPhone identity in it (Darwin will not start; make loader builds one from your own IPSW)" >&2
+fi
+mkdir -p logs
+# There is one phone, whichever working copy (tools/new-workspace.sh) talks to it: the locks are
+# outside all of them.
+PHONE=${XDG_RUNTIME_DIR:-/tmp}/darwin-hakios-phone
+# A session whose systemd user session did not start has XDG_RUNTIME_DIR set to a directory that is
+# not there (or not writable): flock's "cannot open" then reads like "another run holds it" -- one
+# evening's uploads were refused that way (13 November). Make it, or fall back to /tmp, and both
+# the lock and the resident-image note stay findable.
+if ! mkdir -p "${PHONE%/*}" 2>/dev/null || [ ! -w "${PHONE%/*}" ]; then
+	PHONE=/tmp/darwin-hakios-phone
+fi
+# adb starts a server of its own the first time, and the server inherits every open descriptor: started during a run it
+# kept the run's lock (descriptor 8, below) for as long as it lived, and every later command said a run was in progress
+# (27 October). So adb never gets that descriptor.
+adb() {
+	local -a cmd=()
+	[ -z "${XL_ADB_TIMEOUT:-}" ] || cmd=(timeout -k 2 "$XL_ADB_TIMEOUT")
+	cmd+=(adb)
+	[ -z "${XL_ADB_SERIAL:-}" ] || cmd+=(-s "$XL_ADB_SERIAL")
+	command "${cmd[@]}" "$@" 8>&-
+}
+
+# one fastboot at a time (a run in one terminal, "xl screenshot" in another): each takes the lock for itself.
+# -k 5: fastboot.exe is a Windows process through interop and does not always take SIGTERM; without the
+# KILL the pipe stays open and xl blocks in the read for good (a modem probe sat 5 minutes that way on
+# 2026-11-21, the phone in fastboot all along).
+fb_raw() { timeout -k 5 "${FB_TIMEOUT:-10}" fastboot "$@" 2>&1; }
+fb() (
+	flock -w "${FB_LOCK_WAIT:-90}" 7 || return 1
+	fb_raw "$@"
+) 7>"$PHONE.lock"
+# does the loader answer while its kernel runs (0.5 and later)? an older one answers only when the run is over
+live_loader() { fb getvar version | grep -Eq 'version: 0\.([5-9]|[1-9][0-9])'; }
+in_fastboot() { timeout -k 2 3 fastboot devices 2>/dev/null | grep -Eq '^[^[:space:]]+[[:space:]]+fastboot[[:space:]]*$'; }
+state() {
+	local product listed=0
+
+	if in_fastboot; then
+		listed=1
+		# Windows can still list an interface whose endpoints no longer answer.
+		if product=$(fb getvar product); then
+			product=$(sed -nE 's/^product: *([^[:space:]]+)[[:space:]]*$/\1/p' <<< "$product")
+			case "$product" in
+			xnuloader) echo loader; return ;;
+			?*) echo fastboot; return ;;
+			esac
+		fi
+	fi
+	if [ "$(adb get-state 2>/dev/null | tr -d '\r\n')" = device ]; then
+		echo android
+	elif [ "${1:-}" = recovery ] && [ "$listed" = 1 ]; then
+		echo stale-fastboot
+	else
+		echo absent
+	fi
+}
+wait_for() { # wait_for <state> <seconds>
+	local i
+	for ((i = 0; i < $2; i += 2)); do [ "$(state)" = "$1" ] && return 0; sleep 2; done
+	return 1
+}
+
+short_hash() { # short_hash <file>: twelve hex digits identify an uploaded input in the boot log
+	sha256sum "$1" | cut -c1-12
+}
+
+# Wait for Android after a lost run, counting time spent on USB probes toward the recovery deadline.
+# A responsive bootloader can be asked to reboot. An interface listed by Windows can have dead endpoints.
+# XL_HOME=fastboot: the other way round, for a session of many runs: the phone is kept in its bootloader, where the next
+# run starts at once, and one that comes up in Android is sent there (the logo is the one place nothing here can help).
+recover_phone() {
+	local deadline=$((SECONDS + 150)) target=android s=absent sent=0
+	[ "${XL_HOME:-android}" != fastboot ] || target=fastboot
+	while (( SECONDS < deadline )); do
+		s=$(FB_LOCK_WAIT=3 FB_TIMEOUT=3 XL_ADB_TIMEOUT=3 state recovery)
+		case "$s:$target" in
+		android:android) echo "xl: phone is back in Android"; return 0 ;;
+		fastboot:fastboot) echo "xl: phone is back in its bootloader (XL_HOME=fastboot)"; return 0 ;;
+		esac
+		# Each restart can consume an Android slot retry. Stop sending after three.
+		if (( SECONDS < deadline && sent < 3 )); then
+			case "$s" in
+			android)
+				echo "xl: sending Android to its bootloader (XL_HOME=fastboot)"
+				sent=$((sent + 1))
+				XL_ADB_TIMEOUT=3 adb reboot bootloader ;;
+			fastboot|loader)
+				echo "xl: the phone is in $s: restarting it"
+				sent=$((sent + 1))
+				FB_LOCK_WAIT=3 FB_TIMEOUT=3 fb reboot >/dev/null ;;
+			esac
+		fi
+		(( SECONDS < deadline )) && sleep 3
+	done
+	echo "xl: the phone has not come back (state: $s)."
+	echo "xl:   hold the power button for about 15 seconds; it restarts into Android."
+	echo "xl:   for the bootloader (fastboot) hold power and volume-down while it restarts."
+	[ "$s" != fastboot ] || FB_LOCK_WAIT=3 FB_TIMEOUT=3 slot_unbootable
+	return 1
+}
+
+# A slot the bootloader marked unbootable refuses Android however often it is restarted, and it
+# looks exactly like a broken phone: logo, then fastboot. The mark is cleared by setting the slot
+# active again; that writes the bootloader's slot metadata and no partition content.
+slot_unbootable() {
+	local s u
+	s=$(fb getvar current-slot 2>/dev/null | sed -n 's/.*current-slot: *//p' | head -1)
+	[ -n "$s" ] || return 0
+	u=$(fb getvar "slot-unbootable:$s" 2>/dev/null | sed -n "s/.*slot-unbootable:$s: *//p" | head -1)
+	[ "$u" = yes ] || return 0
+	echo "xl: slot $s is marked unbootable: that is why Android does not start."
+	echo "xl:   restoring the slot flag requires a separate recovery step."
+}
+
+# What the phone's bootloader starts the loader with: Project Silicium's UEFI (mkxnuimg.py) or HakiOS's U-Boot
+# (tools/mkubootimg.py, docs/u-boot.md). XL_FIRMWARE says which; without it, Silicium's when its image has been built
+# (it is made from the phone's own vendor drivers and is not in the repository), else U-Boot's.
+firmware() {
+	case "${XL_FIRMWARE:-}" in
+	u-boot|silicium) echo "$XL_FIRMWARE"; return ;;
+	esac
+	if [ -f Mu-Silicium/Build/redwoodPkg/RELEASE_CLANGPDB/FV/SILICIUM_UEFI.fd ] || [ -f devices/redwood/prebuilt/SILICIUM_UEFI.fd ]; then
+		echo silicium
+	else
+		echo u-boot
+	fi
+}
+
+enter() {
+	case "$(state)" in
+	loader) return 0 ;;
+	android) adb reboot bootloader; wait_for fastboot 60 || { echo "xl: phone did not reach fastboot"; return 1; } ;;
+	fastboot) ;;
+	absent) echo "xl: waiting for the phone (Android or fastboot)..."
+		local i; for ((i = 0; i < 180; i += 3)); do [ "$(state)" != absent ] && break; sleep 3; done
+		[ "$(state)" = absent ] && { echo "xl: phone not reachable"; return 1; }
+		enter; return ;;
+	esac
+	local image=${XL_BOOT_IMAGE:-}
+	if [ -n "$image" ]; then
+		[ -f "$image" ] || { echo "xl: boot image not found: $image"; return 1; }
+	else
+		xnuloader/mkpayload.py -o usb-payload.bin loader.efi=$L --usb >/dev/null || { echo "xl: payload build failed"; return 1; }
+		local imgargs=(-d "${DEVICE:-redwood}")
+		[ -z "${XL_FD_BASE:-}" ] || imgargs+=(--fd-base "$XL_FD_BASE")
+		[ -z "${XL_FD_SIZE:-}" ] || imgargs+=(--fd-size "$XL_FD_SIZE")
+		[ -z "${XL_PAYLOAD_BASE:-}" ] || imgargs+=(--payload-base "$XL_PAYLOAD_BASE")
+		case "$(firmware)" in
+		u-boot) tools/mkubootimg.py -d "${DEVICE:-redwood}" -l $L -p usb-payload.bin -o xnu-usb.img >/dev/null ;;
+		*) ./scripts/mkxnuimg.py "${imgargs[@]}" -p usb-payload.bin -o xnu-usb.img >/dev/null ;;
+		esac || { echo "xl: image build failed ($(firmware))"; return 1; }
+		image=xnu-usb.img
+	fi
+	echo "xl: boot image $(sha256sum "$image" | cut -c1-12) ($image)"
+	# Right after the phone enters fastboot the first "boot" is sometimes not taken: try twice.
+	local try
+	for try in 1 2; do
+		FB_TIMEOUT=40 fb boot "$image" | grep -q OKAY || { sleep 3; continue; }
+		sleep 6
+		wait_for loader 30 && { rm -f $PHONE.ran; return 0; }
+		[ "$(state)" = fastboot ] || break
+	done
+	echo "xl: loader did not come up on USB (state: $(state))"; return 1
+}
+
+fetch_log() ( # fetch_log <file> [snapshot|tail]
+	flock -w 90 7 || return 1
+	rm -f "$1"
+	local stage= reply
+	case "${2:-}" in
+		snapshot) stage=log ;;
+		tail) stage=logtail ;;
+	esac
+	if [ -n "$stage" ] && { ! reply=$(fb_raw oem "$stage") || ! grep -q OKAY <<< "$reply"; }; then
+		printf 'xl: oem %s failed: %s\n' "$stage" "$reply" >&2
+		return 1
+	fi
+	if ! reply=$(FB_TIMEOUT=60 fb_raw get_staged "$1"); then
+		printf 'xl: get_staged failed: %s\n' "$reply" >&2
+		return 1
+	fi
+	[ -s "$1" ] && tr -d '\0' < "$1" > "$1.tmp" && mv "$1.tmp" "$1"
+) 7>"$PHONE.lock"
+
+build_run_payload() { # build_run_payload <output>
+	# A run about Wi-Fi is given the radio's own address, which is this phone's and so is kept in a
+	# file that is not in the repository: fw-wifi/mac, one line, six bytes in hexadecimal with colons.
+	local output=$1 rd=${XL_RAMDISK:-userland/root.apfs}
+	case "$rd" in
+	none|resident) rd= ;;
+	*) [ -f "$rd" ] || { echo "xl: ramdisk $rd not found"; return 1; } ;;
+	esac
+	local args=${XL_CMDLINE--v}
+	# A daily-driver boot carries the device's hardware arguments (devices/$DEVICE/ram.args:
+	# gpu=, touchscreen=, battery=, wifi= ...).  Without them the kernel comes up with no
+	# GPU and the window server hangs right after SpringBoard, which looks like a kernel
+	# hang and wedges the loader -- the four runs of 2026-11-18 evening went that way.
+	# This is a warning, not a refusal: a deliberate probe may want a bare line.
+	case " $args " in
+	*" gpu="*) ;;
+	*) echo "xl: warning: XL_CMDLINE has no gpu= (and probably none of devices/${DEVICE:-thyme}/ram.args)." \
+	        "A real-device boot wants: XL_CMDLINE=\"\$(tr -d '\\n' < devices/${DEVICE:-thyme}/ram.args) -v\"" \
+	        "-- see devices/thyme/battery-guard.sh" >&2 ;;
+	esac
+	case " $args " in
+	*" wifi="*|*" wifi_step="*) [ -s fw-wifi/mac ] && args="$args wifi_mac=$(tr -d ' \n\r' < fw-wifi/mac)" ;;
+	esac
+	local kernel_sha image_sha loader_sha
+	kernel_sha=$(short_hash "$K")
+	loader_sha=$(short_hash "$L")
+	if [ -n "$rd" ]; then image_sha=$(short_hash "$rd"); else image_sha=none; fi
+	echo "xl: inputs: kernel=$kernel_sha image=$image_sha loader=$loader_sha"
+	# Put the binary identities in the boot log too. The git revision alone says which worktree
+	# asked for the run, not which kernel or ramdisk the loader actually received. They can be
+	# dropped (XL_NO_HASHES=1) when the loader's 607-character command line is needed for probe
+	# arguments: xl's own "inputs:" line above still records them.
+	[ "${XL_NO_HASHES:-0}" = 1 ] ||
+		args="$args kernel_sha=$kernel_sha image_sha=$image_sha loader_sha=$loader_sha"
+	local entries=("kernel=$K")
+	[ -z "$rd" ] || entries+=("ramdisk=$rd")
+	xnuloader/mkpayload.py -o "$output" "${entries[@]}" --cmdline "loader_return_after=${XL_SECS:-8} epoch=$(date +%s) sb_delay=${XL_SB_DELAY:-8} $args" >/dev/null || return 1
+	if [ -n "${XL_MAX_PAYLOAD:-}" ]; then
+		local bytes
+		bytes=$(stat -c %s "$output") || return 1
+		if [ "$bytes" -gt "$XL_MAX_PAYLOAD" ]; then
+			echo "xl: payload is $bytes bytes, over the $XL_MAX_PAYLOAD-byte limit" >&2
+			return 1
+		fi
+	fi
+	return 0
+}
+
+check_payload() (
+	local output
+	output=$(mktemp) || return 1
+	trap 'rm -f "$output"' EXIT
+	build_run_payload "$output"
+)
+
+# A second kernel in one session of the loader dies at once (27 October, four runs: every run after one that returned,
+# whatever its arguments, gave no answer within 5 s; every first run of a session lived). Restart the phone into its own
+# bootloader between runs ("xl run" warns when this session has run a kernel already).
+run() { # run <oem command> <label>
+	local handoff=0
+	if [ "${XL_USB_HANDOFF:-0}" = 1 ] && [ "$1" != "oem selftest" ]; then
+		if [ "$2" != run ] || [ "${XL_DETACH:-0}" = 1 ] || [ "${XL_HOME:-android}" != android ] ||
+		    ! [[ ${XL_SECS:-8} =~ ^[1-9][0-9]{0,5}$ ]]; then
+			echo "xl: USB handoff requires a timed run to Android without a checkpoint or detach" >&2
+			return 1
+		fi
+		handoff=1
+	fi
+	if [ "$(state)" = loader ] && [ -f $PHONE.ran ]; then
+		echo "xl: warning: a kernel has already run in this session of the loader, and a second one has died at once every time it was tried"
+	fi
+	enter || return 1
+	exec 8> $PHONE.run
+	flock -n 8 || { echo "xl: a run is in progress, started from $(cat $PHONE.who 2>/dev/null) (xl stop ends it)"; return 1; }
+	pwd > $PHONE.who
+	local stamp log result
+	if [ "$handoff" = 1 ] && ! fb getvar usb-handoff | grep -Eq '^usb-handoff: reset[[:space:]]*$'; then
+		echo "xl: the loaded EFI does not support USB handoff" >&2
+		return 1
+	fi
+	stamp=$(date +%Y%m%d-%H%M%S); log="logs/$stamp-$2.log"
+	if [ "$1" != "oem selftest" ]; then
+		# The kernel hands control back after XL_SECS seconds even if it is just waiting.
+		case $K in prebuilt/*) echo "xl: no kernel built here, running $K" >&2 ;; esac
+		# The resident image: whose it is and how big, when the last upload was not from here.
+		# Both values and not just "not from here", because a foreign image of the same kind
+		# changes nothing, while a foreign one of another kind makes the boot fail in a way that
+		# names neither it nor its owner -- /sbin/launchd.darwin: No such file or directory, with a
+		# perfectly good image on this side. The warning is not a refusal: relying on another
+		# copy's upload is legitimate when you know what it is, and this says what it is.
+		if [ -s $PHONE.ramdisk ]; then
+			local rwho rwhat rsize
+			IFS=$'\t' read -r rwho rwhat rsize < $PHONE.ramdisk
+			if [ "$rwho" != "$(pwd)" ]; then
+				echo "xl: the resident image was uploaded from $rwho:" \
+				     "$rwhat, $(( rsize / 1048576 )) MB. Upload your own" \
+				     "(./xl ramdisk FILE) unless that is the one you want" >&2
+			fi
+		else
+			echo "xl: nothing here recorded who uploaded the resident image;" \
+			     "if this run needs a particular one, upload it" >&2
+		fi
+		build_run_payload run-payload.bin || return 1
+		FB_TIMEOUT=30 fb stage run-payload.bin | grep -q OKAY || { echo "xl: upload failed"; return 1; }
+	fi
+	if [ "$handoff" = 1 ]; then
+		run_usb_handoff
+		return
+	fi
+	local live= launch_reply
+	local -a launch_command
+	live_loader && live=1
+	read -r -a launch_command <<< "$1"
+	touch "$PHONE.ran"               # a lost reply can still have started the kernel
+	if ! launch_reply=$(fb "${launch_command[@]}") ||
+	    ! grep -Eq '^OKAY([[:space:]]|$)' <<< "$launch_reply"; then
+		echo "xl: launch was not acknowledged by the loader" >&2
+		[ -z "$launch_reply" ] || printf '%s\n' "$launch_reply" >&2
+		recover_phone
+		return 2
+	fi
+	echo "xl: launch acknowledged"
+	local wait_for_cpu0=0
+	if [ "$2" = run ] && [[ " ${XL_CMDLINE:-} " == *" cpu0_reset_after_return=1 "* ]] &&
+	    [[ "${XL_SECS:-8}" =~ ^[1-9][0-9]{0,5}$ ]]; then
+		wait_for_cpu0=1
+	fi
+	if [ "${XL_DETACH:-0}" = 1 ]; then
+		if [ "$wait_for_cpu0" = 0 ]; then
+			sleep 2
+			result=$(FB_TIMEOUT=15 fb getvar result 2>/dev/null | grep '^result:')
+		fi
+		echo "xl: ${result:-result: launched} (detached)"
+		return 0
+	fi
+	# A direct CPU0 run has no EFI USB watcher. Leave time for its timer and handback.
+	if [ "$wait_for_cpu0" = 1 ]; then
+		echo "xl: waiting for CPU0 to return before querying USB"
+		sleep "$(( ${XL_SECS:-8} + 4 ))"
+	fi
+	if [ -n "$live" ] && [ "$1" != "oem selftest" ]; then
+		# the loader goes on answering: ask every two seconds until the result is no longer "running".
+		# XL_FOLLOW=N: fetch the log as it stands every N seconds as well, so that a phone that
+		# resets without a word leaves all it said up to then ($log.live)
+		local XL_FOLLOW=${XL_FOLLOW-10}      # (a run that hangs leaves $log.live: what the kernel said up to a few seconds before)
+		local deadline=$(( $(date +%s) + ${XL_SECS:-8} + 100 )) followed=$(date +%s)
+		while :; do
+			result=$(FB_TIMEOUT=15 fb getvar result | grep '^result:')
+			case "$result" in ""|*running*) ;; *) break ;; esac
+			[ "$(date +%s)" -ge "$deadline" ] && { result=; break; }
+			if [ -n "$XL_FOLLOW" ] && [ $(( $(date +%s) - followed )) -ge "$XL_FOLLOW" ]; then
+				followed=$(date +%s)
+				# (XL_FOLLOW_KEEP=1: every one kept, $log.live.1, .2, ...: a long run's middle, which the log
+				# itself loses once more than a megabyte follows it, is then all there)
+				followed_n=$(( ${followed_n:-0} + 1 ))
+				if fetch_log "$log.live.partial" snapshot && mv -f "$log.live.partial" "$log.live"; then
+					[ -z "$XL_FOLLOW_KEEP" ] || cp "$log.live" "$log.live.$followed_n"
+				else
+					rm -f "$log.live.partial" "$log.live.partial.tmp"
+				fi
+			fi
+			sleep 2
+		done
+	else
+		result=$(FB_TIMEOUT=$(( ${XL_SECS:-8} + 100 )) fb getvar result | grep '^result:')
+	fi
+	if [ -z "$result" ]; then
+		echo "xl: no result from the loader; waiting for Android or a responsive bootloader"
+		[ -f "$log.live" ] && echo "xl: what the kernel said before it stopped answering: $log.live"
+		recover_phone
+		return 2
+	fi
+	local log_status=0 log_mode=
+	[ "${XL_LOG_TAIL:-0}" != 1 ] || log_mode=tail
+	if fetch_log "$log.partial" "$log_mode" && mv -f "$log.partial" "$log"; then
+		ln -sf "$(basename "$log")" logs/last.log
+		echo "$result  [$log]"
+	else
+		rm -f "$log.partial" "$log.partial.tmp"
+		echo "$result"
+		echo "xl: could not fetch the terminal log" >&2
+		[ ! -s "$log.live" ] || echo "xl: last live log: $log.live"
+		log_status=2
+	fi
+	case "$result" in
+	*hung*|*no-such-core*)
+		# (bootcpu=N) the kernel is stuck on the core it was given and nothing can take the core back
+		echo "xl: the kernel did not come back from its core; restarting the phone"
+		fb reboot >/dev/null
+		return 2 ;;
+	esac
+	# XL_REBOOT_AFTER=1: the run is over and the phone goes back to Android, which charges it. A phone left in the loader
+	# keeps its screen on and charges nothing, so a battery is flat by morning; for a run nobody waits for.
+	if [ -n "${XL_REBOOT_AFTER:-}" ] && [ "$XL_REBOOT_AFTER" != 0 ]; then
+		echo "xl: requesting reboot to Android"
+		if ! fb reboot >/dev/null; then
+			echo "xl: reboot was not acknowledged; checking for Android" >&2
+			XL_HOME=android recover_phone || return 2
+		fi
+	fi
+	return "$log_status"
+}
+
+# Qualcomm Stop is terminal. Wait for the unplugged controller's run to reset to Android.
+run_usb_handoff() {
+	local started=$SECONDS budget=${XL_SECS:-8} booted result
+	if ! fb oem run-no-usb | grep -q OKAY; then
+		echo "xl: USB handoff was not acknowledged" >&2
+		return 1
+	fi
+	echo "xl: USB handoff acknowledged; expecting a cold reset after a ${budget}s run"
+	sleep 2
+	while (( SECONDS - started < budget + 100 )); do
+		booted=$(timeout -k 2 3 adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r\n')
+		if [ "$booted" = 1 ]; then
+			if (( SECONDS - started < budget )); then
+				echo "xl: Android booted before the handoff run expired" >&2
+				return 1
+			fi
+			echo "xl: Android booted after USB handoff ($(( SECONDS - started ))s)"
+			return 0
+		fi
+		if in_fastboot; then
+			result=$(FB_TIMEOUT=5 fb getvar result | grep '^result:')
+			if [[ $result == "result: not-started "* ]]; then
+				fetch_log logs/usb-handoff-refused.log
+				echo "xl: USB handoff rejected by EFI [logs/usb-handoff-refused.log]" >&2
+				return 1
+			fi
+		fi
+		sleep 2
+	done
+	echo "xl: Android boot completion was not observed after USB handoff" >&2
+	recover_phone
+	return 2
+}
+
+recording() { # recording [file.mp4]
+	enter || return 1
+	local out=${1:-logs/recording.mp4}
+	fb oem recording | grep -q OKAY || { echo "xl: the last run left no recording (boot-arg rec_secs=N)"; return 1; }
+	FB_TIMEOUT=120 fb get_staged logs/recording.raw >/dev/null
+	# (XL_REC_KEEP=1: the recording itself stays in logs/recording.raw, for tools/recording.py --frames)
+	tools/recording.py logs/recording.raw "$out" && { [ -n "$XL_REC_KEEP" ] || rm -f logs/recording.raw; }
+}
+
+sound() { # sound [file.wav]
+	enter || return 1
+	local out=${1:-logs/sound.wav}
+	fb oem sound | grep -q OKAY || { echo "xl: the last run left no sound recording (boot-arg rec_sound=N)"; return 1; }
+	FB_TIMEOUT=120 fb get_staged logs/sound.raw >/dev/null
+	tools/sound.py logs/sound.raw "$out" && rm -f logs/sound.raw
+}
+
+camera() { # camera [prefix]: the frames the last run's camera left (boot-arg cam=3 and up), as pictures
+	enter || return 1
+	local out=${1:-logs/camera}
+	fb oem recording | grep -q OKAY || { echo "xl: the last run left no frames (boot-arg cam=3)"; return 1; }
+	FB_TIMEOUT=120 fb get_staged logs/camera.raw >/dev/null
+	tools/camraw.py logs/camera.raw "$out"
+}
+
+ramdisk() { # ramdisk [<file>|none]
+	enter || return 1
+	if [ "$1" = none ]; then
+		fb oem ramdisk none >/dev/null; rm -f $PHONE.ramdisk
+		echo "xl: resident ramdisk dropped"; return
+	fi
+	set -- "${1:-userland/system.apfs}"
+	[ -f "$1" ] || { echo "xl: $1 not found"; return 1; }
+	local t0=$(date +%s) size=$(stat -c %s "$1") sha
+	sha=$(sha256sum "$1" | cut -d' ' -f1)
+	fb oem ramdisk | grep -q OKAY || { echo "xl: the loader refused (no memory window?)"; return 1; }
+	FB_TIMEOUT=1800 fb stage "$1" | grep -q OKAY || { echo "xl: upload failed"; return 1; }
+	local dt=$(( $(date +%s) - t0 )); [ $dt -lt 1 ] && dt=1
+	echo "xl: $(( size / 1048576 )) MB uploaded in $dt s ($(( size / 1048576 / dt )) MB/s)"
+	# Who put what there, for `run` to warn about below. The resident image is a third state of
+	# the phone that neither the lock nor the note describes: it stays in memory across runs and
+	# across working copies, so a run that uploads nothing boots against whatever the last upload
+	# left -- which may be another copy's, of another kind. That cost two runs on 20 October, and
+	# the only thing that distinguished them on sight was the loader's own "resident image at pa
+	# ... size 400000" against "size 97308000". The size is recorded for exactly that reason: a
+	# foreign image of the same kind is harmless, a foreign one of another kind kills the run and
+	# says nothing.
+	printf '%s\t%s\t%s\t%s\n' "$(pwd)" "$1" "$size" "$sha" > $PHONE.ramdisk 2>/dev/null
+}
+
+capture_framebuffer() ( # capture_framebuffer <raw file> <live-only flag>
+	flock -w 90 7 || return 1
+	if [ "$2" = live ]; then
+		fb_raw getvar result | grep -q '^result: running ' || return 1
+	fi
+	local geom
+	geom=$(fb_raw getvar screen | tr -d '\r' | sed -n 's/^screen: //p')
+	[ -n "$geom" ] && fb_raw oem screenshot | grep -q OKAY || return 1
+	FB_TIMEOUT=60 fb_raw get_staged "$1" >/dev/null || return 1
+	printf '%s\n' "$geom"
+) 7>"$PHONE.lock"
+
+screenshot() ( # screenshot [file.png] [live]
+	if [ "${2:-}" != live ]; then
+		enter || return 1
+	fi
+	local out=${1:-logs/screen.png} raw geom width height stride
+	raw=$(mktemp logs/screen.XXXXXXXX.raw) || return 1
+	trap 'rm -f "$raw"' EXIT
+	geom=$(capture_framebuffer "$raw" "${2:-}") || { echo "xl: no framebuffer available"; return 1; }
+	read -r width height stride <<< "$geom"
+	python3 tools/framebuffer.py "$raw" "$out" "$width" "$height" "$stride" && echo "xl: $out ($geom)"
+)
+
+# stop and reboot end a run. One that was started from another working copy is somebody else's work
+# (an agent's measurement, a long session): not ended from here unless XL_FORCE=1 says so.
+not_anothers_run() { # not_anothers_run <command>
+	flock -n $PHONE.run true 2>/dev/null && return 0
+	[ "$(cat $PHONE.who 2>/dev/null)" = "$(pwd)" ] || [ -n "$XL_FORCE" ] && return 0
+	echo "xl: a run started from $(cat $PHONE.who 2>/dev/null) is in progress; XL_FORCE=1 ./xl $1 ends it all the same" >&2
+	return 1
+}
+
+# While a run is in progress the loader takes only what does not disturb the kernel: state, screenshot,
+# log, stop, reboot. Anything else would wait for nothing.
+case "$1" in
+""|check-payload|run|selftest|state|screenshot|screenshot-live|log|stop|reboot) ;;
+*)	if ! flock -n $PHONE.run true 2>/dev/null; then
+		echo "xl: a run is in progress: only state, screenshot, log, stop and reboot now" >&2; exit 1
+	fi ;;
+esac
+
+case "$1" in
+enter) enter && echo "xl: loader is up" ;;
+screenshot) screenshot "$2" ;;
+screenshot-live) screenshot "$2" live ;;
+recording) recording "$2" ;;
+camera) camera "$2" ;;
+sound) sound "$2" ;;
+ramdisk) ramdisk "$2" ;;
+check-payload) check_payload ;;
+run) run "oem run $2" "run${2:+-cp$2}" ;;
+selftest) run "oem selftest" selftest ;;
+log) enter && fetch_log logs/loader.log snapshot && cat logs/loader.log ;;
+stop) not_anothers_run stop && fb oem stop | grep -q OKAY && echo "xl: asked the kernel to come back" ;;
+memmap) enter && fb oem memmap >/dev/null && fetch_log logs/loader.log snapshot && sed -n '/^memory map/,$p' logs/loader.log ;;
+hang) enter && fb oem hang; echo "xl: waiting for the watchdog..."; t0=$(date +%s); wait_for android 150 && echo "xl: back in Android after $(( $(date +%s) - t0 )) s" || echo "xl: not back (state: $(state))" ;;
+reboot) not_anothers_run reboot && fb reboot ;;
+reload) [ "$(state)" = loader ] && { fb reboot >/dev/null; wait_for android 120; }; enter && echo "xl: loader is up" ;;
+state) state ;;
+*) awk 'NR > 1 && /^#/ { print; next } NR > 1 { exit }' "$0" ;;
+esac

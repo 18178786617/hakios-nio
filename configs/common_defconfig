@@ -1,0 +1,1832 @@
+#
+# HakiOS common defconfig: every setting there is, with what it does.
+# Made by tools/hakios-config.py listing common -o <this file>; the values are the ones that file sets, and tests/CI check that it names every symbol.
+#
+# 583 symbols in 19 groups; 47 are set, 38 of them drivers built in.
+#
+
+#
+# Build facts (3)
+#
+
+# the directory of the phone under devices/ this configuration is for
+# CONFIG_DEVICE is not set
+
+# the SoC family (sc7280: SM7325, QCM6490); it is part of the kernel's version string
+# CONFIG_SOC is not set
+
+# "device": options may use firmware pulled from your own phone (fw-*/); "none": the open configuration, nothing of ...
+CONFIG_FIRMWARE="device"
+
+#
+# Drivers built in (38)
+#
+
+# the audio DSP started and linked (adsp=1, adsp_step=N); the battery's state comes through it too. Needs the DSP's ... [hakios.adsp.c]
+CONFIG_HAKIOS_ADSP=y
+
+# the two speaker amplifiers on I2C, and their watch of temperature and battery [hakios.speaker.c]
+CONFIG_HAKIOS_SPEAKER=y
+
+# the speakers playing (sound=N): what the DSP's services are told, the feeder, and the speakers' guard that limits ... [hakios.sound.c, hakios.guard.c; requires CONFIG_HAKIOS_ADSP, CONFIG_HAKIOS_SPEAKER]
+CONFIG_HAKIOS_SOUND=y
+
+# the microphones, through the audio DSP (mic=N) [hakios.mic.c; requires CONFIG_HAKIOS_ADSP, CONFIG_HAKIOS_SOUND]
+CONFIG_HAKIOS_MIC=y
+
+# QEMU's virtio sound device as the player of /dev/hakios-audio (virtio_sound=1). QEMU only [hakios.virtio_sound.c]
+CONFIG_HAKIOS_VIRTIO_SOUND=y
+
+# the Bluetooth half of the WCN6750: step one, a read-only look at its three pins (bt=1) [hakios.bt.c]
+CONFIG_HAKIOS_BT=y
+
+# the cameras (cam=N): the sensors on the CCI bus and the ISP's interface. The sensors, their tables (fw-camera/) and ... [hakios.camera.c]
+CONFIG_HAKIOS_CAMERA=y
+
+# the flashlight: the flash LED module of the PM8350C (torch=1); it stays off while the battery is too warm [hakios.torch.c]
+CONFIG_HAKIOS_TORCH=y
+
+# the chip's identity from the firmware's shared memory: kern.hakios.soc_* (socinfo=1). Any Qualcomm SoC that keeps ... [hakios.socinfo.c]
+CONFIG_HAKIOS_SOCINFO=y
+
+# the Adreno 642L of the SC7280 woken step by step (adreno=N), and HakiosGPU, the IOKit service Mesa, Metal and the ... [hakios.adreno.c, hakios.gpu.cpp]
+CONFIG_HAKIOS_ADRENO=y
+
+# the vibration motor: an Awinic AW86927 driving a linear resonant actuator (haptic=N), its waveforms from fw-haptic/ [hakios.haptic.c]
+CONFIG_HAKIOS_HAPTIC=y
+
+# QEMU's virtio tablet and keyboard as the touch screen and the buttons (virtio_input=1). QEMU only [hakios.virtio_input.c]
+CONFIG_HAKIOS_VIRTIO_INPUT=y
+
+# the touch screen: a Goodix GT9916 ("Berlin-D") or a FocalTech FT3680 on SPI (touchscreen=1). The bus, pins and ... [hakios.goodix.c]
+CONFIG_HAKIOS_GOODIX=y
+
+# the power and volume keys, read from the PMIC through the SPMI arbiter (buttons=1) [hakios.buttons.c]
+CONFIG_HAKIOS_BUTTONS=y
+
+# QMI messages over the IPC router: how the Wi-Fi firmware's service and the modem's are spoken to [hakios.qmi.c]
+CONFIG_HAKIOS_QMI=y
+
+# the modem (modem=1): started, its file systems served from the flash, the IPA's data path as en1, the SIM and the ... [hakios.mpss.c, hakios.cell.c, hakios.ipa.c; requires CONFIG_HAKIOS_QMI, CONFIG_HAKIOS_UFS]
+CONFIG_HAKIOS_MODEM=y
+
+# QEMU's virtio network device as the link behind en0 (virtio_net=1). QEMU only [hakios.virtio_net.c]
+CONFIG_HAKIOS_VIRTIO_NET=y
+
+# the battery: kern.hakios.battery_*, and HakiosBattery, the IOPMPowerSource Darwin reads the charge from (the state ... [hakios.battery.c, hakios.battery.cpp]
+CONFIG_HAKIOS_BATTERY=y
+
+# the clock of the cores the kernel runs on (cpufreq=1), and the memory bus's votes (ddr=) [hakios.cpufreq.c]
+CONFIG_HAKIOS_CPUFREQ=y
+
+# the SoC's temperature sensors (thermal=1): kern.hakios.thermal_*, and the run handed back to the loader when the ... [hakios.thermal.c]
+CONFIG_HAKIOS_THERMAL=y
+
+# the blocks of the power-management chips the SPMI arbiter shows, and the PMIC's clock (pmic=1); read only [hakios.pmic.c]
+CONFIG_HAKIOS_PMIC=y
+
+# the run handed back to the loader before the battery is flat (battery_stop=<percent>) [hakios.battguard.c]
+CONFIG_HAKIOS_BATTGUARD=y
+
+# the phone's UFS flash: a block device for each GPT partition (ufs=1, ufs=2), and the UFS host controller driven from ... [hakios.ufs.c, hakios.ufshc.c]
+CONFIG_HAKIOS_UFS=y
+
+# a disk image of the host as /dev/rvblk0 (virtio_blk=1). QEMU only [hakios.virtio_blk.c]
+CONFIG_HAKIOS_VIRTIO_BLK=y
+
+# Wi-Fi of the WCN6750 (wifi=1, wifi_step=N): the DSP that runs the radio's firmware, Linux's ath11k (its object, made ... [hakios.wifi.c, hakios.wlfw.c, hakios.lx.c, hakios.sta.c, hakios.apple80211.c, hakios.wlan.cpp; requires CONFIG_HAKIOS_QMI]
+CONFIG_HAKIOS_WIFI=y
+
+# the Xiaomi Mi 10S audio DSP, CS35L41 speaker amplifiers, TDM/MI2S stream, guard and microphone path (adsp=1 sound=4 ... [hakios.thyme_adsp.c, hakios.thyme_speaker.c, hakios.thyme_sound.c, hakios.thyme_mic.c, hakios.thyme_guard.c]
+CONFIG_HAKIOS_THYME_AUDIO=y
+
+# QCA6390 over QUP6 UART, volatile HCI firmware/NVM bootstrap, the H4 kernel-control transport and its Bluetooth ... [hakios.thyme_bluetooth.c, hakios.thyme_bluetooth.cpp]
+CONFIG_HAKIOS_THYME_BT=y
+
+# the Xiaomi Mi 10S S5KHMX sensor, PM8150L rails, CCI/MCLK, Kona CamCC and IFE-lite/CSID-lite diagnostics (cam=1..4,6). [hakios.thyme_camera.c, hakios.thyme_umi_camera.c, hakios.thyme_camera_dma.c]
+CONFIG_HAKIOS_THYME_CAMERA=y
+
+# the Xiaomi Mi 10S PM8150L flash LED module, channel 0 only (torch=1 read, torch=2 bounded pulse, torch=3 ... [hakios.thyme_torch.c]
+CONFIG_HAKIOS_THYME_TORCH=y
+
+# the Xiaomi Mi 10S command-mode DSI panel's DCS 0x51 backlight and the kern.hakios.brightness sysctl used by ... [hakios.thyme_display.c]
+CONFIG_HAKIOS_THYME_DISPLAY=y
+
+# the XIAOMI Mi 10S Adreno 650, zap shader and GMU path, and the HakiosGPU service Mesa and the window server draw ... [hakios.thyme_adreno.c, hakios.thyme_gpu.cpp]
+CONFIG_HAKIOS_THYME_ADRENO=y
+
+# the Xiaomi Mi 10S AW8697 motor, Android waveforms and /dev/hakios-haptic actuator service (haptic=1..5, ... [hakios.thyme_haptic.c]
+CONFIG_HAKIOS_THYME_HAPTIC=y
+
+# ST FTS521 over the THYME I2C GPIOs and PM8150 power/volume keys (touchscreen=1, buttons=1). This replaces GOODIX and ... [hakios.thyme_touch.c, hakios.thyme_touch_boost.c, hakios.thyme_rpmh.c, hakios.thyme_keys.c]
+CONFIG_HAKIOS_THYME_INPUT=y
+
+# the Mi 10S's modem on PCIe2 (0002:01:00.0): its GCC clocks and GDSC, the PHY's own sequence from the phone's DTB, ... [hakios.thyme_pcie2.c, hakios.thyme_baseband.cpp]
+CONFIG_HAKIOS_THYME_MODEM_PCIE=y
+
+# THYME board address overrides, EPSS/RPMh CPU frequency control and TSENS thermal governors (cpufreq=1, thermal=1). [hakios.thyme_board.c, hakios.thyme_cpufreq.c, hakios.thyme_thermal.c]
+CONFIG_HAKIOS_THYME_POWER=y
+
+# the Xiaomi Mi 10S SLPI sensor core: its signed firmware from fw-slpi/, TrustZone startup, GLINK and the QRTR ... [hakios.thyme_slpi.c, hakios.thyme_slpi_dma.cpp]
+CONFIG_HAKIOS_THYME_SLPI=y
+
+# RAM Boot USB 2.0 device-mode probe with bulk loopback and a user-space Lockdown channel (usb_gadget=1 or 2 with an ... [hakios.thyme_usb.c, hakios.thyme_usbmux.c]
+CONFIG_HAKIOS_THYME_USB=y
+
+# QCA6390 PCIe/MHI, QMI/WLFW, station and Apple80211 surface (wifi=1). Needs QCA6390 firmware from fw-wifi/. [hakios.thyme_wifi.c, hakios.thyme_wlfw.c, hakios.thyme_lx.c, hakios.thyme_apple80211.c, hakios.thyme_qmi.c, hakios.thyme_qca6390.c, hakios.thyme_mhi.c, hakios.thyme_pcie.c, hakios.thyme_sta.c, hakios.thyme_wlan.cpp]
+CONFIG_HAKIOS_THYME_WIFI=y
+
+#
+# CPU, memory and boot (20)
+#
+
+# CPU cores the kernel uses, 1 to 8; one if not set
+# CONFIG_CPUS is not set
+
+# the core the kernel runs on, 0 to 7; 7 is the biggest core (the loader keeps core 0)
+# CONFIG_BOOTCPU is not set
+
+# set the boot core to its top speed
+# CONFIG_CPUFREQ is not set
+
+# read by the patch to Apple's files (kernel)
+# CONFIG_APPLOG is not set
+
+# read by the patch to Apple's files (kernel)
+# CONFIG_APPLOG_NAME is not set
+
+# read by the patch to Apple's files (kernel)
+# CONFIG_HDB_USB_LOG is not set
+
+# read by GenericARMPE.cpp (kernel)
+# CONFIG_MACHINE_NAME is not set
+
+# read by the patch to Apple's files, loader.c (kernel and loader)
+# CONFIG_RD is not set
+
+# read by the patch to Apple's files (kernel)
+# CONFIG_REGTRACE is not set
+
+# read by loader_return.c (kernel)
+# CONFIG_RETURN_CPU is not set
+
+# read by loader_return.c (kernel)
+# CONFIG_RETURN_PANIC is not set
+
+# read by the patch to Apple's files (kernel)
+# CONFIG_SCHED_EQUAL_QUANTUM is not set
+
+# read by the patch to Apple's files (kernel)
+# CONFIG_SMALL_CORES is not set
+
+# read by GenericARMPE.cpp (kernel)
+# CONFIG_SMALL_CORES_AFTER is not set
+
+# read by the patch to Apple's files (kernel)
+# CONFIG_STARTUP_SYSCALLS is not set
+
+# read by the patch to Apple's files (kernel)
+# CONFIG_SYSSLEEP is not set
+
+# read by the patch to Apple's files, user_exception_trace.c (kernel)
+# CONFIG_SYSTRACE is not set
+
+# read by the patch to Apple's files (kernel)
+# CONFIG_SYSTRACE_NAME is not set
+
+# read by the patch to Apple's files (kernel)
+# CONFIG_TURNSTILE_BATCH is not set
+
+# read by the patch to Apple's files (kernel)
+# CONFIG_XPCPROXY_IDVERSION is not set
+
+#
+# Storage and APFS (46)
+#
+
+# the phone's storage: 1 a survey, read only; 2 the loader's block service, through which the kernel reads it (the ...
+CONFIG_UFS=2
+
+# let the kernel write, to the partition `darwin` and nowhere else (writes to the phone's storage: it is the one ... [requires CONFIG_UFS=2]
+# CONFIG_UFS_WRITE is not set
+
+# keep /private/var across reboots, in the partition `darwin` [requires CONFIG_UFS_WRITE]
+# CONFIG_VAR_STORE is not set
+
+# read by apfs_vfsops.c (kernel)
+# CONFIG_APFS_CHEAP is not set
+
+# walk the whole volume and print only the totals
+# CONFIG_APFS_CHECK is not set
+
+# read by hakios.apfs_check.c (kernel)
+# CONFIG_APFS_CHUNK is not set
+
+# no file is read at all, only looked up and stat'ed -- how long the walk itself takes, the directories and the inodes
+# CONFIG_APFS_CONTENTS is not set
+
+# go no deeper than N levels below where the walk starts (1 = only the entries of that directory; 0 = no limit)
+# CONFIG_APFS_DEPTH is not set
+
+# the device to mount for modes 1 to 3 and 6 (default rvblk0)
+# CONFIG_APFS_DEV is not set
+
+# read by hakios.apfs_check.c (kernel)
+# CONFIG_APFS_HASH is not set
+
+# stop after N entries (and say how memory stood on the way): for finding out what a walk that never comes back runs ...
+# CONFIG_APFS_MAX is not set
+
+# read by apfs_vfsops.c (kernel)
+# CONFIG_APFS_META_CLUSTER is not set
+
+# where to mount it for mode 6 (default /private/var/apfs-check)
+# CONFIG_APFS_MNT is not set
+
+# at most N threads on one request, the caller's included (default: four, or the processors if fewer -- see ...
+# CONFIG_APFS_PAR is not set
+
+# read by apfs_vfsops.c (kernel)
+# CONFIG_APFS_ROOT_C is not set
+
+# read by apfs_vfsops.c (kernel)
+# CONFIG_APFS_ROOT_V is not set
+
+# read by apfs_vfsops.c (kernel)
+# CONFIG_APFS_ROUND is not set
+
+# directories not to go into, as paths inside the volume, comma separated
+# CONFIG_APFS_SKIP is not set
+
+# read by hakios.sparse.c (kernel)
+# CONFIG_APFS_SPARSE is not set
+
+# how many bytes of payload (default 40000)
+# CONFIG_APFS_STORE_LEN is not set
+
+# the writer's own number, kept in the header (default 0)
+# CONFIG_APFS_STORE_NOTE is not set
+
+# which pattern (default 1); a different seed is a different payload
+# CONFIG_APFS_STORE_SEED is not set
+
+# walk only that part of the volume
+# CONFIG_APFS_SUBTREE is not set
+
+# how many, for mode 5 (default 4)
+# CONFIG_APFS_THREADS is not set
+
+# read by apfs_vfsops.c (kernel)
+# CONFIG_APFS_UBC_READ is not set
+
+# a volume for user space in an ordinary boot
+# CONFIG_APFS_VOLUME is not set
+
+# read by hakios.apfs_check.c (kernel)
+# CONFIG_APFS_VOLUME_AT is not set
+
+# one of N walkers; a subdirectory is left on the shared stack (par_push)
+# CONFIG_APFS_WALKERS is not set
+
+# where in the file (default 0)
+# CONFIG_APFS_WRITE_AT is not set
+
+# what to fill them with (default 0xa5)
+# CONFIG_APFS_WRITE_BYTE is not set
+
+# how many bytes (default 4096, at most APFS_WRITE_MAX)
+# CONFIG_APFS_WRITE_LEN is not set
+
+# the file in it, by path from the volume's root
+# CONFIG_APFS_WRITE_PATH is not set
+
+# read by hakios.ufs.c (kernel)
+# CONFIG_MDM_DUMP is not set
+
+# what one request through the loader costs, by size
+# CONFIG_UFS_BENCH is not set
+
+# read by hakios.ufs.c (kernel)
+# CONFIG_UFS_CHECK is not set
+
+# through this kernel's own driver instead, its own transfer list in the controller for the run, if all is as ...
+# CONFIG_UFS_NATIVE is not set
+
+# read by hakios.ufs.c (kernel)
+# CONFIG_UFS_NATIVE_BENCH is not set
+
+# read by hakios.ufshc.c (kernel)
+# CONFIG_UFS_NATIVE_BUFFER is not set
+
+# what this kernel's own driver reads is what the loader reads, byte for byte
+# CONFIG_UFS_NATIVE_CHECK is not set
+
+# read by hakios.ufshc.c (kernel)
+# CONFIG_UFS_NATIVE_HANG is not set
+
+# read by hakios.ufshc.c (kernel)
+# CONFIG_UFS_NATIVE_LEAVE is not set
+
+# read by hakios.ufshc.c (kernel)
+# CONFIG_UFS_NATIVE_SLOTS is not set
+
+# read by hakios.ufshc.c (kernel)
+# CONFIG_UFS_NATIVE_SPIN is not set
+
+# read by hakios.ufs.c (kernel)
+# CONFIG_UFS_NATIVE_WRITE is not set
+
+# read by hakios.ufs.c (kernel)
+# CONFIG_VAR_SAVE_MS is not set
+
+# read by hakios.virtio_blk.c (kernel)
+# CONFIG_VIRTIO_BLK is not set
+
+#
+# Touch and buttons (17)
+#
+
+# the touch screen, and the power and volume buttons
+CONFIG_TOUCHSCREEN=y
+
+# read by hakios.buttons.c, hakios.thyme_keys.c (kernel)
+# CONFIG_BUTTONS is not set
+
+# read by hakios.buttons.c (kernel)
+# CONFIG_BUTTONS_STEPS is not set
+
+# read by hakios.thyme_keys.c (kernel)
+# CONFIG_CDSP is not set
+
+# a short press of the power key that many seconds after boot, and another ten seconds later, given to Darwin as the ...
+# CONFIG_PRESS_POWER is not set
+
+# read by hakios.thyme_keys.c (kernel)
+# CONFIG_PRESS_POWER_GAP is not set
+
+# read by hakios.buttons.c, hakios.thyme_keys.c (kernel)
+# CONFIG_PRESS_POWER_MS is not set
+
+# read by hakios.goodix.c (kernel)
+# CONFIG_TOUCH_FLIP is not set
+
+# read by hakios.goodix.c (kernel)
+# CONFIG_TOUCH_POLL_US is not set
+
+# the chip reports twice as often (Xiaomi's game mode; 240 otherwise)
+# CONFIG_TOUCH_RATE is not set
+
+# the bus at N Hz (Android's device tree gives the chip 5 MHz)
+# CONFIG_TOUCH_SPI_HZ is not set
+
+# enable the PM8150 power and volume keys when the generic buttons arg is absent
+# CONFIG_UMI_KEYS is not set
+
+# enable the THYME FTS521 path when the generic touchscreen arg is absent
+# CONFIG_UMI_TOUCH is not set
+
+# select FTS521 scan mode, where N is 0x01 or 0x20
+# CONFIG_UMIFTS_SCAN is not set
+
+# read by hakios.thyme_keys.c (kernel)
+# CONFIG_VENUS is not set
+
+# read by hakios.virtio_input.c (kernel)
+# CONFIG_VIRTIO_INPUT is not set
+
+# read by hakios.thyme_keys.c, loader.c (kernel and loader)
+# CONFIG_WDT is not set
+
+#
+# GPU and display (92)
+#
+
+# rendering on Adreno (an image built with GL=1; the GPU's firmware from your phone) [needs fw-gpu/ from the phone]
+CONFIG_GPU=y
+
+# read by hakios.adreno.c, hakios.thyme_adreno.c (kernel)
+# CONFIG_ADRENO is not set
+
+# read by hakios.adreno.c, hakios.thyme_adreno.c (kernel)
+# CONFIG_ADRENO_BLIND is not set
+
+# read by hakios.adreno.c, hakios.thyme_adreno.c (kernel)
+# CONFIG_ADRENO_DIRTY is not set
+
+# the newest step waits like that before every single access
+# CONFIG_ADRENO_FINE is not set
+
+# read by hakios.adreno.c, hakios.thyme_adreno.c (kernel)
+# CONFIG_ADRENO_KEEP is not set
+
+# step K alone (what steps 6 to 10 need, they check for themselves: within one session of the loader, power and clocks ...
+# CONFIG_ADRENO_ONLY is not set
+
+# how long the newest step waits after announcing a group of accesses (default 2200)
+# CONFIG_ADRENO_PAUSE is not set
+
+# when all is over, go back to the loader instead of starting the system
+# CONFIG_ADRENO_RETURN is not set
+
+# leave out the steps whose bits are set (bit 2 = step 2)
+# CONFIG_ADRENO_SKIP is not set
+
+# step 17 asks the GMU for the 3D core's Nth speed: 1 315 MHz, 2 450 MHz, 3 550 MHz (the default: the most this ...
+# CONFIG_ADRENO_SPEED is not set
+
+# step 18 leaves the core's second stream out (0) or gives it an empty context of its own (2): what the SMMU then ...
+# CONFIG_ADRENO_STREAM1 is not set
+
+# after the last step, say once a second for S seconds (default 20) that the machine is still alive, and what was ...
+# CONFIG_ADRENO_WATCH is not set
+
+# before any step: read what the firmware left the display controller doing (display_probe() below; two clocks are ...
+# CONFIG_DISPLAY_PROBE is not set
+
+# frames written to the panel's memory whenever their beat comes, as before
+# CONFIG_FB_BEAM is not set
+
+# read by MiniIOMobileFramebuffer.cpp (kernel)
+# CONFIG_FB_BEAT is not set
+
+# the refresh rate told to CoreAnimation (IOMFBDisplayRefresh) when it is not to be fb_hz's
+# CONFIG_FB_CA_HZ is not set
+
+# leave what is drawn into the panel's memory in this processor's cache, as this driver did before
+# CONFIG_FB_CLEAN is not set
+
+# which pixels of the panel each frame changed (it costs: the panel's memory is slow to read)
+# CONFIG_FB_DIFF is not set
+
+# the pixels of one row of a layer, as the layer's memory holds them (a pixel is 0xAARRGGBB in these words, BGRA in ...
+# CONFIG_FB_DUMP is not set
+
+# after the first, another sample every E seconds -- a band that comes and goes is followed frame after frame
+# CONFIG_FB_DUMP_EVERY is not set
+
+# read by MiniIOMobileFramebuffer.cpp (kernel)
+# CONFIG_FB_DUMP_TIMES is not set
+
+# the picture is scaled to the panel nearest neighbour, as it once was
+# CONFIG_FB_FILTER is not set
+
+# read by MiniIOMobileFramebuffer.cpp, hakios.thyme_display.c (kernel)
+# CONFIG_FB_HZ is not set
+
+# the registers of the display interface the panel is on, for a port
+# CONFIG_FB_INTF is not set
+
+# how often the panel is really refreshed
+# CONFIG_FB_MEASURE is not set
+
+# read by MiniIOMobileFramebuffer.cpp (kernel)
+# CONFIG_FB_PRI is not set
+
+# read by MiniIOMobileFramebuffer.cpp (kernel)
+# CONFIG_FB_QUEUE is not set
+
+# read by hakios.thyme_display.c (kernel)
+# CONFIG_FB_TE_SYNC is not set
+
+# read by MiniIOMobileFramebuffer.cpp (kernel)
+# CONFIG_FB_THREADS is not set
+
+# read by MiniIOMobileFramebuffer.cpp (kernel)
+# CONFIG_FBHEIGHT is not set
+
+# the same 375 x 812 points drawn at two pixels a point instead of three
+# CONFIG_FBSCALE is not set
+
+# read by MiniIOMobileFramebuffer.cpp (kernel)
+# CONFIG_FBSUBTYPE is not set
+
+# log the first N calls of every selector (default 3)
+# CONFIG_FBTRACE is not set
+
+# read by MiniIOMobileFramebuffer.cpp, inject_sb.c (kernel and user space)
+# CONFIG_FBWIDTH is not set
+
+# read by eagl.c (user space)
+# CONFIG_GLAUDIT is not set
+
+# the surface's memory, as before
+# CONFIG_GLBLIT is not set
+
+# read by eagl.c (user space)
+# CONFIG_GLCENSUS is not set
+
+# read by eagl.c (user space)
+# CONFIG_GLCOPY is not set
+
+# read by eagl.c (user space)
+# CONFIG_GLENV is not set
+
+# read by eagl.c (user space)
+# CONFIG_GLFETCH is not set
+
+# read by eagl.c (user space)
+# CONFIG_GLFRAMES is not set
+
+# read by eagl.c (user space)
+# CONFIG_GLGROUP is not set
+
+# read by eagl.c (user space)
+# CONFIG_GLNUMBERS is not set
+
+# leave such draws as they are; 2: also those without a texture; 3: the two with a colour matrix drawn plainly too
+# CONFIG_GLPLAIN is not set
+
+# as the shaders say.
+# CONFIG_GLPRECISION is not set
+
+# read by eagl.c (user space)
+# CONFIG_GLPROF is not set
+
+# read by eagl.c (user space)
+# CONFIG_GLSHADERS is not set
+
+# the first texture of that size there is (names are handed out afresh every run)
+# CONFIG_GLSHOW is not set
+
+# read by eagl.c (user space)
+# CONFIG_GLSHOW_PART is not set
+
+# read by eagl.c (user space)
+# CONFIG_GLSHOW_ZOOM is not set
+
+# the draws of those programs are left out of the picture, which says what in it is their work
+# CONFIG_GLSKIP is not set
+
+# read by eagl.c (user space)
+# CONFIG_GLSLOW is not set
+
+# read by eagl.c (user space)
+# CONFIG_GLSTILL is not set
+
+# read by eagl.c (user space)
+# CONFIG_GLSYNC is not set
+
+# read by eagl.c (user space)
+# CONFIG_GLTRACE is not set
+
+# read by eagl.c (user space)
+# CONFIG_GLTRACE_AT is not set
+
+# read by eagl.c (user space)
+# CONFIG_GLTRACE_CORNERS is not set
+
+# read by eagl.c (user space)
+# CONFIG_GLTRACE_DRAWS is not set
+
+# read by eagl.c (user space)
+# CONFIG_GLTRACE_FRAMES is not set
+
+# read by eagl.c (user space)
+# CONFIG_GLTRACE_FUNCTION is not set
+
+# read by eagl.c (user space)
+# CONFIG_GLTRACE_LIT is not set
+
+# the pixel a listed draw has left in the middle of itself (the matrix is CoreAnimation's, the last it gave)
+# CONFIG_GLTRACE_LOOK is not set
+
+# a line about a draw, if any of its first corners is inside the rectangle (or the rectangle inside them)
+# CONFIG_GLTRACE_PLACE is not set
+
+# the text of the shaders the program of a traced draw is made of, the first time that program draws
+# CONFIG_GLTRACE_SHADERS is not set
+
+# what the program of a traced draw was given, by the names its shaders use (coord_arg, texmat0, ...)
+# CONFIG_GLTRACE_UNIFORMS is not set
+
+# read by eagl.c (user space)
+# CONFIG_GLWAIT is not set
+
+# read by hakios.gpu.cpp, hakios.thyme_gpu.cpp (kernel)
+# CONFIG_GPU_CACHED is not set
+
+# read by hakios.thyme_adreno.c (kernel)
+# CONFIG_GPU_DVFS is not set
+
+# read by hakios.thyme_adreno.c (kernel)
+# CONFIG_GPU_DVFS_WORK is not set
+
+# read by hakios.adreno.c, hakios.thyme_adreno.c (kernel)
+# CONFIG_GPU_EXACT is not set
+
+# read by hakios.gpu.cpp, hakios.thyme_gpu.cpp (kernel)
+# CONFIG_GPU_KEEP is not set
+
+# read by hakios.adreno.c, hakios.thyme_adreno.c (kernel)
+# CONFIG_GPU_LOG is not set
+
+# expose a root-only snapshot of the composited frame
+# CONFIG_HDB_SCREEN is not set
+
+# only the program metal_test (userland/src/metal_test.m): the safe level, for seeing what Metal does with the device
+# CONFIG_METAL is not set
+
+# sample the DSI controller's status and TE registers after the panel timing sequence
+# CONFIG_PANEL_DSI_PROBE is not set
+
+# read by hakios.thyme_display.c (kernel)
+# CONFIG_PANEL_RATE_GPIO is not set
+
+# read by hakios.thyme_display.c (kernel)
+# CONFIG_PANEL_SEQ is not set
+
+# read by hakios.thyme_display.c (kernel)
+# CONFIG_PANEL_TE_DCS is not set
+
+# count the edges of the panel's TE line itself
+# CONFIG_PANEL_TE_PROBE is not set
+
+# count the edges of the panel's TE line (the device tree's platform-te-gpio, pin 66) for about a second
+# CONFIG_PANEL_TE_RATE is not set
+
+# read by MiniIOMobileFramebuffer.cpp (kernel)
+# CONFIG_REC_MB is not set
+
+# read by MiniIOMobileFramebuffer.cpp (kernel)
+# CONFIG_REC_RING is not set
+
+# read by MiniIOMobileFramebuffer.cpp (kernel)
+# CONFIG_REC_SECS is not set
+
+# read by MiniIOMobileFramebuffer.cpp (kernel)
+# CONFIG_REC_START is not set
+
+# read by MiniIOMobileFramebuffer.cpp (kernel)
+# CONFIG_REC_STEP is not set
+
+# kept memory is given out as it is (to see what the clearing costs; a surface is then not all zeroes)
+# CONFIG_SURF_CLEAR is not set
+
+# surfaces around the client's pictures refused, as before methodWrapClientImage (for comparing)
+# CONFIG_SURF_WRAP is not set
+
+# log the first N surfaces created (default 24)
+# CONFIG_SURFTRACE is not set
+
+# read by MiniIOSurface.cpp (kernel)
+# CONFIG_SURFTRACE_OF is not set
+
+# a line for every wait of a program's for the GPU that took a millisecond or more ("tl: f KIND US at US"), for ...
+# CONFIG_TOUCH_LAT is not set
+
+# read by eagl.c (user space)
+# CONFIG_VBLUR is not set
+
+#
+# Audio and battery (47)
+#
+
+# the audio DSP; the battery level in the UI and charging state come through it [needs fw-audio/ from the phone]
+CONFIG_ADSP=y
+
+# the speakers (4 is what the README's phone line uses) [needs fw-audio/ from the phone] [requires CONFIG_ADSP]
+CONFIG_SOUND=4
+
+# the microphone (4 is what the README's phone line uses) [needs fw-audio/ from the phone] [requires CONFIG_ADSP]
+# CONFIG_MIC is not set
+
+# hand control back to the loader when the battery is at or below this percent three looks in a row (0: never); acts ...
+# CONFIG_BATTERY_STOP is not set
+
+# how often the battery guard looks, in seconds (5 to 600; 20) [requires CONFIG_BATTERY_STOP]
+# CONFIG_BATTERY_STOP_POLL is not set
+
+# read by hakios.adsp.c, hakios.thyme_adsp.c (kernel)
+# CONFIG_ADSP_AGAIN is not set
+
+# read by hakios.adsp.c, hakios.thyme_adsp.c (kernel)
+# CONFIG_ADSP_APR_WAIT is not set
+
+# read by hakios.adsp.c, hakios.thyme_adsp.c (kernel)
+# CONFIG_ADSP_KEEP is not set
+
+# read by hakios.adsp.c, hakios.thyme_adsp.c (kernel)
+# CONFIG_ADSP_LISTEN is not set
+
+# read by hakios.adsp.c, hakios.thyme_adsp.c (kernel)
+# CONFIG_ADSP_NEW is not set
+
+# read by hakios.adsp.c, hakios.thyme_adsp.c (kernel)
+# CONFIG_ADSP_PAUSE is not set
+
+# read by hakios.adsp.c, hakios.thyme_adsp.c (kernel)
+# CONFIG_ADSP_RETURN is not set
+
+# read by hakios.thyme_adsp.c (kernel)
+# CONFIG_ADSP_START_DELAY is not set
+
+# read by hakios.adsp.c, hakios.thyme_adsp.c (kernel)
+# CONFIG_ADSP_STEP is not set
+
+# read by hakios.thyme_adsp.c, hakios.thyme_sound.c (kernel)
+# CONFIG_ADSP_UMI is not set
+
+# read by hakios.adsp.c, hakios.thyme_adsp.c (kernel)
+# CONFIG_ADSP_WAIT is not set
+
+# read by hakios.adsp.c, hakios.battery.c, hakios.thyme_adsp.c, hakios.thyme_slpi.c, loader.c (kernel and loader)
+# CONFIG_BATTERY is not set
+
+# every property once, for the log (which number is which on this phone's firmware)
+# CONFIG_BATTMGR is not set
+
+# read by hakios.mic.c, hakios.thyme_mic.c (kernel)
+# CONFIG_MIC_ADC is not set
+
+# ASM/ADM/AFE channel count (default 2)
+# CONFIG_MIC_CHANNELS is not set
+
+# AFE active-channel mask override
+# CONFIG_MIC_CHMASK is not set
+
+# DMIC channel 0..5 for the direct-DMIC path (default 1)
+# CONFIG_MIC_DMIC is not set
+
+# count transitions on the selected DMIC data pin
+# CONFIG_MIC_DMIC_PROBE is not set
+
+# read by hakios.mic.c, hakios.thyme_mic.c (kernel)
+# CONFIG_MIC_INPUT is not set
+
+# read by hakios.mic.c, hakios.thyme_mic.c (kernel)
+# CONFIG_MIC_MAIN is not set
+
+# use the base DMIC1/DEC2 path
+# CONFIG_MIC_PATH is not set
+
+# GPIO32 mux override (default 0, the hardware-validated value)
+# CONFIG_MIC_RESET_MUX is not set
+
+# read by hakios.mic.c, hakios.thyme_mic.c (kernel)
+# CONFIG_MIC_SECS is not set
+
+# stop after reset, SWR pins, TX clocks, master or codec
+# CONFIG_MIC_STAGE is not set
+
+# read by hakios.mic.c, hakios.thyme_mic.c (kernel)
+# CONFIG_MIC_TAP is not set
+
+# number of haptic test pulses (default 1)
+# CONFIG_MIC_TAP_COUNT is not set
+
+# how long each haptic test pulse asks for drive (default 1000)
+# CONFIG_MIC_TAP_ON_MS is not set
+
+# time between haptic pulse starts (default 1000)
+# CONFIG_MIC_TAP_PERIOD_MS is not set
+
+# delay before the first haptic test pulse (default 2000)
+# CONFIG_MIC_TAP_START_MS is not set
+
+# read by hakios.mic.c, hakios.thyme_mic.c (kernel)
+# CONFIG_MIC_TEST is not set
+
+# read by hakios.audio.c (kernel)
+# CONFIG_REC_SOUND is not set
+
+# read by hakios.audio.c (kernel)
+# CONFIG_REC_SOUND_FED is not set
+
+# read by hakios.audio.c (kernel)
+# CONFIG_REC_SOUND_MIC is not set
+
+# read by hakios.sound.c, hakios.thyme_sound.c (kernel)
+# CONFIG_SOUND_BELOW is not set
+
+# test tone on the left channel only; 2: right only; default 0: both
+# CONFIG_SOUND_CHANNEL is not set
+
+# read by hakios.sound.c, hakios.thyme_sound.c (kernel)
+# CONFIG_SOUND_GAIN is not set
+
+# read by hakios.sound.c, hakios.thyme_sound.c (kernel)
+# CONFIG_SOUND_GUARD_AS is not set
+
+# read by hakios.sound.c, hakios.thyme_sound.c (kernel)
+# CONFIG_SOUND_PAUSE is not set
+
+# read by hakios.sound.c, hakios.thyme_sound.c (kernel)
+# CONFIG_SOUND_SECS is not set
+
+# reads registers and nothing else: the pins, the power names (below)
+# CONFIG_SPEAKER_PROBE is not set
+
+# select THYME CS35L41 bring-up level instead of the generic probe
+# CONFIG_UMI_AMP_PROBE is not set
+
+# read by hakios.virtio_sound.c (kernel)
+# CONFIG_VIRTIO_SOUND is not set
+
+#
+# Wi-Fi (34)
+#
+
+# Wi-Fi: the radio, its driver, a connection (also fw-wifi/mac and fw-wifi/network) [needs fw-wifi/ from the phone]
+CONFIG_WIFI=y
+
+# return to the loader after the step-1 Wi-Fi survey
+# CONFIG_UMI_WIFI_RETURN is not set
+
+# choose a THYME QCA6390 firmware diagnostic step
+# CONFIG_UMI_WIFI_STEP is not set
+
+# start the DSP although the one before it was shut down without having acknowledged a stop: THAT HAS RESET THE PHONE, ...
+# CONFIG_WIFI_AGAIN is not set
+
+# step 14 also asks that service a question (its capabilities) and writes down the beginning of an answer
+# CONFIG_WIFI_ASK is not set
+
+# read by lx_80211.c (kernel)
+# CONFIG_WIFI_BA is not set
+
+# read by hakios.thyme_wlfw.c, hakios.wlfw.c (kernel)
+# CONFIG_WIFI_CAL is not set
+
+# read by hakios.thyme_wifi.c, hakios.wifi.c (kernel)
+# CONFIG_WIFI_DIRTY is not set
+
+# with wifi=1: the network of fw/network is not joined at the start
+# CONFIG_WIFI_FILE is not set
+
+# such a step waits like that before every single write and call
+# CONFIG_WIFI_FINE is not set
+
+# read by lx_bus.c (kernel)
+# CONFIG_WIFI_HOLD is not set
+
+# read by lx_bus.c (kernel)
+# CONFIG_WIFI_IRQ is not set
+
+# read by lx_bus.c (kernel)
+# CONFIG_WIFI_JOIN is not set
+
+# when the steps are over the DSP and the link stay up while the system runs, for whoever uses sys/hakios.qrtr.h; ...
+# CONFIG_WIFI_KEEP is not set
+
+# how long step 14 waits for the Wi-Fi firmware's service (default 3)
+# CONFIG_WIFI_LISTEN is not set
+
+# read by hakios.thyme_lx.c, hakios.thyme_wifi.c, hakios.wifi.c (kernel)
+# CONFIG_WIFI_LOUD is not set
+
+# read by hakios.thyme_wifi.c, hakios.wifi.c, lx_bus.c (kernel)
+# CONFIG_WIFI_LX is not set
+
+# read by lx_base.c (kernel)
+# CONFIG_WIFI_LX_STEP is not set
+
+# the radio's own address for the driver (hakios_wifi_radio_address() below; xl takes it from a file that is not in ...
+# CONFIG_WIFI_MAC is not set
+
+# read by hakios.thyme_wlfw.c, hakios.wlfw.c (kernel)
+# CONFIG_WIFI_MISSION is not set
+
+# steps K and later have not been seen to work (default: the last one)
+# CONFIG_WIFI_NEW is not set
+
+# read by hakios.thyme_wifi.c, hakios.wifi.c (kernel)
+# CONFIG_WIFI_PAUSE is not set
+
+# read by lx_bus.c (kernel)
+# CONFIG_WIFI_QUIET is not set
+
+# step 16 does read (2: whatever mode the firmware is in)
+# CONFIG_WIFI_RADIO_READ is not set
+
+# read by hakios.thyme_wlfw.c, hakios.wlfw.c (kernel)
+# CONFIG_WIFI_READY is not set
+
+# when all is over, go back to the loader instead of starting the system
+# CONFIG_WIFI_RETURN is not set
+
+# read by lx_bus.c (kernel)
+# CONFIG_WIFI_SCAN is not set
+
+# before any step: read what the boot chain has set up in the SMMU for the radio's stream (smmu_look() below; nothing ...
+# CONFIG_WIFI_SMMU is not set
+
+# read by lx_bus.c (kernel)
+# CONFIG_WIFI_STATION is not set
+
+# read by hakios.thyme_wifi.c, hakios.wifi.c (kernel)
+# CONFIG_WIFI_STEP is not set
+
+# read by lx_base.c, lx_bus.c (kernel)
+# CONFIG_WIFI_UMI is not set
+
+# how long step 11 watches for the DSP to say that it is up (default 10)
+# CONFIG_WIFI_WAIT is not set
+
+# read by hakios.thyme_wifi.c, hakios.wifi.c (kernel)
+# CONFIG_WIFI_WATCH is not set
+
+# read by lx_80211.c (kernel)
+# CONFIG_WIFI_WIDE is not set
+
+#
+# Cellular (53)
+#
+
+# the modem beside the system: its firmware, file systems, IPA, SIM, NAS [needs fw-modem/ from the phone] [requires CONFIG_UFS=2]
+CONFIG_MODEM=y
+
+# start the modem although a kernel before this one left it shut down [requires CONFIG_MODEM]
+CONFIG_MODEM_AGAIN=y
+
+# the modem's RMTFS buffer, an address below 4 GB (0xa8000000 on the reference phone) [requires CONFIG_MODEM]
+# CONFIG_MODEM_BUFFER is not set
+
+# a session to that APN instead of the default profile
+# CONFIG_MODEM_APN is not set
+
+# read by hakios.mpss.c (kernel)
+# CONFIG_MODEM_DATA_NOBIND is not set
+
+# read by hakios.mpss.c (kernel)
+# CONFIG_MODEM_DATA_OFF is not set
+
+# read by hakios.mpss.c (kernel)
+# CONFIG_MODEM_DATA_WAIT is not set
+
+# read by hakios.mpss.c (kernel)
+# CONFIG_MODEM_DPM_OFF is not set
+
+# read by hakios.mpss.c (kernel)
+# CONFIG_MODEM_IPA is not set
+
+# read by hakios.mpss.c (kernel)
+# CONFIG_MODEM_IPA_BUS_OFF is not set
+
+# none of this. modem_ipa_data_trace=1: a line per packet.
+# CONFIG_MODEM_IPA_DATA_OFF is not set
+
+# read by hakios.cell.c, hakios.ipa.c (kernel)
+# CONFIG_MODEM_IPA_DATA_TRACE is not set
+
+# read by hakios.mpss.c (kernel)
+# CONFIG_MODEM_IPA_FW is not set
+
+# read by hakios.mpss.c (kernel)
+# CONFIG_MODEM_IPA_FW_AT is not set
+
+# read by hakios.mpss.c (kernel)
+# CONFIG_MODEM_IPA_GSI_ENABLE is not set
+
+# read by hakios.mpss.c (kernel)
+# CONFIG_MODEM_IPA_ITEM is not set
+
+# read by hakios.mpss.c (kernel)
+# CONFIG_MODEM_IPA_NO_PROBE is not set
+
+# read by hakios.mpss.c (kernel)
+# CONFIG_MODEM_IPA_QUIET is not set
+
+# read by hakios.mpss.c (kernel)
+# CONFIG_MODEM_IPA_RAW is not set
+
+# read by hakios.mpss.c (kernel)
+# CONFIG_MODEM_IPA_ROUTES is not set
+
+# read by hakios.mpss.c (kernel)
+# CONFIG_MODEM_IPA_SKIP_UC is not set
+
+# read by hakios.mpss.c (kernel)
+# CONFIG_MODEM_IPA_SMMU_OFF is not set
+
+# read by hakios.mpss.c (kernel)
+# CONFIG_MODEM_KEEP is not set
+
+# read by hakios.mpss.c (kernel)
+# CONFIG_MODEM_LISTEN is not set
+
+# read by hakios.mpss.c (kernel)
+# CONFIG_MODEM_NAS_WAIT is not set
+
+# read by hakios.mpss.c (kernel)
+# CONFIG_MODEM_NEW is not set
+
+# read by hakios.mpss.c (kernel)
+# CONFIG_MODEM_NO_IPA_QMI is not set
+
+# read by hakios.mpss.c (kernel)
+# CONFIG_MODEM_NO_NAV is not set
+
+# read by hakios.mpss.c (kernel)
+# CONFIG_MODEM_NO_TFTP is not set
+
+# read by hakios.mpss.c (kernel)
+# CONFIG_MODEM_ONLINE is not set
+
+# read by hakios.mpss.c (kernel)
+# CONFIG_MODEM_PAUSE is not set
+
+# read by hakios.mpss.c (kernel)
+# CONFIG_MODEM_RETURN is not set
+
+# read by hakios.mpss.c (kernel)
+# CONFIG_MODEM_RMTFS_DELAY is not set
+
+# read by hakios.mpss.c (kernel)
+# CONFIG_MODEM_RMTFS_RW_FAKE is not set
+
+# read by hakios.mpss.c (kernel)
+# CONFIG_MODEM_RMTFS_RW_OFF is not set
+
+# read by hakios.mpss.c (kernel)
+# CONFIG_MODEM_SHARE_OFF is not set
+
+# read by hakios.mpss.c (kernel)
+# CONFIG_MODEM_SHARE_TEST is not set
+
+# read by hakios.mpss.c (kernel)
+# CONFIG_MODEM_SIM_PROBE_OFF is not set
+
+# read by hakios.mpss.c (kernel)
+# CONFIG_MODEM_SIM_SWITCH_OFF is not set
+
+# the steps once the root is there, then back to the loader if modem_return=1 says so
+# CONFIG_MODEM_STEP is not set
+
+# read by hakios.mpss.c (kernel)
+# CONFIG_MODEM_WAIT is not set
+
+# read by hakios.mpss.c (kernel)
+# CONFIG_MODEM_WDA_OFF is not set
+
+# read by hakios.mpss.c (kernel)
+# CONFIG_SOC_CMD_DB is not set
+
+# read by hakios.ipa.c (kernel)
+# CONFIG_SOC_GSI_BASE is not set
+
+# read by hakios.mpss.c (kernel)
+# CONFIG_SOC_IMEM is not set
+
+# read by hakios.ipa.c (kernel)
+# CONFIG_SOC_IPA_BASE is not set
+
+# read by hakios.mpss.c (kernel)
+# CONFIG_SOC_IPA_FW is not set
+
+# read by hakios.mpss.c (kernel)
+# CONFIG_SOC_IPA_STREAM is not set
+
+# read by hakios.mpss.c (kernel)
+# CONFIG_SOC_IPA_STREAM_UC is not set
+
+# read by hakios.mpss.c (kernel)
+# CONFIG_SOC_MPSS_MEM is not set
+
+# read by hakios.mpss.c (kernel)
+# CONFIG_SOC_PAS_IPA is not set
+
+# read by hakios.mpss.c (kernel)
+# CONFIG_SOC_PAS_MPSS is not set
+
+# where SMEM is (also the modem driver's argument; 0x80900000 on the reference phone)
+# CONFIG_SOC_SMEM is not set
+
+#
+# Cameras (13)
+#
+
+# the cameras (5 is what the README uses) [needs fw-camera/ from the phone]
+# CONFIG_CAM is not set
+
+# read by hakios.camera.c, hakios.thyme_camera.c (kernel)
+# CONFIG_CAM_AFTER is not set
+
+# read by hakios.camera.c, hakios.thyme_camera.c (kernel)
+# CONFIG_CAM_FAKE is not set
+
+# read by hakios.camera.c, hakios.thyme_camera.c (kernel)
+# CONFIG_CAM_FAKE_FPS is not set
+
+# read by hakios.camera.c, hakios.thyme_camera.c (kernel)
+# CONFIG_CAM_FRAMES is not set
+
+# read by hakios.camera.c, hakios.thyme_camera.c, hakios.thyme_umi_camera.c (kernel)
+# CONFIG_CAM_GAIN is not set
+
+# read by hakios.camera.c, hakios.thyme_camera.c (kernel)
+# CONFIG_CAM_KEEP_MB is not set
+
+# read by hakios.camera.c, hakios.thyme_camera.c, hakios.thyme_umi_camera.c (kernel)
+# CONFIG_CAM_MODE is not set
+
+# read by hakios.camera.c, hakios.thyme_camera.c (kernel)
+# CONFIG_CAM_PATTERN is not set
+
+# the S5K3T2 on CSIPHY 4 (DT cam-sensor@2) instead of the S5KHMX: its own CCI pins, reset, MCLK4 (24 MHz from camcc's ...
+# CONFIG_CAM_SENSOR is not set
+
+# read by hakios.camera.c, hakios.thyme_camera.c (kernel)
+# CONFIG_CAM_SETTLE is not set
+
+# read by hakios.camera.c, hakios.thyme_camera.c, hakios.thyme_umi_camera.c (kernel)
+# CONFIG_CAM_SHUTTER is not set
+
+# read by hakios.camera.c, hakios.thyme_camera.c (kernel)
+# CONFIG_CAM_VBLANK is not set
+
+#
+# Haptics and torch (9)
+#
+
+# the vibration motor (5 is what the README's phone line uses) [needs fw-haptic/ from the phone]
+# CONFIG_HAPTIC is not set
+
+# read by hakios.haptic.c, hakios.thyme_haptic.c (kernel)
+# CONFIG_HAPTIC_EFFECT is not set
+
+# measure the LRA's continuous-mode f0 and BEMF once, then restore its registers
+# CONFIG_HAPTIC_F0_PROBE is not set
+
+# print 50 ms f0/BEMF register samples during the continuous-mode probe
+# CONFIG_HAPTIC_F0_TRACE is not set
+
+# diagnostic AW8697 waveform gain, capped at 0x40
+# CONFIG_HAPTIC_GAIN is not set
+
+# a look, reading only: the arbiter's channel for the module and who may write through it, the module's type, its ...
+# CONFIG_TORCH is not set
+
+# read by hakios.thyme_torch.c, hakios.torch.c (kernel)
+# CONFIG_TORCH_MAX_S is not set
+
+# read by hakios.thyme_torch.c, hakios.torch.c (kernel)
+# CONFIG_TORCH_SECS is not set
+
+# select the THYME AW8697 diagnostic level or the iOS actuator service
+# CONFIG_UMI_HAPTIC is not set
+
+#
+# Chip, thermal and PMIC (25)
+#
+
+# read the chip's identity from the firmware's shared memory: kern.hakios.soc_* (SoC number, revision, board)
+# CONFIG_SOCINFO is not set
+
+# read the SoC's 27 temperature sensors: kern.hakios.thermal_* and a line in the log; read only
+# CONFIG_THERMAL is not set
+
+# how often the sensors are read, in milliseconds (200 to 60000; 2000) [requires CONFIG_THERMAL]
+# CONFIG_THERMAL_POLL is not set
+
+# hand control back to the loader when the hottest sensor reads this many degrees three times in a row (0: never; ... [requires CONFIG_THERMAL]
+# CONFIG_THERMAL_STOP is not set
+
+# list every block of the power-management chips the SPMI arbiter shows, and read the PMIC's clock; read only
+# CONFIG_PMIC is not set
+
+# read by hakios.thyme_cpufreq.c (kernel)
+# CONFIG_CPUFREQ_DVFS is not set
+
+# read by hakios.thyme_cpufreq.c (kernel)
+# CONFIG_CPUFREQ_STARTUP is not set
+
+# every MS milliseconds, how busy each of our cores was meanwhile, in percent, to the loader's log (tools/frames.py ...
+# CONFIG_CPULOAD is not set
+
+# the memory's bus clock managers ("BCM") in the command database the boot loader left, with what is needed to vote ...
+# CONFIG_DDR is not set
+
+# DDR bandwidth vote left while the test rests (zero sends BCM_COMMIT)
+# CONFIG_DDR_REST is not set
+
+# initial DDR bandwidth vote in the command database (default 0x3fff)
+# CONFIG_DDR_VOTE is not set
+
+# run the memory benchmark after CPU probing (2 runs it on a background thread)
+# CONFIG_MEMBENCH is not set
+
+# read by hakios.pmic.c (kernel)
+# CONFIG_PMIC_CHARGE is not set
+
+# also dump the charger block's registers (slave 2, 0x1000..0x10ff), read only; works without pmic=1
+# CONFIG_PMIC_CHARGER is not set
+
+# log PM8150B gauge and charger state
+# CONFIG_PMIC_FG is not set
+
+# only the clock, not the inventory of every block
+# CONFIG_PMIC_LIST is not set
+
+# read by hakios.pmic.c (kernel)
+# CONFIG_PMIC_MODEM_PON is not set
+
+# read by hakios.pmic.c (kernel)
+# CONFIG_PMIC_MODEM_PON_SID is not set
+
+# read by hakios.thyme_thermal.c (kernel)
+# CONFIG_POWER_TRACE is not set
+
+# read by hakios.socinfo.c (kernel)
+# CONFIG_SOC_SMEM_SIZE is not set
+
+# read by hakios.thyme_thermal.c (kernel)
+# CONFIG_THERMAL_BATTERY_STOP is not set
+
+# a summary line this often (0: only on a rise; 60)
+# CONFIG_THERMAL_LOG is not set
+
+# read by hakios.thyme_thermal.c (kernel)
+# CONFIG_THERMAL_RISE_STOP is not set
+
+# read by hakios.thermal.c (kernel)
+# CONFIG_THERMAL_TM0 is not set
+
+# read by hakios.thermal.c (kernel)
+# CONFIG_THERMAL_TM1 is not set
+
+#
+# Network (4)
+#
+
+# a log line for each of the first N frames on the network interfaces
+# CONFIG_NET_TRACE is not set
+
+# a log line for every name asked of a DNS server and every TCP connection begun (the names go to the log: for ...
+# CONFIG_NET_NAMES is not set
+
+# QEMU's virtio network device as en0 (QEMU only; its bus address means nothing on a phone)
+# CONFIG_VIRTIO_NET is not set
+
+# every DHCP message's type, address, router and DNS options
+# CONFIG_NET_DHCP is not set
+
+#
+# Security stand-ins (2)
+#
+
+# read by kern_minimac.c (kernel)
+# CONFIG_PRIVS is not set
+
+# read by kern_minimac.c (kernel)
+# CONFIG_SBX is not set
+
+#
+# Debugging (6)
+#
+
+# read by user_exception_trace.c (kernel)
+# CONFIG_USTACKS is not set
+
+# read by user_exception_trace.c (kernel)
+# CONFIG_USTACKS_AT is not set
+
+# read by user_exception_trace.c (kernel)
+# CONFIG_USTACKS_COUNT is not set
+
+# read by user_exception_trace.c (kernel)
+# CONFIG_USTACKS_MS is not set
+
+# read by user_exception_trace.c (kernel)
+# CONFIG_USTACKS_THREADS is not set
+
+# read by user_exception_trace.c (kernel)
+# CONFIG_USTACKS_TNAME is not set
+
+#
+# Loader (8)
+#
+
+# read by loader.c (loader)
+# CONFIG_APSS_WDT_BOOT is not set
+
+# read by loader.c (loader)
+# CONFIG_CPU0_RESET_AFTER is not set
+
+# read by loader.c (loader)
+# CONFIG_CPUMASK is not set
+
+# read by loader.c (loader)
+# CONFIG_GAMUT is not set
+
+# read by hakios.thyme_pcie2.c, loader.c (kernel and loader)
+# CONFIG_PCIE2_CC is not set
+
+# read by hakios.thyme_pcie2.c, loader.c (kernel and loader)
+# CONFIG_PCIE2_MHI is not set
+
+# read by loader.c (loader)
+# CONFIG_SERIAL is not set
+
+# read by loader.c (loader)
+# CONFIG_UFS_PROBE is not set
+
+#
+# User space (161)
+#
+
+# read by hakios.thyme_pcie2.c (kernel)
+# CONFIG__PCIE2_CALL is not set
+
+# read by hakios.thyme_pcie2.c (kernel)
+# CONFIG__PCIE2_CALLTYPE is not set
+
+# read by inject_hfr.c (user space)
+# CONFIG_ANIM_MAX is not set
+
+# read by inject_app.c (user space)
+# CONFIG_APPPROF is not set
+
+# read by inject_app.c (user space)
+# CONFIG_APPPROF_SECS is not set
+
+# read by inject_sb.c (user space)
+# CONFIG_AUTOUNLOCK is not set
+
+# the second look this many seconds later (0: no second look; 30)
+# CONFIG_BT_AGAIN is not set
+
+# read by inject.c (user space)
+# CONFIG_CA_METALLIB is not set
+
+# read by HakiosMetalCA.m (user space)
+# CONFIG_CA_PROF is not set
+
+# CoreAnimation's frame clock from the display driver's refresh notifications
+# CONFIG_CA_VBL is not set
+
+# CoreAnimation's switches here as in the window server (inject.c), set before QuartzCore reads them
+# CONFIG_CAENV is not set
+
+# the first frame of the wide camera's real session, for xl camera
+# CONFIG_CAM_DUMP is not set
+
+# read by hakios.thyme_umi_camera.c (kernel)
+# CONFIG_CAM_FOCUS is not set
+
+# read by hakios.thyme_umi_camera.c (kernel)
+# CONFIG_CAM_FRAME_LINES is not set
+
+# read by hakios.thyme_camera.c (kernel)
+# CONFIG_CAM_FRAME_MIN is not set
+
+# read by hakios.thyme_camera.c (kernel)
+# CONFIG_CAM_FRONT_FRAME_MIN is not set
+
+# read by hakios.thyme_umi_camera.c (kernel)
+# CONFIG_CAM_FRONT_HOLD is not set
+
+# read by hakios.thyme_umi_camera.c (kernel)
+# CONFIG_CAM_FRONT_LITE0 is not set
+
+# read by hakios.thyme_umi_camera.c (kernel)
+# CONFIG_CAM_GAIN2 is not set
+
+# read by hakios.thyme_umi_camera.c (kernel)
+# CONFIG_CAM_OIS_PROBE is not set
+
+# the UMI modes the sessions run, whole -- the wide's mode 3 at 3008x2256 and the front's mode 1 at 2592x1940, not a ...
+# CONFIG_CAM_REAL is not set
+
+# read by hakios.thyme_umi_camera.c (kernel)
+# CONFIG_CAM_SHUTTER2 is not set
+
+# read by inject_sb.c (user space)
+# CONFIG_CC_FADE is not set
+
+# read by hakios.thyme_slpi.c (kernel)
+# CONFIG_DIAG_MASK is not set
+
+# read by hakios.thyme_slpi.c (kernel)
+# CONFIG_FASTRPC_ASSIGN is not set
+
+# read by hakios.thyme_slpi.c (kernel)
+# CONFIG_FASTRPC_ATTACH0 is not set
+
+# read by hakios.thyme_slpi.c (kernel)
+# CONFIG_FASTRPC_ATTACH_CLIENT is not set
+
+# read by hakios.thyme_slpi.c (kernel)
+# CONFIG_FASTRPC_ATTACH_DELAY is not set
+
+# read by hakios.thyme_slpi.c (kernel)
+# CONFIG_FASTRPC_ATTACH_LATE is not set
+
+# read by hakios.thyme_slpi.c (kernel)
+# CONFIG_FASTRPC_ATTACH_MID is not set
+
+# read by hakios.thyme_slpi.c (kernel)
+# CONFIG_FASTRPC_ATTACH_TID is not set
+
+# read by hakios.thyme_slpi.c (kernel)
+# CONFIG_FASTRPC_BARE is not set
+
+# read by hakios.thyme_slpi.c (kernel)
+# CONFIG_FASTRPC_CALL is not set
+
+# read by hakios.thyme_slpi.c (kernel)
+# CONFIG_FASTRPC_CLIENT is not set
+
+# read by hakios.thyme_slpi.c (kernel)
+# CONFIG_FASTRPC_CLOSE is not set
+
+# read by hakios.thyme_slpi.c (kernel)
+# CONFIG_FASTRPC_CREATE is not set
+
+# read by hakios.thyme_slpi.c (kernel)
+# CONFIG_FASTRPC_CREATE_PD is not set
+
+# read by hakios.thyme_slpi.c (kernel)
+# CONFIG_FASTRPC_CREATE_PROBE is not set
+
+# read by hakios.thyme_slpi.c (kernel)
+# CONFIG_FASTRPC_DEBUG is not set
+
+# read by hakios.thyme_slpi.c (kernel)
+# CONFIG_FASTRPC_DELAY is not set
+
+# read by hakios.thyme_slpi.c (kernel)
+# CONFIG_FASTRPC_EARLY is not set
+
+# read by hakios.thyme_slpi.c (kernel)
+# CONFIG_FASTRPC_GROW_AFTER is not set
+
+# read by hakios.thyme_slpi.c (kernel)
+# CONFIG_FASTRPC_GROW_DDR is not set
+
+# read by hakios.thyme_slpi.c (kernel)
+# CONFIG_FASTRPC_GROW_KB is not set
+
+# read by hakios.thyme_slpi.c (kernel)
+# CONFIG_FASTRPC_HEAP_MB is not set
+
+# read by hakios.thyme_slpi.c (kernel)
+# CONFIG_FASTRPC_HEAP_SMEM is not set
+
+# read by hakios.thyme_slpi.c (kernel)
+# CONFIG_FASTRPC_LHANDLE is not set
+
+# read by hakios.thyme_slpi.c (kernel)
+# CONFIG_FASTRPC_LISTENER1 is not set
+
+# read by hakios.thyme_slpi.c (kernel)
+# CONFIG_FASTRPC_LISTENER_TID is not set
+
+# read by hakios.thyme_slpi.c (kernel)
+# CONFIG_FASTRPC_OPEN_AFTER is not set
+
+# read by hakios.thyme_slpi.c (kernel)
+# CONFIG_FASTRPC_OPEN_ASYNC is not set
+
+# read by hakios.thyme_slpi.c (kernel)
+# CONFIG_FASTRPC_OPEN_PD is not set
+
+# read by hakios.thyme_slpi.c (kernel)
+# CONFIG_FASTRPC_OPEN_REGISTRY is not set
+
+# read by hakios.thyme_slpi.c (kernel)
+# CONFIG_FASTRPC_OPEN_WAIT is not set
+
+# read by hakios.thyme_slpi.c (kernel)
+# CONFIG_FASTRPC_PD is not set
+
+# read by hakios.thyme_slpi.c (kernel)
+# CONFIG_FASTRPC_PHONE is not set
+
+# read by hakios.thyme_slpi.c (kernel)
+# CONFIG_FASTRPC_RESTART is not set
+
+# read by hakios.thyme_slpi.c (kernel)
+# CONFIG_FASTRPC_SMMU is not set
+
+# read by hakios.thyme_slpi.c (kernel)
+# CONFIG_FASTRPC_STATIC_OPEN is not set
+
+# read by hakios.thyme_slpi.c (kernel)
+# CONFIG_FASTRPC_TID is not set
+
+# read by hakios.thyme_slpi.c (kernel)
+# CONFIG_FASTRPC_WAIT is not set
+
+# not even with a GPU; gl=1: also without one, by Mesa's software driver (slow; for working on eagl.c in QEMU)
+# CONFIG_GL is not set
+
+# read by inject.c (user space)
+# CONFIG_GLCOMPILE is not set
+
+# read by inject.c (user space)
+# CONFIG_GLNO is not set
+
+# read by inject.c (user space)
+# CONFIG_GLSB3 is not set
+
+# the renderer is made to answer that it has those functions after all
+# CONFIG_GLYES is not set
+
+# Turnip's GPU trace of every render pass (u_trace) into a file, printed during the run
+# CONFIG_M2V_UTRACE is not set
+
+# read by HakiosMetalCA.m (user space)
+# CONFIG_METAL_ALL is not set
+
+# add installed applications.
+# CONFIG_METAL_APPS is not set
+
+# this queue's command buffers recorded by a thread of hakios-metal's own (deferred recording), so that the window ...
+# CONFIG_METAL_DEFER is not set
+
+# read by HakiosMetalCA.m (user space)
+# CONFIG_METAL_DUMP is not set
+
+# each draw of a sysmem pass timed alone, by program (only sysmem passes are: without metal_gmem=1)
+# CONFIG_METAL_FPS is not set
+
+# read by HakiosMetalCA.m (user space)
+# CONFIG_METAL_GMEM is not set
+
+# GMEM for a pass whose like had at least N draws in the frame before (hakios_metal_cb_set_gmem_min_draws), sysmem for ...
+# CONFIG_METAL_GMEM_DRAWS is not set
+
+# read by HakiosMetalCA.m (user space)
+# CONFIG_METAL_GMEM_OFF is not set
+
+# read by HakiosMetalCA.m (user space)
+# CONFIG_METAL_LUMA_BOOST is not set
+
+# read by HakiosMetalCA.m (user space)
+# CONFIG_METAL_M2V is not set
+
+# read by HakiosMetalCA.m (user space)
+# CONFIG_METAL_SKIP is not set
+
+# read by HakiosMetalCA.m (user space)
+# CONFIG_METAL_TRACE is not set
+
+# read by inject.c (user space)
+# CONFIG_METAL_WATCH is not set
+
+# hand the PBL an address other than the file's
+# CONFIG_PCIE2_ADDR is not set
+
+# read by hakios.thyme_pcie2.c (kernel)
+# CONFIG_PCIE2_BHI is not set
+
+# zero the real image in place, to keep the file's address and size while its content is wrong
+# CONFIG_PCIE2_BHI_BAD is not set
+
+# read by hakios.thyme_pcie2.c (kernel)
+# CONFIG_PCIE2_CARDSUB is not set
+
+# Read both subscriptions on separate NAS clients
+# CONFIG_PCIE2_DSDS_PROBE is not set
+
+# sample BHI_EXECENV and BHI_STATUS every millisecond for the first 500 ms after the doorbell, logging every change
+# CONFIG_PCIE2_EETRACE is not set
+
+# read by hakios.thyme_pcie2.c (kernel)
+# CONFIG_PCIE2_EXID is not set
+
+# read by hakios.thyme_pcie2.c (kernel)
+# CONFIG_PCIE2_IMG is not set
+
+# hand the PBL a size other than the file's
+# CONFIG_PCIE2_IMGSZ is not set
+
+# the accepted leg f0 itself (APN "ims", profile 2, mux 4, 0x32 = 0xff) runs family 4 first instead of 6; the captured
+# CONFIG_PCIE2_IMS_F0V4 is not set
+
+# read by hakios.thyme_pcie2.c (kernel)
+# CONFIG_PCIE2_IMS_V4 is not set
+
+# read by hakios.thyme_pcie2.c (kernel)
+# CONFIG_PCIE2_IMSDCM_ASK_FAMILY is not set
+
+# read by hakios.thyme_pcie2.c (kernel)
+# CONFIG_PCIE2_IMSDCM_KEEP_ASK is not set
+
+# run 205643's stack asked the daemon (0x20) without ever sending its bind (0x21), so the bound/ready gates
+# CONFIG_PCIE2_IMSDCM_NOBIND is not set
+
+# read by hakios.thyme_pcie2.c (kernel)
+# CONFIG_PCIE2_INB is not set
+
+# where in the DT's pool the modem finds the image
+# CONFIG_PCIE2_IOVA is not set
+
+# leave the endpoint's PERST alone
+# CONFIG_PCIE2_KEEP is not set
+
+# leave the MHI registers exactly as Android does before the load
+# CONFIG_PCIE2_MHIRAW is not set
+
+# the vendor's md_enable_dma order -- the GIC MBI page in the same context, then the endpoint's MSI.
+# CONFIG_PCIE2_MSI is not set
+
+# read by hakios.thyme_pcie2.c (kernel)
+# CONFIG_PCIE2_NO_SMS is not set
+
+# read by hakios.thyme_pcie2.c (kernel)
+# CONFIG_PCIE2_NR is not set
+
+# read by hakios.thyme_pcie2.c (kernel)
+# CONFIG_PCIE2_PDC_CMCC is not set
+
+# the CMCC selection stays for the whole boot
+# CONFIG_PCIE2_PDC_KEEP is not set
+
+# read by hakios.thyme_pcie2.c (kernel)
+# CONFIG_PCIE2_PERST is not set
+
+# read by hakios.thyme_pcie2.c (kernel)
+# CONFIG_PCIE2_PERST_EARLY is not set
+
+# the vendor's order -- the link is up first (the controller driver proves the endpoint), then the ESOC power-on
+# CONFIG_PCIE2_PON_LATE is not set
+
+# read by hakios.thyme_pcie2.c (kernel)
+# CONFIG_PCIE2_POWER is not set
+
+# read by hakios.thyme_pcie2.c (kernel)
+# CONFIG_PCIE2_RESET is not set
+
+# read by hakios.thyme_pcie2.c (kernel)
+# CONFIG_PCIE2_SID is not set
+
+# read by hakios.thyme_pcie2.c (kernel)
+# CONFIG_PCIE2_SURVEY is not set
+
+# read by hakios.thyme_pcie2.c (kernel)
+# CONFIG_PCIE2_TEST is not set
+
+# the value written to BHI_IMGTXDB. The sentinel 0x1234567 was only ever a way to see the doorbell answer; the PBL ...
+# CONFIG_PCIE2_TXDB is not set
+
+# read by hakios.thyme_pcie2.c (kernel)
+# CONFIG_PCIE2_UISWITCH is not set
+
+# read by hakios.thyme_pcie2.c (kernel)
+# CONFIG_PCIE2_WIN_BASE is not set
+
+# read by hakios.thyme_pcie2.c (kernel)
+# CONFIG_PCIE2_WIN_STOP is not set
+
+# the root is to be the Darwin root volume on /dev/DEV -- the phone's flash, read only
+# CONFIG_ROOT_APFS is not set
+
+# read by hakios.thyme_slpi.c (kernel)
+# CONFIG_SERVREG is not set
+
+# read by hakios.thyme_slpi.c (kernel)
+# CONFIG_SLPI is not set
+
+# read by hakios.thyme_slpi.c (kernel)
+# CONFIG_SLPI_AGAIN is not set
+
+# read by hakios.thyme_slpi.c (kernel)
+# CONFIG_SLPI_APR_WAIT is not set
+
+# let the system start first. The loader fetches this log every few seconds while the kernel runs, so a step that ...
+# CONFIG_SLPI_DELAY is not set
+
+# read by hakios.thyme_slpi.c (kernel)
+# CONFIG_SLPI_DUMP_HEX is not set
+
+# read by hakios.thyme_slpi.c (kernel)
+# CONFIG_SLPI_DUMP_ITEM is not set
+
+# read by hakios.thyme_slpi.c (kernel)
+# CONFIG_SLPI_HEAP_PA is not set
+
+# read by hakios.thyme_slpi.c (kernel)
+# CONFIG_SLPI_HEAP_SIZE is not set
+
+# read by hakios.thyme_slpi.c (kernel)
+# CONFIG_SLPI_KEEP is not set
+
+# read by hakios.thyme_slpi.c (kernel)
+# CONFIG_SLPI_LISTEN is not set
+
+# read by hakios.thyme_slpi.c (kernel)
+# CONFIG_SLPI_NEW is not set
+
+# read by hakios.thyme_slpi.c (kernel)
+# CONFIG_SLPI_PAUSE is not set
+
+# read by hakios.thyme_slpi.c (kernel)
+# CONFIG_SLPI_PHASE is not set
+
+# read by hakios.thyme_slpi.c (kernel)
+# CONFIG_SLPI_RETURN is not set
+
+# read by hakios.thyme_slpi.c (kernel)
+# CONFIG_SLPI_SLEEP is not set
+
+# read by hakios.thyme_slpi.c (kernel)
+# CONFIG_SLPI_SLEEP_VALUE is not set
+
+# read by hakios.thyme_slpi.c (kernel)
+# CONFIG_SLPI_SMEM_DUMP is not set
+
+# read by hakios.thyme_slpi.c (kernel)
+# CONFIG_SLPI_STEP is not set
+
+# read by hakios.thyme_slpi.c (kernel)
+# CONFIG_SLPI_WAIT is not set
+
+# read shared-memory item N every 20 s once step 10 has run
+# CONFIG_SLPI_WATCH_ITEM is not set
+
+# read by hakios.thyme_slpi.c (kernel)
+# CONFIG_SNS is not set
+
+# read by hakios.thyme_slpi.c (kernel)
+# CONFIG_SNS_ACCEL_DIRECT is not set
+
+# read by hakios.thyme_slpi.c (kernel)
+# CONFIG_SNS_ASK_NAME is not set
+
+# read by hakios.thyme_slpi.c (kernel)
+# CONFIG_SNS_CLIENT_PROBE is not set
+
+# read by hakios.thyme_slpi.c (kernel)
+# CONFIG_SNS_CLIENT_TRIES is not set
+
+# read by hakios.thyme_slpi.c (kernel)
+# CONFIG_SNS_GYRO_DIRECT is not set
+
+# the listener and the file service stay, but no SNS message goes out
+# CONFIG_SNS_QUIET is not set
+
+# read by hakios.thyme_slpi.c (kernel)
+# CONFIG_SNS_RAW is not set
+
+# read by hakios.thyme_slpi.c (kernel)
+# CONFIG_SNS_REGISTRY_CLIENT is not set
+
+# read by hakios.thyme_slpi.c (kernel)
+# CONFIG_SNS_REGISTRY_PROBE is not set
+
+# read by hakios.thyme_slpi.c (kernel)
+# CONFIG_SNS_REGISTRY_UPLOAD is not set
+
+# read by hakios.thyme_slpi.c (kernel)
+# CONFIG_SNS_REGISTRY_WRITE is not set
+
+# wait N seconds before the first sensor message
+# CONFIG_SNS_START_DELAY is not set
+
+# read by hakios.thyme_slpi.c (kernel)
+# CONFIG_SNS_UPLOAD_ROUNDS is not set
+
+# read by hakios.thyme_slpi.c (kernel)
+# CONFIG_SNS_WRITE_TRIES is not set
+
+# read by inject_sb.c (user space)
+# CONFIG_SWITCHER_WALLPAPER is not set
+
+# Turnip's TU_DEBUG in the window server (sysmem, gmem, forcebin, ...)
+# CONFIG_TU_DEBUG is not set
+
+# the system's own "Reduce Transparency" and "Reduce Motion" (Settings, Accessibility), for this
+# CONFIG_UI_LITE is not set
+
+# read by hakios.thyme_baseband.cpp (kernel)
+# CONFIG_UMI_RTPOK is not set
+
+# read by hakios.thyme_baseband.cpp (kernel)
+# CONFIG_UMI_VOPS is not set
+
+# read by hakios.thyme_usb.c (kernel)
+# CONFIG_USB_GADGET is not set
+
+# read by init.c (user space)
+# CONFIG_VAR_HFS is not set
+
+# the window that shows the wallpaper rasterized by the window server (CALayer's shouldRasterize), drawn from one ...
+# CONFIG_WALLPAPER_CACHE is not set
+
+# the wallpaper as one still picture
+# CONFIG_WALLPAPER_FREEZE is not set
+
+#
+# Extra arguments (1)
+#
+
+# more kernel arguments, as `name=value` words in quotes; each name must be one docs/boot-args.md lists
+# CONFIG_BOOTARGS is not set
+
+#
+# Bluetooth (4)
+#
+
+# start the Bluetooth controller path selected by the build
+# CONFIG_BT is not set
+
+# read by hakios.thyme_bluetooth.c (kernel)
+# CONFIG_BT_BAUD is not set
+
+# start the THYME QCA6390 Bluetooth runtime service
+# CONFIG_UMI_BT is not set
+
+# run a THYME QCA6390 Bluetooth diagnostic level
+# CONFIG_UMI_BT_PROBE is not set
+

@@ -1,0 +1,7 @@
+# drivers/input/conf: the MOTO Edge S (nio) Novatek NT36672C touch controller.
+
+driver NIO_TOUCH
+	file    bsd/dev/hakios.nio_touch.c
+	help    Novatek NT36672C on the MOTO Edge S qupv3_se13 SPI host @0xa94000
+	help    (9.6 MHz MODE_0, reset GPIO50, IRQ GPIO24 edge, touchscreen=1).
+	help    Needs the Geni SPI host transport hakios_nio_spi_transfer().

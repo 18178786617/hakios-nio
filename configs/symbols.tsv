@@ -1,0 +1,514 @@
+_PCIE2_CALL	arg	_pcie2_call	User space	k	hakios.thyme_pcie2.c	
+_PCIE2_CALLTYPE	arg	_pcie2_calltype	User space	k	hakios.thyme_pcie2.c	
+ADRENO	arg	adreno	GPU and display	k	hakios.adreno.c,hakios.thyme_adreno.c	
+ADRENO_BLIND	arg	adreno_blind	GPU and display	k	hakios.adreno.c,hakios.thyme_adreno.c	
+ADRENO_DIRTY	arg	adreno_dirty	GPU and display	k	hakios.adreno.c,hakios.thyme_adreno.c	
+ADRENO_FINE	arg	adreno_fine	GPU and display	k	hakios.adreno.c,hakios.thyme_adreno.c	the newest step waits like that before every single access
+ADRENO_KEEP	arg	adreno_keep	GPU and display	k	hakios.adreno.c,hakios.thyme_adreno.c	
+ADRENO_ONLY	arg	adreno_only	GPU and display	k	hakios.adreno.c,hakios.thyme_adreno.c	step K alone (what steps 6 to 10 need, they check for themselves: within one session of the loader, power and clocks stay as an earlier run left them)
+ADRENO_PAUSE	arg	adreno_pause	GPU and display	k	hakios.adreno.c,hakios.thyme_adreno.c	how long the newest step waits after announcing a group of accesses (default 2200)
+ADRENO_RETURN	arg	adreno_return	GPU and display	k	hakios.adreno.c,hakios.thyme_adreno.c	when all is over, go back to the loader instead of starting the system
+ADRENO_SKIP	arg	adreno_skip	GPU and display	k	hakios.adreno.c,hakios.thyme_adreno.c	leave out the steps whose bits are set (bit 2 = step 2)
+ADRENO_SPEED	arg	adreno_speed	GPU and display	k	hakios.adreno.c,hakios.thyme_adreno.c	step 17 asks the GMU for the 3D core's Nth speed: 1 315 MHz, 2 450 MHz, 3 550 MHz (the default: the most this phone's GPU is rated for)
+ADRENO_STREAM1	arg	adreno_stream1	GPU and display	k	hakios.adreno.c,hakios.thyme_adreno.c	step 18 leaves the core's second stream out (0) or gives it an empty context of its own (2): what the SMMU then records shows what the core
+ADRENO_WATCH	arg	adreno_watch	GPU and display	k	hakios.adreno.c,hakios.thyme_adreno.c	after the last step, say once a second for S seconds (default 20) that the machine is still alive, and what was written last
+ADSP_AGAIN	arg	adsp_again	Audio and battery	k	hakios.adsp.c,hakios.thyme_adsp.c	
+ADSP_APR_WAIT	arg	adsp_apr_wait	Audio and battery	k	hakios.adsp.c,hakios.thyme_adsp.c	
+ADSP_KEEP	arg	adsp_keep	Audio and battery	k	hakios.adsp.c,hakios.thyme_adsp.c	
+ADSP_LISTEN	arg	adsp_listen	Audio and battery	k	hakios.adsp.c,hakios.thyme_adsp.c	
+ADSP_NEW	arg	adsp_new	Audio and battery	k	hakios.adsp.c,hakios.thyme_adsp.c	
+ADSP_PAUSE	arg	adsp_pause	Audio and battery	k	hakios.adsp.c,hakios.thyme_adsp.c	
+ADSP_RETURN	arg	adsp_return	Audio and battery	k	hakios.adsp.c,hakios.thyme_adsp.c	
+ADSP_START_DELAY	arg	adsp_start_delay	Audio and battery	k	hakios.thyme_adsp.c	
+ADSP_STEP	arg	adsp_step	Audio and battery	k	hakios.adsp.c,hakios.thyme_adsp.c	
+ADSP_UMI	arg	adsp_umi	Audio and battery	k	hakios.thyme_adsp.c,hakios.thyme_sound.c	
+ADSP_WAIT	arg	adsp_wait	Audio and battery	k	hakios.adsp.c,hakios.thyme_adsp.c	
+ANIM_MAX	arg	anim_max	User space	u	inject_hfr.c	
+APFS_CHEAP	arg	apfs_cheap	Storage and APFS	k	apfs_vfsops.c	
+APFS_CHECK	arg	apfs_check	Storage and APFS	k	hakios.apfs_check.c	walk the whole volume and print only the totals
+APFS_CHUNK	arg	apfs_chunk	Storage and APFS	k	hakios.apfs_check.c	
+APFS_CONTENTS	arg	apfs_contents	Storage and APFS	k	hakios.apfs_check.c	no file is read at all, only looked up and stat'ed -- how long the walk itself takes, the directories and the inodes
+APFS_DEPTH	arg	apfs_depth	Storage and APFS	k	hakios.apfs_check.c	go no deeper than N levels below where the walk starts (1 = only the entries of that directory; 0 = no limit)
+APFS_DEV	arg	apfs_dev	Storage and APFS	k	hakios.apfs_check.c	the device to mount for modes 1 to 3 and 6 (default rvblk0)
+APFS_HASH	arg	apfs_hash	Storage and APFS	k	hakios.apfs_check.c	
+APFS_MAX	arg	apfs_max	Storage and APFS	k	hakios.apfs_check.c	stop after N entries (and say how memory stood on the way): for finding out what a walk that never comes back runs into
+APFS_META_CLUSTER	arg	apfs_meta_cluster	Storage and APFS	k	apfs_vfsops.c	
+APFS_MNT	arg	apfs_mnt	Storage and APFS	k	hakios.apfs_check.c	where to mount it for mode 6 (default /private/var/apfs-check)
+APFS_PAR	arg	apfs_par	Storage and APFS	k	apfs_vfsops.c	at most N threads on one request, the caller's included (default: four, or the processors if fewer -- see apfs_pool_start(); 1 turns the helpers off)
+APFS_ROOT_C	arg	apfs_root_c	Storage and APFS	k	apfs_vfsops.c	
+APFS_ROOT_V	arg	apfs_root_v	Storage and APFS	k	apfs_vfsops.c	
+APFS_ROUND	arg	apfs_round	Storage and APFS	k	apfs_vfsops.c	
+APFS_SKIP	arg	apfs_skip	Storage and APFS	k	hakios.apfs_check.c	directories not to go into, as paths inside the volume, comma separated
+APFS_SPARSE	arg	apfs_sparse	Storage and APFS	k	hakios.sparse.c	
+APFS_STORE_LEN	arg	apfs_store_len	Storage and APFS	k	hakios.apfs_check.c	how many bytes of payload (default 40000)
+APFS_STORE_NOTE	arg	apfs_store_note	Storage and APFS	k	hakios.apfs_check.c	the writer's own number, kept in the header (default 0)
+APFS_STORE_SEED	arg	apfs_store_seed	Storage and APFS	k	hakios.apfs_check.c	which pattern (default 1); a different seed is a different payload
+APFS_SUBTREE	arg	apfs_subtree	Storage and APFS	k	hakios.apfs_check.c	walk only that part of the volume
+APFS_THREADS	arg	apfs_threads	Storage and APFS	k	hakios.apfs_check.c	how many, for mode 5 (default 4)
+APFS_UBC_READ	arg	apfs_ubc_read	Storage and APFS	k	apfs_vfsops.c	
+APFS_VOLUME	arg	apfs_volume	Storage and APFS	k	hakios.apfs_check.c	a volume for user space in an ordinary boot
+APFS_VOLUME_AT	arg	apfs_volume_at	Storage and APFS	k	hakios.apfs_check.c	
+APFS_WALKERS	arg	apfs_walkers	Storage and APFS	k	hakios.apfs_check.c	one of N walkers; a subdirectory is left on the shared stack (par_push)
+APFS_WRITE_AT	arg	apfs_write_at	Storage and APFS	k	hakios.apfs_check.c	where in the file (default 0)
+APFS_WRITE_BYTE	arg	apfs_write_byte	Storage and APFS	k	hakios.apfs_check.c	what to fill them with (default 0xa5)
+APFS_WRITE_LEN	arg	apfs_write_len	Storage and APFS	k	hakios.apfs_check.c	how many bytes (default 4096, at most APFS_WRITE_MAX)
+APFS_WRITE_PATH	arg	apfs_write_path	Storage and APFS	k	hakios.apfs_check.c	the file in it, by path from the volume's root
+APPLOG	arg	applog	CPU, memory and boot	k	(patch)	
+APPLOG_NAME	arg	applog_name	CPU, memory and boot	k	(patch)	
+APPPROF	arg	appprof	User space	u	inject_app.c	
+APPPROF_SECS	arg	appprof_secs	User space	u	inject_app.c	
+APSS_WDT_BOOT	arg	apss_wdt_boot	Loader	l	loader.c	
+AUTOUNLOCK	arg	autounlock	User space	u	inject_sb.c	
+BATTERY	arg	battery	Audio and battery	kl	hakios.adsp.c,hakios.battery.c,hakios.thyme_adsp.c,hakios.thyme_slpi.c,loader.c	
+BATTMGR	arg	battmgr	Audio and battery	k	hakios.adsp.c,hakios.thyme_adsp.c,hakios.thyme_slpi.c	every property once, for the log (which number is which on this phone's firmware)
+BT	arg	bt	Bluetooth	k	hakios.bt.c,hakios.thyme_bluetooth.c	start the Bluetooth controller path selected by the build
+BT_AGAIN	arg	bt_again	User space	k	hakios.bt.c	the second look this many seconds later (0: no second look; 30)
+BT_BAUD	arg	bt_baud	Bluetooth	k	hakios.thyme_bluetooth.c	
+BUTTONS	arg	buttons	Touch and buttons	k	hakios.buttons.c,hakios.thyme_keys.c	
+BUTTONS_STEPS	arg	buttons_steps	Touch and buttons	k	hakios.buttons.c	
+CA_METALLIB	arg	ca_metallib	User space	u	inject.c	
+CA_PROF	arg	ca_prof	User space	u	HakiosMetalCA.m	
+CA_VBL	arg	ca_vbl	User space	u	inject.c	CoreAnimation's frame clock from the display driver's refresh notifications
+CAENV	arg	caenv	User space	u	inject.c,inject_sb.c	CoreAnimation's switches here as in the window server (inject.c), set before QuartzCore reads them
+CAM_AFTER	arg	cam_after	Cameras	k	hakios.camera.c,hakios.thyme_camera.c	
+CAM_DUMP	arg	cam_dump	User space	k	hakios.thyme_camera.c	the first frame of the wide camera's real session, for xl camera
+CAM_FAKE	arg	cam_fake	Cameras	k	hakios.camera.c,hakios.thyme_camera.c	
+CAM_FAKE_FPS	arg	cam_fake_fps	Cameras	k	hakios.camera.c,hakios.thyme_camera.c	
+CAM_FOCUS	arg	cam_focus	User space	k	hakios.thyme_umi_camera.c	
+CAM_FRAME_LINES	arg	cam_frame_lines	User space	k	hakios.thyme_umi_camera.c	
+CAM_FRAME_MIN	arg	cam_frame_min	User space	k	hakios.thyme_camera.c	
+CAM_FRAMES	arg	cam_frames	Cameras	k	hakios.camera.c,hakios.thyme_camera.c	
+CAM_FRONT_FRAME_MIN	arg	cam_front_frame_min	User space	k	hakios.thyme_camera.c	
+CAM_FRONT_HOLD	arg	cam_front_hold	User space	k	hakios.thyme_umi_camera.c	
+CAM_FRONT_LITE0	arg	cam_front_lite0	User space	k	hakios.thyme_umi_camera.c	
+CAM_GAIN	arg	cam_gain	Cameras	k	hakios.camera.c,hakios.thyme_camera.c,hakios.thyme_umi_camera.c	
+CAM_GAIN2	arg	cam_gain2	User space	k	hakios.thyme_umi_camera.c	
+CAM_KEEP_MB	arg	cam_keep_mb	Cameras	k	hakios.camera.c,hakios.thyme_camera.c	
+CAM_MODE	arg	cam_mode	Cameras	k	hakios.camera.c,hakios.thyme_camera.c,hakios.thyme_umi_camera.c	
+CAM_OIS_PROBE	arg	cam_ois_probe	User space	k	hakios.thyme_umi_camera.c	
+CAM_PATTERN	arg	cam_pattern	Cameras	k	hakios.camera.c,hakios.thyme_camera.c	
+CAM_REAL	arg	cam_real	User space	k	hakios.thyme_camera.c	the UMI modes the sessions run, whole -- the wide's mode 3 at 3008x2256 and the front's mode 1 at 2592x1940, not a centre crop
+CAM_SENSOR	arg	cam_sensor	Cameras	k	hakios.camera.c,hakios.thyme_camera.c,hakios.thyme_umi_camera.c	the S5K3T2 on CSIPHY 4 (DT cam-sensor@2) instead of the S5KHMX: its own CCI pins, reset, MCLK4 (24 MHz from camcc's PLL2), power
+CAM_SETTLE	arg	cam_settle	Cameras	k	hakios.camera.c,hakios.thyme_camera.c	
+CAM_SHUTTER	arg	cam_shutter	Cameras	k	hakios.camera.c,hakios.thyme_camera.c,hakios.thyme_umi_camera.c	
+CAM_SHUTTER2	arg	cam_shutter2	User space	k	hakios.thyme_umi_camera.c	
+CAM_VBLANK	arg	cam_vblank	Cameras	k	hakios.camera.c,hakios.thyme_camera.c	
+CC_FADE	arg	cc_fade	User space	u	inject_sb.c	
+CDSP	arg	cdsp	Touch and buttons	k	hakios.thyme_keys.c	
+CPU0_RESET_AFTER	arg	cpu0_reset_after	Loader	l	loader.c	
+CPUFREQ_DVFS	arg	cpufreq_dvfs	Chip, thermal and PMIC	k	hakios.thyme_cpufreq.c	
+CPUFREQ_STARTUP	arg	cpufreq_startup	Chip, thermal and PMIC	k	hakios.thyme_cpufreq.c	
+CPULOAD	arg	cpuload	Chip, thermal and PMIC	k	hakios.cpufreq.c,hakios.thyme_cpufreq.c	every MS milliseconds, how busy each of our cores was meanwhile, in percent, to the loader's log (tools/frames.py shows it per gesture)
+CPUMASK	arg	cpumask	Loader	l	loader.c	
+DDR	arg	ddr	Chip, thermal and PMIC	k	hakios.cpufreq.c,hakios.thyme_cpufreq.c	the memory's bus clock managers ("BCM") in the command database the boot loader left, with what is needed to vote for bandwidth on them -- only read
+DDR_REST	arg	ddr_rest	Chip, thermal and PMIC	k	hakios.cpufreq.c,hakios.thyme_cpufreq.c	DDR bandwidth vote left while the test rests (zero sends BCM_COMMIT)
+DDR_VOTE	arg	ddr_vote	Chip, thermal and PMIC	k	hakios.cpufreq.c,hakios.thyme_cpufreq.c	initial DDR bandwidth vote in the command database (default 0x3fff)
+DIAG_MASK	arg	diag_mask	User space	k	hakios.thyme_slpi.c	
+DISPLAY_PROBE	arg	display_probe	GPU and display	k	hakios.adreno.c,hakios.thyme_adreno.c	before any step: read what the firmware left the display controller doing (display_probe() below; two clocks are turned on, nothing else written)
+FASTRPC_ASSIGN	arg	fastrpc_assign	User space	k	hakios.thyme_slpi.c	
+FASTRPC_ATTACH0	arg	fastrpc_attach0	User space	k	hakios.thyme_slpi.c	
+FASTRPC_ATTACH_CLIENT	arg	fastrpc_attach_client	User space	k	hakios.thyme_slpi.c	
+FASTRPC_ATTACH_DELAY	arg	fastrpc_attach_delay	User space	k	hakios.thyme_slpi.c	
+FASTRPC_ATTACH_LATE	arg	fastrpc_attach_late	User space	k	hakios.thyme_slpi.c	
+FASTRPC_ATTACH_MID	arg	fastrpc_attach_mid	User space	k	hakios.thyme_slpi.c	
+FASTRPC_ATTACH_TID	arg	fastrpc_attach_tid	User space	k	hakios.thyme_slpi.c	
+FASTRPC_BARE	arg	fastrpc_bare	User space	k	hakios.thyme_slpi.c	
+FASTRPC_CALL	arg	fastrpc_call	User space	k	hakios.thyme_slpi.c	
+FASTRPC_CLIENT	arg	fastrpc_client	User space	k	hakios.thyme_slpi.c	
+FASTRPC_CLOSE	arg	fastrpc_close	User space	k	hakios.thyme_slpi.c	
+FASTRPC_CREATE	arg	fastrpc_create	User space	k	hakios.thyme_slpi.c	
+FASTRPC_CREATE_PD	arg	fastrpc_create_pd	User space	k	hakios.thyme_slpi.c	
+FASTRPC_CREATE_PROBE	arg	fastrpc_create_probe	User space	k	hakios.thyme_slpi.c	
+FASTRPC_DEBUG	arg	fastrpc_debug	User space	k	hakios.thyme_slpi.c	
+FASTRPC_DELAY	arg	fastrpc_delay	User space	k	hakios.thyme_slpi.c	
+FASTRPC_EARLY	arg	fastrpc_early	User space	k	hakios.thyme_slpi.c	
+FASTRPC_GROW_AFTER	arg	fastrpc_grow_after	User space	k	hakios.thyme_slpi.c	
+FASTRPC_GROW_DDR	arg	fastrpc_grow_ddr	User space	k	hakios.thyme_slpi.c	
+FASTRPC_GROW_KB	arg	fastrpc_grow_kb	User space	k	hakios.thyme_slpi.c	
+FASTRPC_HEAP_MB	arg	fastrpc_heap_mb	User space	k	hakios.thyme_slpi.c	
+FASTRPC_HEAP_SMEM	arg	fastrpc_heap_smem	User space	k	hakios.thyme_slpi.c	
+FASTRPC_LHANDLE	arg	fastrpc_lhandle	User space	k	hakios.thyme_slpi.c	
+FASTRPC_LISTENER1	arg	fastrpc_listener1	User space	k	hakios.thyme_slpi.c	
+FASTRPC_LISTENER_TID	arg	fastrpc_listener_tid	User space	k	hakios.thyme_slpi.c	
+FASTRPC_OPEN_AFTER	arg	fastrpc_open_after	User space	k	hakios.thyme_slpi.c	
+FASTRPC_OPEN_ASYNC	arg	fastrpc_open_async	User space	k	hakios.thyme_slpi.c	
+FASTRPC_OPEN_PD	arg	fastrpc_open_pd	User space	k	hakios.thyme_slpi.c	
+FASTRPC_OPEN_REGISTRY	arg	fastrpc_open_registry	User space	k	hakios.thyme_slpi.c	
+FASTRPC_OPEN_WAIT	arg	fastrpc_open_wait	User space	k	hakios.thyme_slpi.c	
+FASTRPC_PD	arg	fastrpc_pd	User space	k	hakios.thyme_slpi.c	
+FASTRPC_PHONE	arg	fastrpc_phone	User space	k	hakios.thyme_slpi.c	
+FASTRPC_RESTART	arg	fastrpc_restart	User space	k	hakios.thyme_slpi.c	
+FASTRPC_SMMU	arg	fastrpc_smmu	User space	k	hakios.thyme_slpi.c	
+FASTRPC_STATIC_OPEN	arg	fastrpc_static_open	User space	k	hakios.thyme_slpi.c	
+FASTRPC_TID	arg	fastrpc_tid	User space	k	hakios.thyme_slpi.c	
+FASTRPC_WAIT	arg	fastrpc_wait	User space	k	hakios.thyme_slpi.c	
+FB_BEAM	arg	fb_beam	GPU and display	k	MiniIOMobileFramebuffer.cpp	frames written to the panel's memory whenever their beat comes, as before
+FB_BEAT	arg	fb_beat	GPU and display	k	MiniIOMobileFramebuffer.cpp	
+FB_CA_HZ	arg	fb_ca_hz	GPU and display	k	MiniIOMobileFramebuffer.cpp	the refresh rate told to CoreAnimation (IOMFBDisplayRefresh) when it is not to be fb_hz's
+FB_CLEAN	arg	fb_clean	GPU and display	k	MiniIOMobileFramebuffer.cpp	leave what is drawn into the panel's memory in this processor's cache, as this driver did before
+FB_DIFF	arg	fb_diff	GPU and display	k	MiniIOMobileFramebuffer.cpp	which pixels of the panel each frame changed (it costs: the panel's memory is slow to read)
+FB_DUMP	arg	fb_dump	GPU and display	k	MiniIOMobileFramebuffer.cpp	the pixels of one row of a layer, as the layer's memory holds them (a pixel is 0xAARRGGBB in these words, BGRA in the memory), `n` of them from panel
+FB_DUMP_EVERY	arg	fb_dump_every	GPU and display	k	MiniIOMobileFramebuffer.cpp	after the first, another sample every E seconds -- a band that comes and goes is followed frame after frame
+FB_DUMP_TIMES	arg	fb_dump_times	GPU and display	k	MiniIOMobileFramebuffer.cpp	
+FB_FILTER	arg	fb_filter	GPU and display	k	MiniIOMobileFramebuffer.cpp	the picture is scaled to the panel nearest neighbour, as it once was
+FB_HZ	arg	fb_hz	GPU and display	k	MiniIOMobileFramebuffer.cpp,hakios.thyme_display.c	
+FB_INTF	arg	fb_intf	GPU and display	k	MiniIOMobileFramebuffer.cpp	the registers of the display interface the panel is on, for a port
+FB_MEASURE	arg	fb_measure	GPU and display	k	MiniIOMobileFramebuffer.cpp	how often the panel is really refreshed
+FB_PRI	arg	fb_pri	GPU and display	k	MiniIOMobileFramebuffer.cpp	
+FB_QUEUE	arg	fb_queue	GPU and display	k	MiniIOMobileFramebuffer.cpp	
+FB_TE_SYNC	arg	fb_te_sync	GPU and display	k	hakios.thyme_display.c	
+FB_THREADS	arg	fb_threads	GPU and display	k	MiniIOMobileFramebuffer.cpp	
+FBHEIGHT	arg	fbheight	GPU and display	k	MiniIOMobileFramebuffer.cpp	
+FBSCALE	arg	fbscale	GPU and display	k	MiniIOMobileFramebuffer.cpp	the same 375 x 812 points drawn at two pixels a point instead of three
+FBSUBTYPE	arg	fbsubtype	GPU and display	k	MiniIOMobileFramebuffer.cpp	
+FBTRACE	arg	fbtrace	GPU and display	k	MiniIOMobileFramebuffer.cpp	log the first N calls of every selector (default 3)
+FBWIDTH	arg	fbwidth	GPU and display	ku	MiniIOMobileFramebuffer.cpp,inject_sb.c	
+GAMUT	arg	gamut	Loader	l	loader.c	
+GL	arg	gl	User space	u	inject.c,inject_sb.c	not even with a GPU; gl=1: also without one, by Mesa's software driver (slow; for working on eagl.c in QEMU)
+GLAUDIT	arg	glaudit	GPU and display	u	eagl.c	
+GLBLIT	arg	glblit	GPU and display	u	eagl.c	the surface's memory, as before
+GLCENSUS	arg	glcensus	GPU and display	u	eagl.c	
+GLCOMPILE	arg	glcompile	User space	u	inject.c	
+GLCOPY	arg	glcopy	GPU and display	u	eagl.c	
+GLENV	arg	glenv	GPU and display	u	eagl.c	
+GLFETCH	arg	glfetch	GPU and display	u	eagl.c	
+GLFRAMES	arg	glframes	GPU and display	u	eagl.c	
+GLGROUP	arg	glgroup	GPU and display	u	eagl.c	
+GLNO	arg	glno	User space	u	inject.c	
+GLNUMBERS	arg	glnumbers	GPU and display	u	eagl.c	
+GLPLAIN	arg	glplain	GPU and display	u	eagl.c	leave such draws as they are; 2: also those without a texture; 3: the two with a colour matrix drawn plainly too
+GLPRECISION	arg	glprecision	GPU and display	u	eagl.c	as the shaders say.
+GLPROF	arg	glprof	GPU and display	u	eagl.c	
+GLSB3	arg	glsb3	User space	u	inject.c	
+GLSHADERS	arg	glshaders	GPU and display	u	eagl.c	
+GLSHOW	arg	glshow	GPU and display	u	eagl.c	the first texture of that size there is (names are handed out afresh every run)
+GLSHOW_PART	arg	glshow_part	GPU and display	u	eagl.c	
+GLSHOW_ZOOM	arg	glshow_zoom	GPU and display	u	eagl.c	
+GLSKIP	arg	glskip	GPU and display	u	eagl.c	the draws of those programs are left out of the picture, which says what in it is their work
+GLSLOW	arg	glslow	GPU and display	u	eagl.c	
+GLSTILL	arg	glstill	GPU and display	u	eagl.c	
+GLSYNC	arg	glsync	GPU and display	u	eagl.c	
+GLTRACE	arg	gltrace	GPU and display	u	eagl.c	
+GLTRACE_AT	arg	gltrace_at	GPU and display	u	eagl.c	
+GLTRACE_CORNERS	arg	gltrace_corners	GPU and display	u	eagl.c	
+GLTRACE_DRAWS	arg	gltrace_draws	GPU and display	u	eagl.c	
+GLTRACE_FRAMES	arg	gltrace_frames	GPU and display	u	eagl.c	
+GLTRACE_FUNCTION	arg	gltrace_function	GPU and display	u	eagl.c	
+GLTRACE_LIT	arg	gltrace_lit	GPU and display	u	eagl.c	
+GLTRACE_LOOK	arg	gltrace_look	GPU and display	u	eagl.c	the pixel a listed draw has left in the middle of itself (the matrix is CoreAnimation's, the last it gave)
+GLTRACE_PLACE	arg	gltrace_place	GPU and display	u	eagl.c	a line about a draw, if any of its first corners is inside the rectangle (or the rectangle inside them)
+GLTRACE_SHADERS	arg	gltrace_shaders	GPU and display	u	eagl.c	the text of the shaders the program of a traced draw is made of, the first time that program draws
+GLTRACE_UNIFORMS	arg	gltrace_uniforms	GPU and display	u	eagl.c	what the program of a traced draw was given, by the names its shaders use (coord_arg, texmat0, ...)
+GLWAIT	arg	glwait	GPU and display	u	eagl.c	
+GLYES	arg	glyes	User space	u	inject.c	the renderer is made to answer that it has those functions after all
+GPU_CACHED	arg	gpu_cached	GPU and display	k	hakios.gpu.cpp,hakios.thyme_gpu.cpp	
+GPU_DVFS	arg	gpu_dvfs	GPU and display	k	hakios.thyme_adreno.c	
+GPU_DVFS_WORK	arg	gpu_dvfs_work	GPU and display	k	hakios.thyme_adreno.c	
+GPU_EXACT	arg	gpu_exact	GPU and display	k	hakios.adreno.c,hakios.thyme_adreno.c	
+GPU_KEEP	arg	gpu_keep	GPU and display	k	hakios.gpu.cpp,hakios.thyme_gpu.cpp	
+GPU_LOG	arg	gpu_log	GPU and display	k	hakios.adreno.c,hakios.thyme_adreno.c	
+HAPTIC_EFFECT	arg	haptic_effect	Haptics and torch	k	hakios.haptic.c,hakios.thyme_haptic.c	
+HAPTIC_F0_PROBE	arg	haptic_f0_probe	Haptics and torch	k	hakios.thyme_haptic.c	measure the LRA's continuous-mode f0 and BEMF once, then restore its registers
+HAPTIC_F0_TRACE	arg	haptic_f0_trace	Haptics and torch	k	hakios.thyme_haptic.c	print 50 ms f0/BEMF register samples during the continuous-mode probe
+HAPTIC_GAIN	arg	haptic_gain	Haptics and torch	k	hakios.thyme_haptic.c	diagnostic AW8697 waveform gain, capped at 0x40
+HDB_SCREEN	arg	hdb_screen	GPU and display	k	MiniIOMobileFramebuffer.cpp	expose a root-only snapshot of the composited frame
+HDB_USB_LOG	arg	hdb_usb_log	CPU, memory and boot	k	(patch)	
+M2V_UTRACE	arg	m2v_utrace	User space	u	HakiosMetalCA.m	Turnip's GPU trace of every render pass (u_trace) into a file, printed during the run
+MACHINE_NAME	arg	machine_name	CPU, memory and boot	k	GenericARMPE.cpp	
+MDM_DUMP	arg	mdm_dump	Storage and APFS	k	hakios.ufs.c	
+MEMBENCH	arg	membench	Chip, thermal and PMIC	k	hakios.cpufreq.c,hakios.thyme_cpufreq.c	run the memory benchmark after CPU probing (2 runs it on a background thread)
+METAL	arg	metal	GPU and display	ku	HakiosMetal.m,MiniIOMobileFramebuffer.cpp,inject_sb.c	only the program metal_test (userland/src/metal_test.m): the safe level, for seeing what Metal does with the device
+METAL_ALL	arg	metal_all	User space	u	HakiosMetalCA.m	
+METAL_APPS	arg	metal_apps	User space	u	HakiosMetalCA.m	add installed applications.
+METAL_DEFER	arg	metal_defer	User space	u	HakiosMetalCA.m	this queue's command buffers recorded by a thread of hakios-metal's own (deferred recording), so that the window server's render thread does not wait
+METAL_DUMP	arg	metal_dump	User space	u	HakiosMetalCA.m	
+METAL_FPS	arg	metal_fps	User space	u	HakiosMetalCA.m	each draw of a sysmem pass timed alone, by program (only sysmem passes are: without metal_gmem=1)
+METAL_GMEM	arg	metal_gmem	User space	u	HakiosMetalCA.m	
+METAL_GMEM_DRAWS	arg	metal_gmem_draws	User space	u	HakiosMetalCA.m	GMEM for a pass whose like had at least N draws in the frame before (hakios_metal_cb_set_gmem_min_draws), sysmem for the rest; 56 when not given, 0
+METAL_GMEM_OFF	arg	metal_gmem_off	User space	u	HakiosMetalCA.m	
+METAL_LUMA_BOOST	arg	metal_luma_boost	User space	u	HakiosMetalCA.m	
+METAL_M2V	arg	metal_m2v	User space	u	HakiosMetalCA.m	
+METAL_SKIP	arg	metal_skip	User space	u	HakiosMetalCA.m	
+METAL_TRACE	arg	metal_trace	User space	u	HakiosMetalCA.m	
+METAL_WATCH	arg	metal_watch	User space	u	inject.c	
+MIC_ADC	arg	mic_adc	Audio and battery	k	hakios.mic.c,hakios.thyme_mic.c	
+MIC_CHANNELS	arg	mic_channels	Audio and battery	k	hakios.thyme_mic.c	ASM/ADM/AFE channel count (default 2)
+MIC_CHMASK	arg	mic_chmask	Audio and battery	k	hakios.thyme_mic.c	AFE active-channel mask override
+MIC_DMIC	arg	mic_dmic	Audio and battery	k	hakios.thyme_mic.c	DMIC channel 0..5 for the direct-DMIC path (default 1)
+MIC_DMIC_PROBE	arg	mic_dmic_probe	Audio and battery	k	hakios.thyme_mic.c	count transitions on the selected DMIC data pin
+MIC_INPUT	arg	mic_input	Audio and battery	k	hakios.mic.c,hakios.thyme_mic.c	
+MIC_MAIN	arg	mic_main	Audio and battery	k	hakios.mic.c,hakios.thyme_mic.c	
+MIC_PATH	arg	mic_path	Audio and battery	k	hakios.thyme_mic.c	use the base DMIC1/DEC2 path
+MIC_RESET_MUX	arg	mic_reset_mux	Audio and battery	k	hakios.thyme_mic.c	GPIO32 mux override (default 0, the hardware-validated value)
+MIC_SECS	arg	mic_secs	Audio and battery	k	hakios.mic.c,hakios.thyme_mic.c	
+MIC_STAGE	arg	mic_stage	Audio and battery	k	hakios.thyme_mic.c	stop after reset, SWR pins, TX clocks, master or codec
+MIC_TAP	arg	mic_tap	Audio and battery	k	hakios.mic.c,hakios.thyme_mic.c	
+MIC_TAP_COUNT	arg	mic_tap_count	Audio and battery	k	hakios.thyme_mic.c	number of haptic test pulses (default 1)
+MIC_TAP_ON_MS	arg	mic_tap_on_ms	Audio and battery	k	hakios.thyme_mic.c	how long each haptic test pulse asks for drive (default 1000)
+MIC_TAP_PERIOD_MS	arg	mic_tap_period_ms	Audio and battery	k	hakios.thyme_mic.c	time between haptic pulse starts (default 1000)
+MIC_TAP_START_MS	arg	mic_tap_start_ms	Audio and battery	k	hakios.thyme_mic.c	delay before the first haptic test pulse (default 2000)
+MIC_TEST	arg	mic_test	Audio and battery	k	hakios.mic.c,hakios.thyme_mic.c	
+MODEM_APN	arg	modem_apn	Cellular	k	hakios.mpss.c	a session to that APN instead of the default profile
+MODEM_DATA_NOBIND	arg	modem_data_nobind	Cellular	k	hakios.mpss.c	
+MODEM_DATA_OFF	arg	modem_data_off	Cellular	k	hakios.mpss.c	
+MODEM_DATA_WAIT	arg	modem_data_wait	Cellular	k	hakios.mpss.c	
+MODEM_DPM_OFF	arg	modem_dpm_off	Cellular	k	hakios.mpss.c	
+MODEM_IPA	arg	modem_ipa	Cellular	k	hakios.mpss.c	
+MODEM_IPA_BUS_OFF	arg	modem_ipa_bus_off	Cellular	k	hakios.mpss.c	
+MODEM_IPA_DATA_OFF	arg	modem_ipa_data_off	Cellular	k	hakios.ipa.c	none of this. modem_ipa_data_trace=1: a line per packet.
+MODEM_IPA_DATA_TRACE	arg	modem_ipa_data_trace	Cellular	k	hakios.cell.c,hakios.ipa.c	
+MODEM_IPA_FW	arg	modem_ipa_fw	Cellular	k	hakios.mpss.c	
+MODEM_IPA_FW_AT	arg	modem_ipa_fw_at	Cellular	k	hakios.mpss.c	
+MODEM_IPA_GSI_ENABLE	arg	modem_ipa_gsi_enable	Cellular	k	hakios.mpss.c	
+MODEM_IPA_ITEM	arg	modem_ipa_item	Cellular	k	hakios.mpss.c	
+MODEM_IPA_NO_PROBE	arg	modem_ipa_no_probe	Cellular	k	hakios.mpss.c	
+MODEM_IPA_QUIET	arg	modem_ipa_quiet	Cellular	k	hakios.mpss.c	
+MODEM_IPA_RAW	arg	modem_ipa_raw	Cellular	k	hakios.mpss.c	
+MODEM_IPA_ROUTES	arg	modem_ipa_routes	Cellular	k	hakios.mpss.c	
+MODEM_IPA_SKIP_UC	arg	modem_ipa_skip_uc	Cellular	k	hakios.mpss.c	
+MODEM_IPA_SMMU_OFF	arg	modem_ipa_smmu_off	Cellular	k	hakios.mpss.c	
+MODEM_KEEP	arg	modem_keep	Cellular	k	hakios.mpss.c	
+MODEM_LISTEN	arg	modem_listen	Cellular	k	hakios.mpss.c	
+MODEM_NAS_WAIT	arg	modem_nas_wait	Cellular	k	hakios.mpss.c	
+MODEM_NEW	arg	modem_new	Cellular	k	hakios.mpss.c	
+MODEM_NO_IPA_QMI	arg	modem_no_ipa_qmi	Cellular	k	hakios.mpss.c	
+MODEM_NO_NAV	arg	modem_no_nav	Cellular	k	hakios.mpss.c	
+MODEM_NO_TFTP	arg	modem_no_tftp	Cellular	k	hakios.mpss.c	
+MODEM_ONLINE	arg	modem_online	Cellular	k	hakios.mpss.c	
+MODEM_PAUSE	arg	modem_pause	Cellular	k	hakios.mpss.c	
+MODEM_RETURN	arg	modem_return	Cellular	k	hakios.mpss.c	
+MODEM_RMTFS_DELAY	arg	modem_rmtfs_delay	Cellular	k	hakios.mpss.c	
+MODEM_RMTFS_RW_FAKE	arg	modem_rmtfs_rw_fake	Cellular	k	hakios.mpss.c	
+MODEM_RMTFS_RW_OFF	arg	modem_rmtfs_rw_off	Cellular	k	hakios.mpss.c	
+MODEM_SHARE_OFF	arg	modem_share_off	Cellular	k	hakios.mpss.c	
+MODEM_SHARE_TEST	arg	modem_share_test	Cellular	k	hakios.mpss.c	
+MODEM_SIM_PROBE_OFF	arg	modem_sim_probe_off	Cellular	k	hakios.mpss.c	
+MODEM_SIM_SWITCH_OFF	arg	modem_sim_switch_off	Cellular	k	hakios.mpss.c	
+MODEM_STEP	arg	modem_step	Cellular	k	hakios.mpss.c	the steps once the root is there, then back to the loader if modem_return=1 says so
+MODEM_WAIT	arg	modem_wait	Cellular	k	hakios.mpss.c	
+MODEM_WDA_OFF	arg	modem_wda_off	Cellular	k	hakios.mpss.c	
+NET_DHCP	arg	net_dhcp	Network	k	hakios.net.c	every DHCP message's type, address, router and DNS options
+PANEL_DSI_PROBE	arg	panel_dsi_probe	GPU and display	k	hakios.thyme_display.c	sample the DSI controller's status and TE registers after the panel timing sequence
+PANEL_RATE_GPIO	arg	panel_rate_gpio	GPU and display	k	hakios.thyme_display.c	
+PANEL_SEQ	arg	panel_seq	GPU and display	k	hakios.thyme_display.c	
+PANEL_TE_DCS	arg	panel_te_dcs	GPU and display	k	hakios.thyme_display.c	
+PANEL_TE_PROBE	arg	panel_te_probe	GPU and display	k	hakios.thyme_display.c	count the edges of the panel's TE line itself
+PANEL_TE_RATE	arg	panel_te_rate	GPU and display	k	hakios.thyme_display.c	count the edges of the panel's TE line (the device tree's platform-te-gpio, pin 66) for about a second
+PCIE2_ADDR	hex	pcie2_addr	User space	k	hakios.thyme_pcie2.c	hand the PBL an address other than the file's
+PCIE2_BHI	arg	pcie2_bhi	User space	k	hakios.thyme_pcie2.c	
+PCIE2_BHI_BAD	arg	pcie2_bhi_bad	User space	k	hakios.thyme_pcie2.c	zero the real image in place, to keep the file's address and size while its content is wrong
+PCIE2_CARDSUB	arg	pcie2_cardsub	User space	k	hakios.thyme_pcie2.c	
+PCIE2_CC	arg	pcie2_cc	Loader	kl	hakios.thyme_pcie2.c,loader.c	
+PCIE2_DSDS_PROBE	arg	pcie2_dsds_probe	User space	k	hakios.thyme_pcie2.c	Read both subscriptions on separate NAS clients
+PCIE2_EETRACE	arg	pcie2_eetrace	User space	k	hakios.thyme_pcie2.c	sample BHI_EXECENV and BHI_STATUS every millisecond for the first 500 ms after the doorbell, logging every change
+PCIE2_EXID	arg	pcie2_exid	User space	k	hakios.thyme_pcie2.c	
+PCIE2_IMG	arg	pcie2_img	User space	k	hakios.thyme_pcie2.c	
+PCIE2_IMGSZ	arg	pcie2_imgsz	User space	k	hakios.thyme_pcie2.c	hand the PBL a size other than the file's
+PCIE2_IMS_F0V4	arg	pcie2_ims_f0v4	User space	k	hakios.thyme_pcie2.c	the accepted leg f0 itself (APN "ims", profile 2, mux 4, 0x32 = 0xff) runs family 4 first instead of 6; the captured
+PCIE2_IMS_V4	arg	pcie2_ims_v4	User space	k	hakios.thyme_pcie2.c	
+PCIE2_IMSDCM_ASK_FAMILY	arg	pcie2_imsdcm_ask_family	User space	k	hakios.thyme_pcie2.c	
+PCIE2_IMSDCM_KEEP_ASK	arg	pcie2_imsdcm_keep_ask	User space	k	hakios.thyme_pcie2.c	
+PCIE2_IMSDCM_NOBIND	arg	pcie2_imsdcm_nobind	User space	k	hakios.thyme_pcie2.c	run 205643's stack asked the daemon (0x20) without ever sending its bind (0x21), so the bound/ready gates
+PCIE2_INB	arg	pcie2_inb	User space	k	hakios.thyme_pcie2.c	
+PCIE2_IOVA	arg	pcie2_iova	User space	k	hakios.thyme_pcie2.c	where in the DT's pool the modem finds the image
+PCIE2_KEEP	arg	pcie2_keep	User space	k	hakios.thyme_pcie2.c	leave the endpoint's PERST alone
+PCIE2_MHI	arg	pcie2_mhi	Loader	kl	hakios.thyme_pcie2.c,loader.c	
+PCIE2_MHIRAW	arg	pcie2_mhiraw	User space	k	hakios.thyme_pcie2.c	leave the MHI registers exactly as Android does before the load
+PCIE2_MSI	arg	pcie2_msi	User space	k	hakios.thyme_pcie2.c	the vendor's md_enable_dma order -- the GIC MBI page in the same context, then the endpoint's MSI.
+PCIE2_NO_SMS	arg	pcie2_no_sms	User space	k	hakios.thyme_pcie2.c	
+PCIE2_NR	arg	pcie2_nr	User space	k	hakios.thyme_pcie2.c	
+PCIE2_PDC_CMCC	arg	pcie2_pdc_cmcc	User space	k	hakios.thyme_pcie2.c	
+PCIE2_PDC_KEEP	arg	pcie2_pdc_keep	User space	k	hakios.thyme_pcie2.c	the CMCC selection stays for the whole boot
+PCIE2_PERST	arg	pcie2_perst	User space	k	hakios.thyme_pcie2.c	
+PCIE2_PERST_EARLY	arg	pcie2_perst_early	User space	k	hakios.thyme_pcie2.c	
+PCIE2_PON_LATE	arg	pcie2_pon_late	User space	k	hakios.thyme_pcie2.c	the vendor's order -- the link is up first (the controller driver proves the endpoint), then the ESOC power-on
+PCIE2_POWER	arg	pcie2_power	User space	k	hakios.thyme_pcie2.c	
+PCIE2_RESET	arg	pcie2_reset	User space	k	hakios.thyme_pcie2.c	
+PCIE2_SID	arg	pcie2_sid	User space	k	hakios.thyme_pcie2.c	
+PCIE2_SURVEY	arg	pcie2_survey	User space	k	hakios.thyme_pcie2.c	
+PCIE2_TEST	arg	pcie2_test	User space	k	hakios.thyme_pcie2.c	
+PCIE2_TXDB	arg	pcie2_txdb	User space	k	hakios.thyme_pcie2.c	the value written to BHI_IMGTXDB. The sentinel 0x1234567 was only ever a way to see the doorbell answer; the PBL reads that word
+PCIE2_UISWITCH	arg	pcie2_uiswitch	User space	k	hakios.thyme_pcie2.c	
+PCIE2_WIN_BASE	hex	pcie2_win_base	User space	k	hakios.thyme_pcie2.c	
+PCIE2_WIN_STOP	arg	pcie2_win_stop	User space	k	hakios.thyme_pcie2.c	
+PMIC_CHARGE	arg	pmic_charge	Chip, thermal and PMIC	k	hakios.pmic.c	
+PMIC_CHARGER	arg	pmic_charger	Chip, thermal and PMIC	k	hakios.pmic.c	also dump the charger block's registers (slave 2, 0x1000..0x10ff), read only; works without pmic=1
+PMIC_FG	arg	pmic_fg	Chip, thermal and PMIC	k	hakios.pmic.c	log PM8150B gauge and charger state
+PMIC_LIST	arg	pmic_list	Chip, thermal and PMIC	k	hakios.pmic.c	only the clock, not the inventory of every block
+PMIC_MODEM_PON	arg	pmic_modem_pon	Chip, thermal and PMIC	k	hakios.pmic.c	
+PMIC_MODEM_PON_SID	arg	pmic_modem_pon_sid	Chip, thermal and PMIC	k	hakios.pmic.c	
+POWER_TRACE	arg	power_trace	Chip, thermal and PMIC	k	hakios.thyme_thermal.c	
+PRESS_POWER	arg	press_power	Touch and buttons	k	hakios.buttons.c,hakios.thyme_keys.c	a short press of the power key that many seconds after boot, and another ten seconds later, given to Darwin as the key's own are (hakios_touch_post):
+PRESS_POWER_GAP	arg	press_power_gap	Touch and buttons	k	hakios.thyme_keys.c	
+PRESS_POWER_MS	arg	press_power_ms	Touch and buttons	k	hakios.buttons.c,hakios.thyme_keys.c	
+PRIVS	arg	privs	Security stand-ins	k	kern_minimac.c	
+RD	arg	rd	CPU, memory and boot	kl	(patch),loader.c	
+REC_MB	arg	rec_mb	GPU and display	k	MiniIOMobileFramebuffer.cpp	
+REC_RING	arg	rec_ring	GPU and display	k	MiniIOMobileFramebuffer.cpp	
+REC_SECS	arg	rec_secs	GPU and display	k	MiniIOMobileFramebuffer.cpp	
+REC_SOUND	arg	rec_sound	Audio and battery	k	hakios.audio.c	
+REC_SOUND_FED	arg	rec_sound_fed	Audio and battery	k	hakios.audio.c	
+REC_SOUND_MIC	arg	rec_sound_mic	Audio and battery	k	hakios.audio.c	
+REC_START	arg	rec_start	GPU and display	k	MiniIOMobileFramebuffer.cpp	
+REC_STEP	arg	rec_step	GPU and display	k	MiniIOMobileFramebuffer.cpp	
+REGTRACE	arg	regtrace	CPU, memory and boot	k	(patch)	
+RETURN_CPU	arg	return_cpu	CPU, memory and boot	k	loader_return.c	
+RETURN_PANIC	arg	return_panic	CPU, memory and boot	k	loader_return.c	
+ROOT_APFS	arg	root_apfs	User space	u	init.c	the root is to be the Darwin root volume on /dev/DEV -- the phone's flash, read only
+SBX	arg	sbx	Security stand-ins	k	kern_minimac.c	
+SCHED_EQUAL_QUANTUM	arg	sched_equal_quantum	CPU, memory and boot	k	(patch)	
+SERIAL	arg	serial	Loader	l	loader.c	
+SERVREG	arg	servreg	User space	k	hakios.thyme_slpi.c	
+SLPI	arg	slpi	User space	k	hakios.thyme_slpi.c	
+SLPI_AGAIN	arg	slpi_again	User space	k	hakios.thyme_slpi.c	
+SLPI_APR_WAIT	arg	slpi_apr_wait	User space	k	hakios.thyme_slpi.c	
+SLPI_DELAY	arg	slpi_delay	User space	k	hakios.thyme_slpi.c	let the system start first. The loader fetches this log every few seconds while the kernel runs, so a step that hangs leaves
+SLPI_DUMP_HEX	arg	slpi_dump_hex	User space	k	hakios.thyme_slpi.c	
+SLPI_DUMP_ITEM	arg	slpi_dump_item	User space	k	hakios.thyme_slpi.c	
+SLPI_HEAP_PA	hex	slpi_heap_pa	User space	k	hakios.thyme_slpi.c	
+SLPI_HEAP_SIZE	arg	slpi_heap_size	User space	k	hakios.thyme_slpi.c	
+SLPI_KEEP	arg	slpi_keep	User space	k	hakios.thyme_slpi.c	
+SLPI_LISTEN	arg	slpi_listen	User space	k	hakios.thyme_slpi.c	
+SLPI_NEW	arg	slpi_new	User space	k	hakios.thyme_slpi.c	
+SLPI_PAUSE	arg	slpi_pause	User space	k	hakios.thyme_slpi.c	
+SLPI_PHASE	arg	slpi_phase	User space	k	hakios.thyme_slpi.c	
+SLPI_RETURN	arg	slpi_return	User space	k	hakios.thyme_slpi.c	
+SLPI_SLEEP	arg	slpi_sleep	User space	k	hakios.thyme_slpi.c	
+SLPI_SLEEP_VALUE	arg	slpi_sleep_value	User space	k	hakios.thyme_slpi.c	
+SLPI_SMEM_DUMP	arg	slpi_smem_dump	User space	k	hakios.thyme_slpi.c	
+SLPI_STEP	arg	slpi_step	User space	k	hakios.thyme_slpi.c	
+SLPI_WAIT	arg	slpi_wait	User space	k	hakios.thyme_slpi.c	
+SLPI_WATCH_ITEM	arg	slpi_watch_item	User space	k	hakios.thyme_slpi.c	read shared-memory item N every 20 s once step 10 has run
+SMALL_CORES	arg	small_cores	CPU, memory and boot	k	(patch)	
+SMALL_CORES_AFTER	arg	small_cores_after	CPU, memory and boot	k	GenericARMPE.cpp	
+SNS	arg	sns	User space	k	hakios.thyme_slpi.c	
+SNS_ACCEL_DIRECT	arg	sns_accel_direct	User space	k	hakios.thyme_slpi.c	
+SNS_ASK_NAME	arg	sns_ask_name	User space	k	hakios.thyme_slpi.c	
+SNS_CLIENT_PROBE	arg	sns_client_probe	User space	k	hakios.thyme_slpi.c	
+SNS_CLIENT_TRIES	arg	sns_client_tries	User space	k	hakios.thyme_slpi.c	
+SNS_GYRO_DIRECT	arg	sns_gyro_direct	User space	k	hakios.thyme_slpi.c	
+SNS_QUIET	arg	sns_quiet	User space	k	hakios.thyme_slpi.c	the listener and the file service stay, but no SNS message goes out
+SNS_RAW	arg	sns_raw	User space	k	hakios.thyme_slpi.c	
+SNS_REGISTRY_CLIENT	arg	sns_registry_client	User space	k	hakios.thyme_slpi.c	
+SNS_REGISTRY_PROBE	arg	sns_registry_probe	User space	k	hakios.thyme_slpi.c	
+SNS_REGISTRY_UPLOAD	arg	sns_registry_upload	User space	k	hakios.thyme_slpi.c	
+SNS_REGISTRY_WRITE	arg	sns_registry_write	User space	k	hakios.thyme_slpi.c	
+SNS_START_DELAY	arg	sns_start_delay	User space	k	hakios.thyme_slpi.c	wait N seconds before the first sensor message
+SNS_UPLOAD_ROUNDS	arg	sns_upload_rounds	User space	k	hakios.thyme_slpi.c	
+SNS_WRITE_TRIES	arg	sns_write_tries	User space	k	hakios.thyme_slpi.c	
+SOC_CMD_DB	hex	soc_cmd_db	Cellular	k	hakios.mpss.c	
+SOC_GSI_BASE	hex	soc_gsi_base	Cellular	k	hakios.ipa.c	
+SOC_IMEM	hex	soc_imem	Cellular	k	hakios.mpss.c	
+SOC_IPA_BASE	hex	soc_ipa_base	Cellular	k	hakios.ipa.c	
+SOC_IPA_FW	arg	soc_ipa_fw	Cellular	k	hakios.mpss.c	
+SOC_IPA_STREAM	arg	soc_ipa_stream	Cellular	k	hakios.mpss.c	
+SOC_IPA_STREAM_UC	arg	soc_ipa_stream_uc	Cellular	k	hakios.mpss.c	
+SOC_MPSS_MEM	hex	soc_mpss_mem	Cellular	k	hakios.mpss.c	
+SOC_PAS_IPA	arg	soc_pas_ipa	Cellular	k	hakios.mpss.c	
+SOC_PAS_MPSS	arg	soc_pas_mpss	Cellular	k	hakios.mpss.c	
+SOC_SMEM	hex	soc_smem	Cellular	k	hakios.mpss.c,hakios.socinfo.c	where SMEM is (also the modem driver's argument; 0x80900000 on the reference phone)
+SOC_SMEM_SIZE	hex	soc_smem_size	Chip, thermal and PMIC	k	hakios.socinfo.c	
+SOUND_BELOW	arg	sound_below	Audio and battery	k	hakios.sound.c,hakios.thyme_sound.c	
+SOUND_CHANNEL	arg	sound_channel	Audio and battery	k	hakios.thyme_sound.c	test tone on the left channel only; 2: right only; default 0: both
+SOUND_GAIN	arg	sound_gain	Audio and battery	k	hakios.sound.c,hakios.thyme_sound.c	
+SOUND_GUARD_AS	arg	sound_guard_as	Audio and battery	k	hakios.sound.c,hakios.thyme_sound.c	
+SOUND_PAUSE	arg	sound_pause	Audio and battery	k	hakios.sound.c,hakios.thyme_sound.c	
+SOUND_SECS	arg	sound_secs	Audio and battery	k	hakios.sound.c,hakios.thyme_sound.c	
+SPEAKER_PROBE	arg	speaker_probe	Audio and battery	k	hakios.speaker.c,hakios.thyme_speaker.c	reads registers and nothing else: the pins, the power names (below)
+STARTUP_SYSCALLS	arg	startup_syscalls	CPU, memory and boot	k	(patch)	
+SURF_CLEAR	arg	surf_clear	GPU and display	k	MiniIOSurface.cpp	kept memory is given out as it is (to see what the clearing costs; a surface is then not all zeroes)
+SURF_WRAP	arg	surf_wrap	GPU and display	k	MiniIOSurface.cpp	surfaces around the client's pictures refused, as before methodWrapClientImage (for comparing)
+SURFTRACE	arg	surftrace	GPU and display	k	MiniIOSurface.cpp	log the first N surfaces created (default 24)
+SURFTRACE_OF	arg	surftrace_of	GPU and display	k	MiniIOSurface.cpp	
+SWITCHER_WALLPAPER	arg	switcher_wallpaper	User space	u	inject_sb.c	
+SYSSLEEP	arg	syssleep	CPU, memory and boot	k	(patch)	
+SYSTRACE	arg	systrace	CPU, memory and boot	k	(patch),user_exception_trace.c	
+SYSTRACE_NAME	arg	systrace_name	CPU, memory and boot	k	(patch)	
+THERMAL_BATTERY_STOP	arg	thermal_battery_stop	Chip, thermal and PMIC	k	hakios.thyme_thermal.c	
+THERMAL_LOG	arg	thermal_log	Chip, thermal and PMIC	k	hakios.thermal.c	a summary line this often (0: only on a rise; 60)
+THERMAL_RISE_STOP	arg	thermal_rise_stop	Chip, thermal and PMIC	k	hakios.thyme_thermal.c	
+THERMAL_TM0	arg	thermal_tm0	Chip, thermal and PMIC	k	hakios.thermal.c	
+THERMAL_TM1	arg	thermal_tm1	Chip, thermal and PMIC	k	hakios.thermal.c	
+TORCH	arg	torch	Haptics and torch	kl	hakios.thyme_torch.c,hakios.torch.c,loader.c	a look, reading only: the arbiter's channel for the module and who may write through it, the module's type, its registers, the PMIC's temperature
+TORCH_MAX_S	arg	torch_max_s	Haptics and torch	k	hakios.thyme_torch.c,hakios.torch.c	
+TORCH_SECS	arg	torch_secs	Haptics and torch	k	hakios.thyme_torch.c,hakios.torch.c	
+TOUCH_FLIP	arg	touch_flip	Touch and buttons	k	hakios.goodix.c	
+TOUCH_LAT	arg	touch_lat	GPU and display	ku	HakiosMetalCA.m,MiniIOMobileFramebuffer.cpp,eagl.c,hakios.goodix.c,hakios.gpu.cpp,hakios.input.c,hakios.thyme_gpu.cpp,inject.c,inject_sb.c	a line for every wait of a program's for the GPU that took a millisecond or more ("tl: f KIND US at US"), for telling apart what holds a frame up
+TOUCH_POLL_US	arg	touch_poll_us	Touch and buttons	k	hakios.goodix.c	
+TOUCH_RATE	arg	touch_rate	Touch and buttons	k	hakios.goodix.c	the chip reports twice as often (Xiaomi's game mode; 240 otherwise)
+TOUCH_SPI_HZ	arg	touch_spi_hz	Touch and buttons	k	hakios.goodix.c	the bus at N Hz (Android's device tree gives the chip 5 MHz)
+TU_DEBUG	arg	tu_debug	User space	u	HakiosMetalCA.m	Turnip's TU_DEBUG in the window server (sysmem, gmem, forcebin, ...)
+TURNSTILE_BATCH	arg	turnstile_batch	CPU, memory and boot	k	(patch)	
+UFS_BENCH	arg	ufs_bench	Storage and APFS	k	hakios.ufs.c	what one request through the loader costs, by size
+UFS_CHECK	arg	ufs_check	Storage and APFS	k	hakios.ufs.c	
+UFS_NATIVE	arg	ufs_native	Storage and APFS	kl	hakios.ufs.c,loader.c	through this kernel's own driver instead, its own transfer list in the controller for the run, if all is as expected; 2: only look; 3: a dry run --
+UFS_NATIVE_BENCH	arg	ufs_native_bench	Storage and APFS	k	hakios.ufs.c	
+UFS_NATIVE_BUFFER	hex	ufs_native_buffer	Storage and APFS	k	hakios.ufshc.c	
+UFS_NATIVE_CHECK	arg	ufs_native_check	Storage and APFS	k	hakios.ufs.c	what this kernel's own driver reads is what the loader reads, byte for byte
+UFS_NATIVE_HANG	arg	ufs_native_hang	Storage and APFS	k	hakios.ufshc.c	
+UFS_NATIVE_LEAVE	arg	ufs_native_leave	Storage and APFS	k	hakios.ufshc.c	
+UFS_NATIVE_SLOTS	arg	ufs_native_slots	Storage and APFS	k	hakios.ufshc.c	
+UFS_NATIVE_SPIN	arg	ufs_native_spin	Storage and APFS	k	hakios.ufshc.c	
+UFS_NATIVE_WRITE	arg	ufs_native_write	Storage and APFS	k	hakios.ufs.c	
+UFS_PROBE	arg	ufs_probe	Loader	l	loader.c	
+UI_LITE	arg	ui_lite	User space	u	inject_sb.c	the system's own "Reduce Transparency" and "Reduce Motion" (Settings, Accessibility), for this
+UMI_AMP_PROBE	arg	umi_amp_probe	Audio and battery	k	hakios.thyme_speaker.c	select THYME CS35L41 bring-up level instead of the generic probe
+UMI_BT	arg	umi_bt	Bluetooth	k	hakios.thyme_bluetooth.c	start the THYME QCA6390 Bluetooth runtime service
+UMI_BT_PROBE	arg	umi_bt_probe	Bluetooth	k	hakios.thyme_bluetooth.c	run a THYME QCA6390 Bluetooth diagnostic level
+UMI_HAPTIC	arg	umi_haptic	Haptics and torch	k	hakios.thyme_haptic.c	select the THYME AW8697 diagnostic level or the iOS actuator service
+UMI_KEYS	arg	umi_keys	Touch and buttons	k	hakios.thyme_keys.c	enable the PM8150 power and volume keys when the generic buttons arg is absent
+UMI_RTPOK	arg	umi_rtpok	User space	k	hakios.thyme_baseband.cpp	
+UMI_TOUCH	arg	umi_touch	Touch and buttons	k	hakios.thyme_touch.c	enable the THYME FTS521 path when the generic touchscreen arg is absent
+UMI_VOPS	arg	umi_vops	User space	k	hakios.thyme_baseband.cpp	
+UMI_WIFI_RETURN	arg	umi_wifi_return	Wi-Fi	k	hakios.thyme_qca6390.c	return to the loader after the step-1 Wi-Fi survey
+UMI_WIFI_STEP	arg	umi_wifi_step	Wi-Fi	k	hakios.thyme_qca6390.c	choose a THYME QCA6390 firmware diagnostic step
+UMIFTS_SCAN	arg	umifts_scan	Touch and buttons	k	hakios.thyme_touch.c	select FTS521 scan mode, where N is 0x01 or 0x20
+USB_GADGET	arg	usb_gadget	User space	k	hakios.thyme_usb.c	
+USTACKS	arg	ustacks	Debugging	k	user_exception_trace.c	
+USTACKS_AT	arg	ustacks_at	Debugging	k	user_exception_trace.c	
+USTACKS_COUNT	arg	ustacks_count	Debugging	k	user_exception_trace.c	
+USTACKS_MS	arg	ustacks_ms	Debugging	k	user_exception_trace.c	
+USTACKS_THREADS	arg	ustacks_threads	Debugging	k	user_exception_trace.c	
+USTACKS_TNAME	arg	ustacks_tname	Debugging	k	user_exception_trace.c	
+VAR_HFS	arg	var_hfs	User space	u	init.c	
+VAR_SAVE_MS	arg	var_save_ms	Storage and APFS	k	hakios.ufs.c	
+VBLUR	arg	vblur	GPU and display	u	eagl.c	
+VENUS	arg	venus	Touch and buttons	k	hakios.thyme_keys.c	
+VIRTIO_BLK	arg	virtio_blk	Storage and APFS	k	hakios.virtio_blk.c	
+VIRTIO_INPUT	arg	virtio_input	Touch and buttons	k	hakios.virtio_input.c	
+VIRTIO_SOUND	arg	virtio_sound	Audio and battery	k	hakios.virtio_sound.c	
+WALLPAPER_CACHE	arg	wallpaper_cache	User space	u	inject_sb.c	the window that shows the wallpaper rasterized by the window server (CALayer's shouldRasterize), drawn from one texture instead of composed again
+WALLPAPER_FREEZE	arg	wallpaper_freeze	User space	u	inject_sb.c	the wallpaper as one still picture
+WDT	arg	wdt	Touch and buttons	kl	hakios.thyme_keys.c,loader.c	
+WIFI_AGAIN	arg	wifi_again	Wi-Fi	k	hakios.thyme_wifi.c,hakios.wifi.c	start the DSP although the one before it was shut down without having acknowledged a stop: THAT HAS RESET THE PHONE, twice of two
+WIFI_ASK	arg	wifi_ask	Wi-Fi	k	hakios.thyme_wifi.c,hakios.wifi.c	step 14 also asks that service a question (its capabilities) and writes down the beginning of an answer
+WIFI_BA	arg	wifi_ba	Wi-Fi	k	lx_80211.c	
+WIFI_CAL	arg	wifi_cal	Wi-Fi	k	hakios.thyme_wlfw.c,hakios.wlfw.c	
+WIFI_DIRTY	arg	wifi_dirty	Wi-Fi	k	hakios.thyme_wifi.c,hakios.wifi.c	
+WIFI_FILE	arg	wifi_file	Wi-Fi	k	hakios.thyme_wifi.c,hakios.wifi.c	with wifi=1: the network of fw/network is not joined at the start
+WIFI_FINE	arg	wifi_fine	Wi-Fi	k	hakios.thyme_wifi.c,hakios.wifi.c	such a step waits like that before every single write and call
+WIFI_HOLD	arg	wifi_hold	Wi-Fi	k	lx_bus.c	
+WIFI_IRQ	arg	wifi_irq	Wi-Fi	k	lx_bus.c	
+WIFI_JOIN	arg	wifi_join	Wi-Fi	k	lx_bus.c	
+WIFI_KEEP	arg	wifi_keep	Wi-Fi	k	hakios.thyme_wifi.c,hakios.wifi.c	when the steps are over the DSP and the link stay up while the system runs, for whoever uses sys/hakios.qrtr.h; stopped when the run ends
+WIFI_LISTEN	arg	wifi_listen	Wi-Fi	k	hakios.thyme_wifi.c,hakios.wifi.c	how long step 14 waits for the Wi-Fi firmware's service (default 3)
+WIFI_LOUD	arg	wifi_loud	Wi-Fi	k	hakios.thyme_lx.c,hakios.thyme_wifi.c,hakios.wifi.c	
+WIFI_LX	arg	wifi_lx	Wi-Fi	k	hakios.thyme_wifi.c,hakios.wifi.c,lx_bus.c	
+WIFI_LX_STEP	arg	wifi_lx_step	Wi-Fi	k	lx_base.c	
+WIFI_MAC	arg	wifi_mac	Wi-Fi	k	hakios.thyme_wifi.c,hakios.wifi.c	the radio's own address for the driver (hakios_wifi_radio_address() below; xl takes it from a file that is not in the repository)
+WIFI_MISSION	arg	wifi_mission	Wi-Fi	k	hakios.thyme_wlfw.c,hakios.wlfw.c	
+WIFI_NEW	arg	wifi_new	Wi-Fi	k	hakios.thyme_wifi.c,hakios.wifi.c	steps K and later have not been seen to work (default: the last one)
+WIFI_PAUSE	arg	wifi_pause	Wi-Fi	k	hakios.thyme_wifi.c,hakios.wifi.c	
+WIFI_QUIET	arg	wifi_quiet	Wi-Fi	k	lx_bus.c	
+WIFI_RADIO_READ	arg	wifi_radio_read	Wi-Fi	k	hakios.thyme_wifi.c,hakios.wifi.c	step 16 does read (2: whatever mode the firmware is in)
+WIFI_READY	arg	wifi_ready	Wi-Fi	k	hakios.thyme_wlfw.c,hakios.wlfw.c	
+WIFI_RETURN	arg	wifi_return	Wi-Fi	k	hakios.thyme_wifi.c,hakios.wifi.c	when all is over, go back to the loader instead of starting the system
+WIFI_SCAN	arg	wifi_scan	Wi-Fi	k	lx_bus.c	
+WIFI_SMMU	arg	wifi_smmu	Wi-Fi	k	hakios.thyme_wifi.c,hakios.wifi.c	before any step: read what the boot chain has set up in the SMMU for the radio's stream (smmu_look() below; nothing is written)
+WIFI_STATION	arg	wifi_station	Wi-Fi	k	lx_bus.c	
+WIFI_STEP	arg	wifi_step	Wi-Fi	k	hakios.thyme_wifi.c,hakios.wifi.c	
+WIFI_UMI	arg	wifi_umi	Wi-Fi	k	lx_base.c,lx_bus.c	
+WIFI_WAIT	arg	wifi_wait	Wi-Fi	k	hakios.thyme_wifi.c,hakios.wifi.c	how long step 11 watches for the DSP to say that it is up (default 10)
+WIFI_WATCH	arg	wifi_watch	Wi-Fi	k	hakios.thyme_wifi.c,hakios.wifi.c	
+WIFI_WIDE	arg	wifi_wide	Wi-Fi	k	lx_80211.c	
+XPCPROXY_IDVERSION	arg	xpcproxy_idversion	CPU, memory and boot	k	(patch)	

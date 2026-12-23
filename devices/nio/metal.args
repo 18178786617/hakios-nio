@@ -1,0 +1,5 @@
+# what tools/metal-run.sh gives this phone (docs/porting/index.md): its big core and cores,
+# its panel's rate, how many threads copy frames, how often the touch screen is read.
+# Start conservatively at 60 Hz; the Tianma 1080x2520 video-mode panel also supports
+# 90 Hz, which stays gated until TE/scanout is verified on the physical phone.
+bootcpu=7 cpus=7 fb_hz=60 fb_threads=3

@@ -1,0 +1,40 @@
+# RC_JOBS=rc.jobs.tstore: TrollStore installs an IPA, with the log on the console.
+#
+# The walls so far, in order: the helper answered 173 (ldid not installed) because
+# isLdidInstalled() asks trollStoreAppPath() -- an MCM app container of com.opa334.TrollStore --
+# and there was no container; `install-trollstore` then answered 179 because the system image
+# carries TrollStore.app in /Applications, which LaunchServices counts as an immutable system app
+# and uicache cannot unregister (logs/220354-run.log).
+#
+# What mcm_test proved (logs/223433-run.log): with TrollStore's helper entitlements the MCM app
+# container can be created -- "container created ... /private/var/containers/Bundle/Application/
+# 065D0F44-.../".  So the scene builds TrollStore's container itself (the app plus ldid inside),
+# and the helper then finds both: no install-trollstore, no 179.  The IPA install itself -- sign
+# with ldid, MCM container for the app, mark, register -- is what should follow.
+/redwood/bin/rwtouch wait 35
+/var/jb/bin/sh /redwood/bin/hk-appinstall.sh TrollStore.app com.opa334.TrollStore
+/redwood/bin/mcm_test com.opa334.TrollStore /Applications/TrollStore.app /redwood/share/tsldid/ldid
+/var/jb/usr/bin/mkdir -p /var/mobile/Library/Preferences
+/var/jb/usr/bin/cp /redwood/share/trollstore/com.opa334.TrollStore.plist /var/mobile/Library/Preferences/
+/var/jb/usr/bin/chown 501:501 /var/mobile/Library/Preferences/com.opa334.TrollStore.plist
+/var/jb/usr/bin/chmod 644 /var/mobile/Library/Preferences/com.opa334.TrollStore.plist
+/var/jb/usr/bin/cp /redwood/fw/ipa/LocProbe.ipa /private/var/tmp/LocProbe.ipa
+/var/jb/usr/bin/chmod 644 /private/var/tmp/LocProbe.ipa
+/redwood/bin/rwtouch wait 3
+/var/jb/Applications/TrollStore.app/trollstorehelper install custom /private/var/tmp/LocProbe.ipa
+/redwood/bin/rwtouch wait 20
+/var/jb/usr/bin/ls -l /var/containers/Bundle/Application >> /private/var/tmp/tstore.txt
+/var/jb/usr/bin/uicache -a
+/var/jb/usr/bin/uiopen --bundleid com.hakios.locprobe
+/redwood/bin/rwtouch wait 30
+# The store's own UI, then the IPA handed to it: with installAlertConfiguration = 2 it installs
+# without asking, and the app list should already carry LocProbe (the helper marked it).
+/var/jb/usr/bin/uiopen --bundleid com.opa334.TrollStore
+/redwood/bin/rwtouch wait 25
+/var/jb/usr/bin/uiopen --url file:///private/var/tmp/LocProbe.ipa
+/redwood/bin/rwtouch wait 30
+/var/jb/usr/bin/cat /private/var/tmp/tstore.txt
+/var/jb/usr/bin/cat /private/var/tmp/inst.log
+sleep 20
+/var/jb/usr/bin/ls -l /var/containers/Bundle/Application >> /private/var/tmp/tstore.txt
+/var/jb/usr/bin/cat /private/var/tmp/tstore.txt

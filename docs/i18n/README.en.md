@@ -1,0 +1,120 @@
+<div align="center">
+
+# HakiOS — Xiaomi Mi 10S (`thyme`)
+
+**Apple's open-source Darwin/XNU kernel and unmodified iOS 16.5 userland on a physical Xiaomi Mi 10S (Snapdragon 870 / SM8250-AC)**
+
+[![Release](https://img.shields.io/github/v/release/printlndarling/hakios-thyme?include_prereleases&style=flat-square&label=release)](https://github.com/printlndarling/hakios-thyme/releases/latest)
+[![CI](https://img.shields.io/github/actions/workflow/status/printlndarling/hakios-thyme/ci.yml?branch=main&style=flat-square&label=CI)](https://github.com/printlndarling/hakios-thyme/actions/workflows/ci.yml)
+![Device](https://img.shields.io/badge/Device-Xiaomi%20Mi%2010S%20(thyme)-FF6900?style=flat-square)
+![SoC](https://img.shields.io/badge/SoC-SM8250--AC%20(SD870)-3253DC?style=flat-square)
+![Kernel](https://img.shields.io/badge/XNU-8796.121.2%20(iOS%2016.5)-000000?style=flat-square)
+[![License](https://img.shields.io/badge/License-APSL--2.0%20%2F%20MIT-blue?style=flat-square)](../../LICENSE)
+
+[中文](../../README.md) · English · [Українська](README.uk.md)
+
+[Highlights](#1-highlights) · [Status](#2-support-status) · [Quick Start](#3-quick-start) · [FAQ](#4-faq) · [Layout](#5-repository-layout) · [Legal](#6-legal--credits)
+
+</div>
+
+> **Experimental**: Long-term maintained Xiaomi Mi 10S (`thyme`) port based on [HakiOS](https://github.com/oosexgang/hakios-xnu-kernel). Default **RAM Edition** makes zero UFS writes (reboot returns to Android). Installed dual-boot uses only an isolated `darwin` partition and `boot_b` — always back up your partitions first.
+>
+> **Known Issue**: Abnormal heat generation is currently present during on-device use and is under active investigation.
+
+---
+
+## 1. Highlights
+
+- **Comprehensive On-Device Bring-Up**: 60 Hz TE-synced OLED, Adreno 650 HW rendering + GMU DVFS, FTS521 multi-touch, dual CS35L41 stereo + low-noise mono mic + AW8697 haptics, rear/front cameras (AF/AE/flash), 2.4/5 GHz Wi-Fi, Bluetooth A2DP, 200 Hz SLPI sensors & Compass/Level, CDSP, and IR blaster.
+- **App-Level OpenGL ES 3.2 & Metal**: `EAGLContext` now runs directly on Adreno FD650 Mesa Freedreno (`SystemCheck` GPU Check **60+ PASS**, including `es2/es3.screen` at 33–34 fps, 4× MSAA, GLKit, and ETC2/ASTC/DXT textures); `hakios-metal` with `metal_apps=2` hits **58–60 PASS / 0 CRASH** on Metal Check.
+- **Dual Delivery Modes**: Zero-risk USB **RAM Edition** and verified **UFS Installed Edition** (`boot_b` + 10 s OpenCore Boot Menu + `ab_switch_back()` / `bBootLunEn` auto-return to Android `_a` + zero-touch `boot-hakios.sh --auto`).
+- **Ready-to-Use Ecosystem & Tooling**: Simplified Chinese UI with all 6 `PingFangSC` weights & Pinyin input, **Sileo (11 CN repos)**, **TrollStore (`ldid`)**, **TrollApps**; LAN SSH, native Linux `libusb-1.0` / Windows WinUSB `hdb --usb`, and `usb_gadget=3` i4Tools recognition.
+
+---
+
+## 2. Support Status
+
+✅ Verified on Mi 10S　🟡 Working / In Progress　❌ Not yet supported
+
+> Granular acceptance items and logs live in [`devices/thyme/CHECKLIST.md`](../../devices/thyme/CHECKLIST.md); recent milestones are tracked in [`CHANGELOG.md`](../../CHANGELOG.md).
+
+| Status | Subsystem | Details |
+| :---: | --- | --- |
+| ✅ | **Boot & SpringBoard** | Both RAM boot and persistent UFS dual-boot reach `launchd`, `backboardd`, and SpringBoard; denying `coreduetd`/`biomed` drops idle load to ~1.2 |
+| ✅ | **Display & Touch** | 1080×2340 OLED, 60 Hz TE-synced (`fb_hz=60`), DCS brightness with non-blackout floor; FTS521 multi-touch and physical keys |
+| ✅ | **GPU OpenGL ES 3.2** | Adreno 650 Mesa/Freedreno + GMU DVFS (305–587 MHz); app `EAGLContext` + `CAEAGLLayer` presentation passes **60 PASS / 8 FAIL (ES1/sharegroup) / 5 SKIP / 1 CRASH** on GPU Check |
+| 🟡 | **Metal** | `hakios-metal` + `HakiosMetalCA` covers `/var/jb/Applications` & `/var/hakios/jb/Applications` (Baidu Maps verified), **58–60 PASS / 0 CRASH** on Metal Check; `metal.mps`/`cvtexture`/`spritekit` remain |
+| ✅ | **Audio & Haptics** | Dual CS35L41 speakers, Bluetooth A2DP, AW8697 haptics, mono ADC1 mic (`-47.9 dBFS`), live VoLTE earpiece/speakerphone switching |
+| ✅ | **Camera & Torch** | Rear/front preview & switch, PM8150L flash, rear AE/AF fixes, `MD_ZOOM` sharpening, and `mediaserverd` `BWMultiFilterThumbnailNode` crash fix |
+| ✅ | **Wi-Fi (QCA6390)** | 2.4/5 GHz WPA2, DHCP/TLS, `CN` locale, 65 s lock/wake, AP deauth & power auto-rejoin |
+| ✅ | **Sensors (SLPI)** | `fastrpc_early` auto-retry & delayed `SNS_SERVICE` lookup; `200 Hz` IMU + `50 Hz` mag AP fusion (1:1 Compass & Level), ALS & baro |
+| ✅ | **CDSP / IR / RTC / WDT** | CDSP TZ boot & FastRPC, 38 kHz NEC IR, SPMI RTC sync, TRNG, APSS watchdog |
+| ✅ | **Ecosystem & Debug** | Sileo (Add Source modal fix), TrollStore (persistent UFS `ldid` auto-setup fix), TrollApps; LAN SSH, `libusb-1.0` / WinUSB `hdb --usb`, `usb_gadget=3` i4Tools & streaming-TLS IPA install |
+| 🟡 | **CPU & Thermal** | 7 cores active + EPSS scaling (8-core verified), steady external-power charging flag; **abnormal heat generation is still present and under investigation**. Deep sleep & fast charge pending |
+| 🟡 | **Cellular & Dual-SIM** | SDX55M dual-SIM LTE attach (`460-02` / `460-15`), outgoing VoLTE verified (`1008611` / `10099`); single-RF DSDS gaps & incoming ring in progress |
+| ✅ | **Bluetooth & GNSS** | 3 Mbaud H4, pairing & A2DP verified, everyday location & map refresh working; HFP/SCO calls, AVRCP & open-sky 3D GNSS ongoing |
+| 🟡 | **Apple Services & Weather** | On-device `sapd` (`STOREFRONT=1`, CN) loads App Store catalog & crash-free stock Weather; FairPlay downloads, Apple ID/iCloud unsupported |
+| ✅ | **Localization & UI** | zh-Hans UI, all 6 `PingFangSC` weights, Pinyin candidate input verified; notifications/alarms/Control Center acceptance ongoing |
+| ✅ | **Storage & Dual-Boot** | **RAM Edition** (zero writes), **Installed Edition** (`darwin` UFS APFS `/` + `24 GiB` HFSX `/private/var`, `boot_b` 10 s OpenCore auto-return to Android `_a`, `boot-hakios.sh --auto`), and stock `Files.app` ("On My iPhone" & subfolder browsing on HFS) verified |
+| 🟡 | **NFC & VPU** | `/dev/hakios-nfc` NCI 2.0 polling & Venus clock/power gating verified; physical tags & HFI decode pending |
+
+---
+
+## 3. Quick Start
+
+For the complete step-by-step guide (backup, RAM boot, UFS dual-boot, source builds, USB modes, and troubleshooting), see **[`docs/user-guide.md`](../user-guide.md)** (Chinese).
+
+### Launch RAM Edition
+
+1. Enable USB debugging on an unlocked Xiaomi Mi 10S (`thyme`), with Python 3.8+ on your host.
+2. Place `xnu-usb.img`, `hakios-kernel`, `root.apfs`, and `system.apfs` from the same build into `thyme-bundle/`.
+3. Run the launcher (downloads Platform-Tools automatically on first run):
+   ```sh
+   # Linux / macOS
+   sh devices/thyme/ram-boot.sh
+   # Windows PowerShell
+   .\devices\thyme\ram-boot.bat
+   ```
+
+> Open-source prebuilt artifacts (kernel & `xnuloader`) are published under [Releases](https://github.com/printlndarling/hakios-thyme/releases). Proprietary Apple IPSW files and vendor firmware are never distributed here.
+
+---
+
+## 4. FAQ
+
+- **Does it wipe Android?** Default RAM Edition makes zero UFS writes — reboot to return to Android. Installed Edition uses only an isolated `darwin` partition and `boot_b` without modifying `boot_a` or Android data (always run `tools/backup-partitions.py` first).
+- **How do I reboot straight from Android into HakiOS?** Run `adb shell su -c "sh /data/local/tmp/boot-hakios.sh --auto"` once installed.
+- **Why are no full IPSW/firmware bundles hosted?** See [`docs/legal/LEGAL.md`](../legal/LEGAL.md) and [`docs/legal/COMPLIANCE.md`](../legal/COMPLIANCE.md).
+
+---
+
+## 5. Repository Layout
+
+```text
+.
+├── .github/
+│   ├── CONTRIBUTING.md     # Contribution guidelines
+│   └── workflows/
+│       ├── ci.yml          # Lint, docs links, provenance, host unit tests, XNU patch check
+│       └── release.yml     # Automated open-source prebuilt Release packaging
+├── devices/thyme/          # Mi 10S drivers, launchers, CHECKLIST, and device docs
+├── drivers/                # Shared peripheral drivers by subsystem
+├── hakios-metal/           # Adreno Metal command layer
+├── docs/
+│   ├── user-guide.md       # Quick start & full user guide
+│   ├── legal/              # Compliance, legal notices, third-party licenses, community
+│   ├── i18n/               # Localized README translations (README.uk.md)
+│   └── ...                 # Architecture, boot-args, install safety, porting guides
+├── scripts/                # Top-level entry scripts (xl, mkxnuimg.py, xnu-build.sh, xnu-env.sh)
+├── socs/  sysimage/  tools/  userland/  xnu/  xnuloader/
+├── Makefile                # Top-level build entrypoint
+├── CHANGELOG.md  VERSION   # Release changelog and kernel version definition
+```
+
+---
+
+## 6. Legal & Credits
+
+- **Licenses**: XNU patches and derivatives are under [APSL 2.0](../LICENSE.APSL); original code is [MIT](../../LICENSE). See [NOTICE](../../NOTICE), [THIRD_PARTY_LICENSES.md](../legal/THIRD_PARTY_LICENSES.md), [COMPLIANCE.md](../legal/COMPLIANCE.md), and [LEGAL.md](../legal/LEGAL.md).
+- **Upstream & Inspiration**: Built on [`oosexgang/hakios-xnu-kernel`](https://github.com/oosexgang/hakios-xnu-kernel); documentation and release structure inspired by [`iola1999/hackios-redmi-k90-annibale`](https://github.com/iola1999/hackios-redmi-k90-annibale).
+- **Disclaimer**: Independent technical research project, **not affiliated with or endorsed by Apple**.
