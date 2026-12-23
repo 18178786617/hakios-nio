@@ -48,13 +48,18 @@ Never copy Xiaomi's `umi.dtb`, `MemoryMapLib.c`, or XBL modules onto nio.
 
 ## Steps
 
+Check the host toolchain first (`check-build-env.sh`); EDK2 needs `clang`,
+`nasm`, and the Python modules `edk2toolext`, `edk2toollib`, `uefi_firmware`.
+As of 2026-12-23 the current Windows host is missing those tools, so `apply.sh`
+/ `build.sh` have **not** been run and no `SILICIUM_UEFI.fd` has been produced.
+
 ```sh
+devices/nio/uefi/check-build-env.sh
 export NIO_DTB=/path/to/nio.dtb
 export NIO_XBL=/path/to/xbl_a.img
 export NIO_BOOTLOADER=/path/to/bootloader.img
-devices/nio/uefi/apply.sh
-# port devices/nio/uefi/files/Platforms/Motorola/nioPkg from the NIO XBL/ABL/DTB
-devices/nio/uefi/build.sh
+devices/nio/uefi/apply.sh      # stages Mu-Silicium + nioPkg + 88 GUID-matched modules
+devices/nio/uefi/build.sh      # produces SILICIUM_UEFI.fd
 ```
 
 The built FD and vendor binaries stay in the gitignored `Mu-Silicium` tree;

@@ -22,12 +22,17 @@ if [ ! -x "$PYTHON" ]; then
 fi
 "$PYTHON" -m pip install -q --disable-pip-version-check uefi_firmware==1.16
 
-git clone https://github.com/Project-Silicium/Mu-Silicium.git "$MU"
+# Prefer SSH on port 443: Windows schannel sometimes drops plain HTTPS to github.com.
+export GIT_SSH_COMMAND=${GIT_SSH_COMMAND:-"ssh -i $HOME/.ssh/id_ed25519 -o BatchMode=yes -o ConnectTimeout=20 -p 443"}
+git -c url."git@ssh.github.com:".insteadOf=https://github.com/ \
+	clone "git@ssh.github.com:Project-Silicium/Mu-Silicium.git" "$MU"
 git -C "$MU" checkout -q "$(tr -d '\r\n' < "$COMMON/BASE")"
-git -c http.version=HTTP/1.1 -C "$MU" submodule update --init --depth 1 \
+git -c url."git@ssh.github.com:".insteadOf=https://github.com/ \
+	-C "$MU" submodule update --init --depth 1 \
 	Binaries Common/Mu Common/Mu_OEM_Sample Mu_Basecore Silicium-ACPI \
 	Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl
-git -c http.version=HTTP/1.1 -C "$MU/Mu_Basecore" submodule update --init --depth 1 \
+git -c url."git@ssh.github.com:".insteadOf=https://github.com/ \
+	-C "$MU/Mu_Basecore" submodule update --init --depth 1 \
 	BaseTools/Source/C/BrotliCompress/brotli \
 	MdeModulePkg/Library/BrotliCustomDecompressLib/brotli \
 	MdeModulePkg/Universal/RegularExpressionDxe/oniguruma \
