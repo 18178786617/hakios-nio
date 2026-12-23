@@ -4,7 +4,7 @@
 set -euo pipefail
 
 HERE=$(cd "$(dirname "$(readlink -f "$0")")" && pwd)
-ROOT=$(cd "$HERE/../.." && pwd)
+ROOT=$(cd "$HERE/../../.." && pwd)
 MU=${MU:-$ROOT/Mu-Silicium}
 COMMON=$ROOT/uefi
 DTB=${NIO_DTB:-}
@@ -12,7 +12,14 @@ XBL=${NIO_XBL:-}
 BOOTLOADER=${NIO_BOOTLOADER:-}
 PYTHON=${UEFI_PYTHON:-$ROOT/venv-uefi/bin/python}
 
-[ -d "$COMMON/.git" ] || "$ROOT/tools/hakios-device.py" sync hakios-uefi
+# Upstream oosexgang/hakios-uefi was rewritten for U-Boot; the pinned
+# 1c652289 Mu-Silicium overlay is preserved verbatim in common-snapshot/.
+if [ ! -f "$COMMON/BASE" ]; then
+	cp -r "$HERE/common-snapshot/." "$COMMON/"
+fi
+if [ ! -f "$COMMON/hakios.patch" ]; then
+	base64 -d "$HERE/common-snapshot/hakios.patch.b64" > "$COMMON/hakios.patch"
+fi
 [ -n "$DTB" -a -f "$DTB" ] || { echo "nio-uefi: set NIO_DTB to the phone's own device tree" >&2; exit 1; }
 [ -n "$XBL" -a -f "$XBL" ] || { echo "nio-uefi: set NIO_XBL to the phone's own xbl_a image" >&2; exit 1; }
 [ -n "$BOOTLOADER" -a -f "$BOOTLOADER" ] || { echo "nio-uefi: set NIO_BOOTLOADER to the phone's own bootloader.img" >&2; exit 1; }

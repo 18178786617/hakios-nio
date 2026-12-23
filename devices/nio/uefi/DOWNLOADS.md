@@ -1,0 +1,43 @@
+# Mu-Silicium pinned source downloads (HakiOS nio)
+
+All URLs below are exact pinned commits from `devices/thyme/uefi` / `Base=e51cd877` and
+its `.gitmodules` gitlinks. Download with Thunderbolt/迅雷 into one folder, then run
+`devices/nio/uefi/stage-downloads.sh <download-folder>` to unpack into
+`Mu-Silicium/` at the exact submodule paths.
+
+Base repo root after unpacking: `E:/nio-hakios-port/hakios-nio/Mu-Silicium/`
+
+## 1. Main tree
+
+| File name | URL | Unpack to |
+|---|---|---|
+| `Mu-Silicium.tar.gz` | https://codeload.github.com/Project-Silicium/Mu-Silicium/tar.gz/e51cd877e31c8fbb322032dc4cb6715e83d25ad3 | `Mu-Silicium/` |
+
+## 2. Submodules of Mu-Silicium
+
+| File name | URL | Unpack to |
+|---|---|---|
+| `Device-Binaries.tar.gz` | https://codeload.github.com/Project-Silicium/Device-Binaries/tar.gz/a1501e0c2e642d6ac0d8f52c85af2a67b75a7799 | `Mu-Silicium/Binaries/` |
+| `mu_plus.tar.gz` | https://codeload.github.com/microsoft/mu_plus/tar.gz/b8d46c71610318e36a661819e1e3c0b8bdda413a | `Mu-Silicium/Common/Mu/` |
+| `mu_oem_sample.tar.gz` | https://codeload.github.com/microsoft/mu_oem_sample/tar.gz/b70b4b7bb02c43bf9db2172dfb3ed0457e2361d6 | `Mu-Silicium/Common/Mu_OEM_Sample/` |
+| `mu_basecore.tar.gz` | https://codeload.github.com/microsoft/mu_basecore/tar.gz/cfb93724a06ff86ff5ba971413368a7809ee42a5 | `Mu-Silicium/Mu_Basecore/` |
+| `Silicium-ACPI.tar.gz` | https://codeload.github.com/Project-Silicium/Silicium-ACPI/tar.gz/2d465ad77c25de908f0ec7bdfcb57f865b61233c | `Mu-Silicium/Silicium-ACPI/` |
+| `openssl.tar.gz` | https://codeload.github.com/openssl/openssl/tar.gz/67b5686b4419b4cb8caa502711c41815f5279751 | `Mu-Silicium/Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/` |
+
+## 3. Submodules of Mu_Basecore
+
+| File name | URL | Unpack to |
+|---|---|---|
+| `brotli.tar.gz` | https://codeload.github.com/google/brotli/tar.gz/e230f474b87134e8c6c85b630084c612057f253e | `Mu-Silicium/Mu_Basecore/BaseTools/Source/C/BrotliCompress/brotli/` **and** `Mu-Silicium/Mu_Basecore/MdeModulePkg/Library/BrotliCustomDecompressLib/brotli/` |
+| `oniguruma.tar.gz` | https://codeload.github.com/kkos/oniguruma/tar.gz/4ef89209a239c1aea328cf13c05a2807e5c146d1 | `Mu-Silicium/Mu_Basecore/MdeModulePkg/Universal/RegularExpressionDxe/oniguruma/` |
+| `pylibfdt.tar.gz` | https://codeload.github.com/devicetree-org/pylibfdt/tar.gz/cfff805481bdea27f900c32698171286542b8d3c | `Mu-Silicium/Mu_Basecore/MdePkg/Library/BaseFdtLib/libfdt/` |
+
+## Notes
+
+- `Device-Binaries` is only needed for `Binaries/alioth/**/*.inf` templates; the PE32/RAW
+  payloads themselves are extracted from the phone's own `bootloader.img` by `extract.py`.
+- `oosexgang/hakios-uefi` was rewritten upstream for U-Boot, so the pinned Mu-Silicium
+  overlay (`BASE`, `hakios.patch`, `XnuLoader.c`, `branding/banner.py`, `files/`) is kept
+  verbatim in `devices/nio/uefi/common-snapshot/`.
+- Toolchain already installed in WSL Ubuntu-24.04: clang 18, nasm 2.16, and EDK2 Python
+  requirements in `venv-uefi/`. No further downloads are needed once the archives above land.
