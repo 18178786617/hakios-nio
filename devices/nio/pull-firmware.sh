@@ -13,8 +13,8 @@ for dir in fw-gpu fw-wifi fw-audio fw-haptic fw-camera fw-modem; do
 done
 echo "pull-firmware: device connected; vendor firmware paths pending adb survey"
 echo "pull-firmware: survey: adb shell su -c 'ls /vendor/firmware' and /vendor/firmware_mnt"
-echo "pull-firmware: GPU A650/Kona set needed if NIO_ADRENO is enabled later:"
-echo "  a650_gmu.bin, a650_sqe.fw, a650_zap.mdt, a650_zap.b02"
-adb shell su -c 'ls -l /vendor/firmware/a650* 2>/dev/null' || true
+echo "pull-firmware: GPU A650/Kona set seen on this phone (surveyed 2026-12-23):"
+echo "  a650_gmu.bin, a650_sqe.fw, a615_zap.{mdt,b02} or a620_zap.{mdt,b02}"
+adb shell su -c 'ls -l /vendor/firmware/a650* /vendor/firmware/a615_zap.* /vendor/firmware/a620_zap.* 2>/dev/null' || true
 echo "pull-firmware: see devices/nio/docs/hardware-survey.md for the full read-only checklist"
 echo "pull-firmware: do NOT copy Xiaomi thyme firmware onto nio"

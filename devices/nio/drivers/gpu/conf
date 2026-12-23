@@ -1,0 +1,9 @@
+# drivers/gpu/conf: nio's Adreno 650 (A650/Kona) and the HakiosGPU service.
+
+driver NIO_ADRENO
+	file    bsd/dev/hakios.nio_adreno.c
+	file    iokit/Kernel/hakios.nio_gpu.cpp iokitcpp
+	help    MOTO Edge S Adreno 650, zap shader at pil_gpu_region@8681a000 and
+	help    GMU path, plus the HakiosGPU service for Mesa (gpu=1).
+	help    Needs a650_gmu.bin, a650_sqe.fw and a615/a620_zap.{mdt,b02} from
+	help    fw-gpu/; disabled until a real RAM boot confirms the zap path.

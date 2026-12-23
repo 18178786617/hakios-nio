@@ -12,19 +12,19 @@ Layers: **K** the kernel, **L** the loader, **U** user space (through `sysctl ke
 
 | Argument | Layer | Read by | Configuration | Set by |
 |---|---|---|---|---|
-| `adreno` | K | `hakios.adreno.c`, `hakios.thyme_adreno.c` | `CONFIG_ADRENO` |  |
-| `adreno_blind` | K | `hakios.adreno.c`, `hakios.thyme_adreno.c` | `CONFIG_ADRENO_BLIND` |  |
-| `adreno_dirty` | K | `hakios.adreno.c`, `hakios.thyme_adreno.c` | `CONFIG_ADRENO_DIRTY` |  |
-| `adreno_fine` | K | `hakios.adreno.c`, `hakios.thyme_adreno.c` | `CONFIG_ADRENO_FINE` |  |
-| `adreno_keep` | K | `hakios.adreno.c`, `hakios.thyme_adreno.c` | `CONFIG_ADRENO_KEEP` |  |
-| `adreno_only` | K | `hakios.adreno.c`, `hakios.thyme_adreno.c` | `CONFIG_ADRENO_ONLY` |  |
-| `adreno_pause` | K | `hakios.adreno.c`, `hakios.thyme_adreno.c` | `CONFIG_ADRENO_PAUSE` |  |
-| `adreno_return` | K | `hakios.adreno.c`, `hakios.thyme_adreno.c` | `CONFIG_ADRENO_RETURN` |  |
-| `adreno_skip` | K | `hakios.adreno.c`, `hakios.thyme_adreno.c` | `CONFIG_ADRENO_SKIP` |  |
-| `adreno_speed` | K | `hakios.adreno.c`, `hakios.thyme_adreno.c` | `CONFIG_ADRENO_SPEED` |  |
-| `adreno_stream1` | K | `hakios.adreno.c`, `hakios.thyme_adreno.c` | `CONFIG_ADRENO_STREAM1` |  |
-| `adreno_watch` | K | `hakios.adreno.c`, `hakios.thyme_adreno.c` | `CONFIG_ADRENO_WATCH` |  |
-| `display_probe` | K | `hakios.adreno.c`, `hakios.thyme_adreno.c` | `CONFIG_DISPLAY_PROBE` |  |
+| `adreno` | K | `hakios.adreno.c`, `hakios.nio_adreno.c`, `hakios.thyme_adreno.c` | `CONFIG_ADRENO` |  |
+| `adreno_blind` | K | `hakios.adreno.c`, `hakios.nio_adreno.c`, `hakios.thyme_adreno.c` | `CONFIG_ADRENO_BLIND` |  |
+| `adreno_dirty` | K | `hakios.adreno.c`, `hakios.nio_adreno.c`, `hakios.thyme_adreno.c` | `CONFIG_ADRENO_DIRTY` |  |
+| `adreno_fine` | K | `hakios.adreno.c`, `hakios.nio_adreno.c`, `hakios.thyme_adreno.c` | `CONFIG_ADRENO_FINE` |  |
+| `adreno_keep` | K | `hakios.adreno.c`, `hakios.nio_adreno.c`, `hakios.thyme_adreno.c` | `CONFIG_ADRENO_KEEP` |  |
+| `adreno_only` | K | `hakios.adreno.c`, `hakios.nio_adreno.c`, `hakios.thyme_adreno.c` | `CONFIG_ADRENO_ONLY` |  |
+| `adreno_pause` | K | `hakios.adreno.c`, `hakios.nio_adreno.c`, `hakios.thyme_adreno.c` | `CONFIG_ADRENO_PAUSE` |  |
+| `adreno_return` | K | `hakios.adreno.c`, `hakios.nio_adreno.c`, `hakios.thyme_adreno.c` | `CONFIG_ADRENO_RETURN` |  |
+| `adreno_skip` | K | `hakios.adreno.c`, `hakios.nio_adreno.c`, `hakios.thyme_adreno.c` | `CONFIG_ADRENO_SKIP` |  |
+| `adreno_speed` | K | `hakios.adreno.c`, `hakios.nio_adreno.c`, `hakios.thyme_adreno.c` | `CONFIG_ADRENO_SPEED` |  |
+| `adreno_stream1` | K | `hakios.adreno.c`, `hakios.nio_adreno.c`, `hakios.thyme_adreno.c` | `CONFIG_ADRENO_STREAM1` |  |
+| `adreno_watch` | K | `hakios.adreno.c`, `hakios.nio_adreno.c`, `hakios.thyme_adreno.c` | `CONFIG_ADRENO_WATCH` |  |
+| `display_probe` | K | `hakios.adreno.c`, `hakios.nio_adreno.c`, `hakios.thyme_adreno.c` | `CONFIG_DISPLAY_PROBE` |  |
 | `fb_beam` | K | `MiniIOMobileFramebuffer.cpp` | `CONFIG_FB_BEAM` |  |
 | `fb_beat` | K | `MiniIOMobileFramebuffer.cpp` | `CONFIG_FB_BEAT` |  |
 | `fb_ca_hz` | K | `MiniIOMobileFramebuffer.cpp` | `CONFIG_FB_CA_HZ` |  |
@@ -78,13 +78,13 @@ Layers: **K** the kernel, **L** the loader, **U** user space (through `sysctl ke
 | `gltrace_shaders` | U | `eagl.c` | `CONFIG_GLTRACE_SHADERS` |  |
 | `gltrace_uniforms` | U | `eagl.c` | `CONFIG_GLTRACE_UNIFORMS` |  |
 | `glwait` | U | `eagl.c` | `CONFIG_GLWAIT` |  |
-| `gpu` | K | `hakios.adreno.c`, `hakios.thyme_adreno.c` | `CONFIG_GPU` |  |
-| `gpu_cached` | K | `hakios.gpu.cpp`, `hakios.thyme_gpu.cpp` | `CONFIG_GPU_CACHED` |  |
-| `gpu_dvfs` | K | `hakios.thyme_adreno.c` | `CONFIG_GPU_DVFS` |  |
-| `gpu_dvfs_work` | K | `hakios.thyme_adreno.c` | `CONFIG_GPU_DVFS_WORK` |  |
-| `gpu_exact` | K | `hakios.adreno.c`, `hakios.thyme_adreno.c` | `CONFIG_GPU_EXACT` |  |
-| `gpu_keep` | K | `hakios.gpu.cpp`, `hakios.thyme_gpu.cpp` | `CONFIG_GPU_KEEP` |  |
-| `gpu_log` | K | `hakios.adreno.c`, `hakios.thyme_adreno.c` | `CONFIG_GPU_LOG` |  |
+| `gpu` | K | `hakios.adreno.c`, `hakios.nio_adreno.c`, `hakios.thyme_adreno.c` | `CONFIG_GPU` |  |
+| `gpu_cached` | K | `hakios.gpu.cpp`, `hakios.nio_gpu.cpp`, `hakios.thyme_gpu.cpp` | `CONFIG_GPU_CACHED` |  |
+| `gpu_dvfs` | K | `hakios.nio_adreno.c`, `hakios.thyme_adreno.c` | `CONFIG_GPU_DVFS` |  |
+| `gpu_dvfs_work` | K | `hakios.nio_adreno.c`, `hakios.thyme_adreno.c` | `CONFIG_GPU_DVFS_WORK` |  |
+| `gpu_exact` | K | `hakios.adreno.c`, `hakios.nio_adreno.c`, `hakios.thyme_adreno.c` | `CONFIG_GPU_EXACT` |  |
+| `gpu_keep` | K | `hakios.gpu.cpp`, `hakios.nio_gpu.cpp`, `hakios.thyme_gpu.cpp` | `CONFIG_GPU_KEEP` |  |
+| `gpu_log` | K | `hakios.adreno.c`, `hakios.nio_adreno.c`, `hakios.thyme_adreno.c` | `CONFIG_GPU_LOG` |  |
 | `hakios_kver` | K | `MiniIOMobileFramebuffer.cpp`, `hakios.version.c` |  | the loader (from the payload's kernel.ver) |
 | `hdb_screen` | K | `MiniIOMobileFramebuffer.cpp` | `CONFIG_HDB_SCREEN` |  |
 | `metal` | KU | `HakiosMetal.m`, `MiniIOMobileFramebuffer.cpp`, `inject_sb.c` | `CONFIG_METAL` |  |
@@ -103,7 +103,7 @@ Layers: **K** the kernel, **L** the loader, **U** user space (through `sysctl ke
 | `surf_wrap` | K | `MiniIOSurface.cpp` | `CONFIG_SURF_WRAP` |  |
 | `surftrace` | K | `MiniIOSurface.cpp` | `CONFIG_SURFTRACE` |  |
 | `surftrace_of` | K | `MiniIOSurface.cpp` | `CONFIG_SURFTRACE_OF` |  |
-| `touch_lat` | KU | `HakiosMetalCA.m`, `MiniIOMobileFramebuffer.cpp`, `eagl.c`, `hakios.goodix.c`, `hakios.gpu.cpp`, `hakios.input.c`, `hakios.thyme_gpu.cpp`, `inject.c`, `inject_sb.c` | `CONFIG_TOUCH_LAT` |  |
+| `touch_lat` | KU | `HakiosMetalCA.m`, `MiniIOMobileFramebuffer.cpp`, `eagl.c`, `hakios.goodix.c`, `hakios.gpu.cpp`, `hakios.input.c`, `hakios.nio_gpu.cpp`, `hakios.thyme_gpu.cpp`, `inject.c`, `inject_sb.c` | `CONFIG_TOUCH_LAT` |  |
 | `vblur` | U | `eagl.c` | `CONFIG_VBLUR` |  |
 
 ## Security stand-ins (2)

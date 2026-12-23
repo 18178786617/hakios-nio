@@ -112,6 +112,12 @@ Every driver the kernel can be built with. `CONFIG_HAKIOS_<NAME>=y` in a defconf
 |---|---|---|---|---|---|---|
 | **`HAKIOS_NIO_DISPLAY`**<br>PM8150L WLED5 backlight and kern.hakios.brightness sysctl for the MOTO Edge S 1080x2520 LCD (inherited GOP framebuffer at 0x9c000000) | `hakios.nio_display.c` |  |  | built | built | built | |
 
+## gpu (devices\nio)
+
+| Driver | Files | Requires | Boot arguments | nio | qemu | thyme | |
+|---|---|---|---|---|---|---|
+| **`HAKIOS_NIO_ADRENO`**<br>MOTO Edge S Adreno 650, zap shader at pil_gpu_region@8681a000 and GMU path, plus the HakiosGPU service for Mesa (gpu=1). Needs a650_gmu.bin, a650_sqe.fw and a615/a620_zap.{mdt,b02} from fw-gpu/; disabled until a real RAM boot confirms the zap path. | `hakios.nio_adreno.c`<br>`hakios.nio_gpu.cpp` |  | `adreno=`, `adreno_blind=`, `adreno_dirty=`, `adreno_fine=`, `adreno_keep=`, `adreno_only=`, `adreno_pause=`, `adreno_return=` and 12 more | built | built | built | |
+
 ## input (devices\nio)
 
 | Driver | Files | Requires | Boot arguments | nio | qemu | thyme | |

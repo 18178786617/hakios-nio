@@ -1,17 +1,17 @@
 _PCIE2_CALL	arg	_pcie2_call	User space	k	hakios.thyme_pcie2.c	
 _PCIE2_CALLTYPE	arg	_pcie2_calltype	User space	k	hakios.thyme_pcie2.c	
-ADRENO	arg	adreno	GPU and display	k	hakios.adreno.c,hakios.thyme_adreno.c	
-ADRENO_BLIND	arg	adreno_blind	GPU and display	k	hakios.adreno.c,hakios.thyme_adreno.c	
-ADRENO_DIRTY	arg	adreno_dirty	GPU and display	k	hakios.adreno.c,hakios.thyme_adreno.c	
-ADRENO_FINE	arg	adreno_fine	GPU and display	k	hakios.adreno.c,hakios.thyme_adreno.c	the newest step waits like that before every single access
-ADRENO_KEEP	arg	adreno_keep	GPU and display	k	hakios.adreno.c,hakios.thyme_adreno.c	
-ADRENO_ONLY	arg	adreno_only	GPU and display	k	hakios.adreno.c,hakios.thyme_adreno.c	step K alone (what steps 6 to 10 need, they check for themselves: within one session of the loader, power and clocks stay as an earlier run left them)
-ADRENO_PAUSE	arg	adreno_pause	GPU and display	k	hakios.adreno.c,hakios.thyme_adreno.c	how long the newest step waits after announcing a group of accesses (default 2200)
-ADRENO_RETURN	arg	adreno_return	GPU and display	k	hakios.adreno.c,hakios.thyme_adreno.c	when all is over, go back to the loader instead of starting the system
-ADRENO_SKIP	arg	adreno_skip	GPU and display	k	hakios.adreno.c,hakios.thyme_adreno.c	leave out the steps whose bits are set (bit 2 = step 2)
-ADRENO_SPEED	arg	adreno_speed	GPU and display	k	hakios.adreno.c,hakios.thyme_adreno.c	step 17 asks the GMU for the 3D core's Nth speed: 1 315 MHz, 2 450 MHz, 3 550 MHz (the default: the most this phone's GPU is rated for)
-ADRENO_STREAM1	arg	adreno_stream1	GPU and display	k	hakios.adreno.c,hakios.thyme_adreno.c	step 18 leaves the core's second stream out (0) or gives it an empty context of its own (2): what the SMMU then records shows what the core
-ADRENO_WATCH	arg	adreno_watch	GPU and display	k	hakios.adreno.c,hakios.thyme_adreno.c	after the last step, say once a second for S seconds (default 20) that the machine is still alive, and what was written last
+ADRENO	arg	adreno	GPU and display	k	hakios.adreno.c,hakios.nio_adreno.c,hakios.thyme_adreno.c	
+ADRENO_BLIND	arg	adreno_blind	GPU and display	k	hakios.adreno.c,hakios.nio_adreno.c,hakios.thyme_adreno.c	
+ADRENO_DIRTY	arg	adreno_dirty	GPU and display	k	hakios.adreno.c,hakios.nio_adreno.c,hakios.thyme_adreno.c	
+ADRENO_FINE	arg	adreno_fine	GPU and display	k	hakios.adreno.c,hakios.nio_adreno.c,hakios.thyme_adreno.c	the newest step waits like that before every single access
+ADRENO_KEEP	arg	adreno_keep	GPU and display	k	hakios.adreno.c,hakios.nio_adreno.c,hakios.thyme_adreno.c	
+ADRENO_ONLY	arg	adreno_only	GPU and display	k	hakios.adreno.c,hakios.nio_adreno.c,hakios.thyme_adreno.c	step K alone (what steps 6 to 10 need, they check for themselves: within one session of the loader, power and clocks stay as an earlier run left them)
+ADRENO_PAUSE	arg	adreno_pause	GPU and display	k	hakios.adreno.c,hakios.nio_adreno.c,hakios.thyme_adreno.c	how long the newest step waits after announcing a group of accesses (default 2200)
+ADRENO_RETURN	arg	adreno_return	GPU and display	k	hakios.adreno.c,hakios.nio_adreno.c,hakios.thyme_adreno.c	when all is over, go back to the loader instead of starting the system
+ADRENO_SKIP	arg	adreno_skip	GPU and display	k	hakios.adreno.c,hakios.nio_adreno.c,hakios.thyme_adreno.c	leave out the steps whose bits are set (bit 2 = step 2)
+ADRENO_SPEED	arg	adreno_speed	GPU and display	k	hakios.adreno.c,hakios.nio_adreno.c,hakios.thyme_adreno.c	step 17 asks the GMU for the 3D core's Nth speed: 1 315 MHz, 2 450 MHz, 3 550 MHz (the default: the most this phone's GPU is rated for)
+ADRENO_STREAM1	arg	adreno_stream1	GPU and display	k	hakios.adreno.c,hakios.nio_adreno.c,hakios.thyme_adreno.c	step 18 leaves the core's second stream out (0) or gives it an empty context of its own (2): what the SMMU then records shows what the core
+ADRENO_WATCH	arg	adreno_watch	GPU and display	k	hakios.adreno.c,hakios.nio_adreno.c,hakios.thyme_adreno.c	after the last step, say once a second for S seconds (default 20) that the machine is still alive, and what was written last
 ADSP_AGAIN	arg	adsp_again	Audio and battery	k	hakios.adsp.c,hakios.thyme_adsp.c	
 ADSP_APR_WAIT	arg	adsp_apr_wait	Audio and battery	k	hakios.adsp.c,hakios.thyme_adsp.c	
 ADSP_KEEP	arg	adsp_keep	Audio and battery	k	hakios.adsp.c,hakios.thyme_adsp.c	
@@ -104,7 +104,7 @@ DDR	arg	ddr	Chip, thermal and PMIC	k	hakios.cpufreq.c,hakios.nio_cpufreq.c,hakio
 DDR_REST	arg	ddr_rest	Chip, thermal and PMIC	k	hakios.cpufreq.c,hakios.nio_cpufreq.c,hakios.thyme_cpufreq.c	DDR bandwidth vote left while the test rests (zero sends BCM_COMMIT)
 DDR_VOTE	arg	ddr_vote	Chip, thermal and PMIC	k	hakios.cpufreq.c,hakios.nio_cpufreq.c,hakios.thyme_cpufreq.c	initial DDR bandwidth vote in the command database (default 0x3fff)
 DIAG_MASK	arg	diag_mask	User space	k	hakios.thyme_slpi.c	
-DISPLAY_PROBE	arg	display_probe	GPU and display	k	hakios.adreno.c,hakios.thyme_adreno.c	before any step: read what the firmware left the display controller doing (display_probe() below; two clocks are turned on, nothing else written)
+DISPLAY_PROBE	arg	display_probe	GPU and display	k	hakios.adreno.c,hakios.nio_adreno.c,hakios.thyme_adreno.c	before any step: read what the firmware left the display controller doing (display_probe() below; two clocks are turned on, nothing else written)
 FASTRPC_ASSIGN	arg	fastrpc_assign	User space	k	hakios.thyme_slpi.c	
 FASTRPC_ATTACH0	arg	fastrpc_attach0	User space	k	hakios.thyme_slpi.c	
 FASTRPC_ATTACH_CLIENT	arg	fastrpc_attach_client	User space	k	hakios.thyme_slpi.c	
@@ -201,12 +201,12 @@ GLTRACE_SHADERS	arg	gltrace_shaders	GPU and display	u	eagl.c	the text of the sha
 GLTRACE_UNIFORMS	arg	gltrace_uniforms	GPU and display	u	eagl.c	what the program of a traced draw was given, by the names its shaders use (coord_arg, texmat0, ...)
 GLWAIT	arg	glwait	GPU and display	u	eagl.c	
 GLYES	arg	glyes	User space	u	inject.c	the renderer is made to answer that it has those functions after all
-GPU_CACHED	arg	gpu_cached	GPU and display	k	hakios.gpu.cpp,hakios.thyme_gpu.cpp	
-GPU_DVFS	arg	gpu_dvfs	GPU and display	k	hakios.thyme_adreno.c	
-GPU_DVFS_WORK	arg	gpu_dvfs_work	GPU and display	k	hakios.thyme_adreno.c	
-GPU_EXACT	arg	gpu_exact	GPU and display	k	hakios.adreno.c,hakios.thyme_adreno.c	
-GPU_KEEP	arg	gpu_keep	GPU and display	k	hakios.gpu.cpp,hakios.thyme_gpu.cpp	
-GPU_LOG	arg	gpu_log	GPU and display	k	hakios.adreno.c,hakios.thyme_adreno.c	
+GPU_CACHED	arg	gpu_cached	GPU and display	k	hakios.gpu.cpp,hakios.nio_gpu.cpp,hakios.thyme_gpu.cpp	
+GPU_DVFS	arg	gpu_dvfs	GPU and display	k	hakios.nio_adreno.c,hakios.thyme_adreno.c	
+GPU_DVFS_WORK	arg	gpu_dvfs_work	GPU and display	k	hakios.nio_adreno.c,hakios.thyme_adreno.c	
+GPU_EXACT	arg	gpu_exact	GPU and display	k	hakios.adreno.c,hakios.nio_adreno.c,hakios.thyme_adreno.c	
+GPU_KEEP	arg	gpu_keep	GPU and display	k	hakios.gpu.cpp,hakios.nio_gpu.cpp,hakios.thyme_gpu.cpp	
+GPU_LOG	arg	gpu_log	GPU and display	k	hakios.adreno.c,hakios.nio_adreno.c,hakios.thyme_adreno.c	
 HAPTIC_EFFECT	arg	haptic_effect	Haptics and torch	k	hakios.haptic.c,hakios.thyme_haptic.c	
 HAPTIC_F0_PROBE	arg	haptic_f0_probe	Haptics and torch	k	hakios.thyme_haptic.c	measure the LRA's continuous-mode f0 and BEMF once, then restore its registers
 HAPTIC_F0_TRACE	arg	haptic_f0_trace	Haptics and torch	k	hakios.thyme_haptic.c	print 50 ms f0/BEMF register samples during the continuous-mode probe
@@ -433,7 +433,7 @@ TORCH	arg	torch	Haptics and torch	kl	hakios.thyme_torch.c,hakios.torch.c,loader.
 TORCH_MAX_S	arg	torch_max_s	Haptics and torch	k	hakios.thyme_torch.c,hakios.torch.c	
 TORCH_SECS	arg	torch_secs	Haptics and torch	k	hakios.thyme_torch.c,hakios.torch.c	
 TOUCH_FLIP	arg	touch_flip	Touch and buttons	k	hakios.goodix.c	
-TOUCH_LAT	arg	touch_lat	GPU and display	ku	HakiosMetalCA.m,MiniIOMobileFramebuffer.cpp,eagl.c,hakios.goodix.c,hakios.gpu.cpp,hakios.input.c,hakios.thyme_gpu.cpp,inject.c,inject_sb.c	a line for every wait of a program's for the GPU that took a millisecond or more ("tl: f KIND US at US"), for telling apart what holds a frame up
+TOUCH_LAT	arg	touch_lat	GPU and display	ku	HakiosMetalCA.m,MiniIOMobileFramebuffer.cpp,eagl.c,hakios.goodix.c,hakios.gpu.cpp,hakios.input.c,hakios.nio_gpu.cpp,hakios.thyme_gpu.cpp,inject.c,inject_sb.c	a line for every wait of a program's for the GPU that took a millisecond or more ("tl: f KIND US at US"), for telling apart what holds a frame up
 TOUCH_POLL_US	arg	touch_poll_us	Touch and buttons	k	hakios.goodix.c	
 TOUCH_RATE	arg	touch_rate	Touch and buttons	k	hakios.goodix.c	the chip reports twice as often (Xiaomi's game mode; 240 otherwise)
 TOUCH_SPI_HZ	arg	touch_spi_hz	Touch and buttons	k	hakios.goodix.c	the bus at N Hz (Android's device tree gives the chip 5 MHz)
