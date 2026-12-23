@@ -46,6 +46,9 @@
   与 TLMM GPIO bit-bang 传输后端（SE13 GPIO36/37/38/39，MODE_0，双 TLMM 基址探测
   `0x0f100000` / `0x0f500000`，reset GPIO50 / IRQ GPIO24），`touchscreen=1` 门控；
   中断后端待接，当前用 10 ms 轮询。
+- `devices/nio/drivers/display/hakios.nio_display.c`：继承 GOP framebuffer `0x9c000000`，
+  通过 PM8150L WLED5（SID5 / PPID 0xd8 控制、0xd9 汇点，12-bit CABC 1）提供与 thyme 一致的
+  `kern.hakios.brightness` sysctl（0..1000 permille），固件已配置的面板/DSC 不动。
 - `devices/nio/drivers/input/hakios.nio_keys.c`：按 HakiOS 10S 的 PM8150 观察者通道读取方式实现
   电源/音量键（PON.0 电源、GPIO6.0 音量加、PON.1 音量减），`buttons=1` 门控；GPIO14 助手键待接。
 - `devices/nio/ram.args`：与 `nio_defconfig` 对齐的 RAM 启动参数。

@@ -1,0 +1,6 @@
+# drivers/display/conf: nio's inherited GOP framebuffer and PM8150L WLED5 backlight.
+
+driver NIO_DISPLAY
+	file    bsd/dev/hakios.nio_display.c
+	help    PM8150L WLED5 backlight and kern.hakios.brightness sysctl for the
+	help    MOTO Edge S 1080x2520 LCD (inherited GOP framebuffer at 0x9c000000)

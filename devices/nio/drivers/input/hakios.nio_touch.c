@@ -319,6 +319,10 @@ hakios_goodix_init(void)
 		printf("nio_touch: board mismatch; staying inert\n");
 		return;
 	}
+#ifdef HAKIOS_NIO_DISPLAY
+	extern void hakios_nio_brightness_init(void);
+	hakios_nio_brightness_init();
+#endif
 	thread_t thread;
 	kern_return_t kr = kernel_thread_start(nio_touch_thread, NULL, &thread);
 	if (kr == KERN_SUCCESS)

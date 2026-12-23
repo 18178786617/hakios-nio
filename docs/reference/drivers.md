@@ -106,6 +106,12 @@ Every driver the kernel can be built with. `CONFIG_HAKIOS_<NAME>=y` in a defconf
 |---|---|---|---|---|---|---|
 | **`HAKIOS_WIFI`**<br>Wi-Fi of the WCN6750 (wifi=1, wifi_step=N): the DSP that runs the radio's firmware, Linux's ath11k (its object, made by tools/mk-ath11k.sh, is linked in only with this), a station, and the Apple80211 surface Darwin's wifid talks to. Needs fw-wifi/ from the phone | `hakios.wifi.c`<br>`hakios.wlfw.c`<br>`hakios.lx.c`<br>`hakios.sta.c`<br>`hakios.apple80211.c`<br>`hakios.wlan.cpp` | `HAKIOS_QMI` | `wifi=`, `wifi_again=`, `wifi_ask=`, `wifi_cal=`, `wifi_dirty=`, `wifi_file=`, `wifi_fine=`, `wifi_keep=` and 14 more |  |  |  | |
 
+## display (devices\nio)
+
+| Driver | Files | Requires | Boot arguments | nio | qemu | thyme | |
+|---|---|---|---|---|---|---|
+| **`HAKIOS_NIO_DISPLAY`**<br>PM8150L WLED5 backlight and kern.hakios.brightness sysctl for the MOTO Edge S 1080x2520 LCD (inherited GOP framebuffer at 0x9c000000) | `hakios.nio_display.c` |  |  | built | built | built | |
+
 ## input (devices\nio)
 
 | Driver | Files | Requires | Boot arguments | nio | qemu | thyme | |

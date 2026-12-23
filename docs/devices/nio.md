@@ -15,7 +15,7 @@
 
 | Part | State | |
 |---|---|---|
-| display | partly | Tianma 1080x2520 DSI video-mode + DSC LCD, 60/90 Hz; inherited GOP framebuffer at 0x9c000000; no HakiOS panel driver yet |
+| display | partly | Tianma 1080x2520 DSI video-mode + DSC LCD, 60/90 Hz; inherited GOP framebuffer at 0x9c000000; PM8150L WLED5 brightness sysctl written, not yet run on hardware |
 | touch | partly | Novatek NT36672C on qupv3_se13 SPI @0xa94000, MODE_0, reset GPIO50, IRQ GPIO24; NT36672C protocol + TLMM GPIO bit-bang transport (SE13 GPIO36-39, dual TLMM base probe) written, not yet run on hardware |
 | buttons | partly | Power and Vol- on PM8150 PON, Vol+ on PM8150 GPIO6 (same topology as thyme); hakios.nio_keys.c written, not yet run on hardware |
 | cpu | partly | SM8250-AC (msm-id 0x164), 8 cores at 0,0x100..0x700; same SoC layer as thyme, not run under HakiOS |
