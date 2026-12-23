@@ -97,7 +97,7 @@ class SettingsManager (UpdateSettingsManager, SetupSettingsManager, PrEvalSettin
         return build_these_packages
 
     def GetPlatformDscAndConfig (self) -> tuple:
-        return ("nioPkg/umi.dsc", {})
+        return ("nioPkg/nio.dsc", {})
 
     def GetName (self):
         return "nio"
@@ -144,7 +144,7 @@ class PlatformBuilder (UefiBuilder, BuildSettingsManager):
         logging.debug ("PlatformBuilder SetPlatformEnv")
 
         self.env.SetValue ("PRODUCT_NAME", "nio", "Platform Hardcoded")
-        self.env.SetValue ("ACTIVE_PLATFORM", "nioPkg/umi.dsc", "Platform Hardcoded")
+        self.env.SetValue ("ACTIVE_PLATFORM", "nioPkg/nio.dsc", "Platform Hardcoded")
         self.env.SetValue ("TARGET_ARCH", "AARCH64", "Platform Hardcoded")
         self.env.SetValue ("TOOL_CHAIN_TAG", "CLANGPDB", "set default to clangpdb")
         self.env.SetValue ("EMPTY_DRIVE", "FALSE", "Default to false")

@@ -17,6 +17,7 @@ import hashlib
 import json
 import os
 import shutil
+import time
 import uuid
 from pathlib import Path
 
@@ -98,15 +99,52 @@ def main():
         else:
             print("nio-uefi: warning: INF template missing: %s" % inf_src)
         for sec in ss:
-            if sec.type not in (0x10, 0x19):
+            suffix = {0x10: ".efi", 0x13: ".depex", 0x19: ".raw"}.get(sec.type)
+            if not suffix:
                 continue
-            suffix = ".efi" if sec.type == 0x10 else ".raw"
             out = target / (Path(rel).stem + suffix)
             out.write_bytes(sec.data)
             report[guid] = {"name": info["name"], "inf": rel, "section": sec.type,
                             "size": len(sec.data), "sha256": hashlib.sha256(sec.data).hexdigest()}
         if guid not in report:
             raise SystemExit("nio-uefi: %s has no PE32/RAW section" % info["name"])
+
+    # A few INF templates reference pre-patched static binaries that are not FFS
+    # sections in bootloader.img (e.g. *.patched.efi, XBLCore.te). Fetch only those
+    # exact files from the same pinned Device-Binaries tree.
+    import concurrent.futures
+    import re
+    import urllib.request
+
+    pin = "a1501e0c2e642d6ac0d8f52c85af2a67b75a7799"
+    base = f"https://raw.githubusercontent.com/Project-Silicium/Device-Binaries/{pin}/alioth/"
+    needed = []
+    for inf in (MU / "Binaries/nio").rglob("*.inf"):
+        text = inf.read_text(encoding="utf-8", errors="replace")
+        for m in re.finditer(r"^\s*[A-Za-z0-9_.]+\|([^|]+)\|", text, re.M):
+            fn = m.group(1).strip()
+            if not (inf.parent / fn).is_file():
+                needed.append((inf.parent.relative_to(MU / "Binaries/nio").as_posix(), fn))
+
+    def fetch_one(item):
+        rel_dir, fn = item
+        url = base + rel_dir + "/" + fn
+        for _ in range(6):
+            try:
+                with urllib.request.urlopen(url, timeout=40) as r:
+                    data = r.read()
+                if len(data) > 100 and data[:2] in (b"MZ", b"VZ"):
+                    (MU / "Binaries/nio" / rel_dir / fn).write_bytes(data)
+                    return rel_dir + "/" + fn
+                break
+            except Exception:
+                time.sleep(0.5)
+        raise SystemExit("nio-uefi: could not fetch pinned binary " + url)
+
+    if needed:
+        with concurrent.futures.ThreadPoolExecutor(max_workers=8) as ex:
+            fetched = list(ex.map(fetch_one, needed))
+        print("nio-uefi: fetched %d pinned static binaries" % len(fetched))
 
     out = ROOT / "work/nio-firmware/extracted"
     out.mkdir(parents=True, exist_ok=True)

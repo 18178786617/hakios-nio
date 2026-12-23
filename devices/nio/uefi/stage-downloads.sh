@@ -24,7 +24,11 @@ unpack() {
 if [ ! -f "$MU/BaseTools" ] && [ ! -f "$MU/README.md" ]; then
 	unpack Mu-Silicium.tar.gz "$MU"
 fi
-unpack Device-Binaries.tar.gz "$MU/Binaries"
+if [ -f "$MU/Binaries/alioth/QcomPkg/Drivers/UFSDxe/UFSDxe.inf" ]; then
+	echo "nio-uefi: Binaries/alioth INF templates present; skipping Device-Binaries tarball"
+else
+	unpack Device-Binaries.tar.gz "$MU/Binaries"
+fi
 unpack mu_plus.tar.gz "$MU/Common/Mu"
 unpack mu_oem_sample.tar.gz "$MU/Common/Mu_OEM_Sample"
 unpack mu_basecore.tar.gz "$MU/Mu_Basecore"
@@ -37,6 +41,10 @@ unpack pylibfdt.tar.gz "$MU/Mu_Basecore/MdePkg/Library/BaseFdtLib/libfdt"
 
 # Overlay HakiOS's common Mu-Silicium changes and the NIO device layer.
 [ -d "$MU/.git" ] || git -C "$MU" init -q
+if ! git -C "$MU" rev-parse --verify HEAD >/dev/null 2>&1; then
+	git -C "$MU" -c user.name=nio-port -c user.email=nio-port@local \
+		commit -q --allow-empty -m "stage Mu-Silicium pinned e51cd877 for nio"
+fi
 if [ ! -f "$ROOT/uefi/hakios.patch" ]; then
 	base64 -d "$HERE/common-snapshot/hakios.patch.b64" > "$ROOT/uefi/hakios.patch"
 fi

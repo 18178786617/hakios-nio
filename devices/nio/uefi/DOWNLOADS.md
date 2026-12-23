@@ -31,11 +31,18 @@ Base repo root after unpacking: `E:/nio-hakios-port/hakios-nio/Mu-Silicium/`
 | `brotli.tar.gz` | https://codeload.github.com/google/brotli/tar.gz/e230f474b87134e8c6c85b630084c612057f253e | `Mu-Silicium/Mu_Basecore/BaseTools/Source/C/BrotliCompress/brotli/` **and** `Mu-Silicium/Mu_Basecore/MdeModulePkg/Library/BrotliCustomDecompressLib/brotli/` |
 | `oniguruma.tar.gz` | https://codeload.github.com/kkos/oniguruma/tar.gz/4ef89209a239c1aea328cf13c05a2807e5c146d1 | `Mu-Silicium/Mu_Basecore/MdeModulePkg/Universal/RegularExpressionDxe/oniguruma/` |
 | `pylibfdt.tar.gz` | https://codeload.github.com/devicetree-org/pylibfdt/tar.gz/cfff805481bdea27f900c32698171286542b8d3c | `Mu-Silicium/Mu_Basecore/MdePkg/Library/BaseFdtLib/libfdt/` |
+| `mipisyst.tar.gz` | https://codeload.github.com/MIPI-Alliance/public-mipi-sys-t/tar.gz/370b5944c046bab043dd8b133727b2135af7747a | `Mu-Silicium/Mu_Basecore/MdePkg/Library/MipiSysTLib/mipisyst/` |
+| `libspdm.tar.gz` | https://codeload.github.com/DMTF/libspdm/tar.gz/f55cf6d48ec69b4ac60a63903e9c6a2cb0fd155d | `Mu-Silicium/Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/` |
+| `edk2-cmocka.tar.gz` | https://codeload.github.com/tianocore/edk2-cmocka/tar.gz/1cc9cde3448cdd2e000886a26acf1caac2db7cf1 | `Mu-Silicium/Mu_Basecore/UnitTestFrameworkPkg/Library/CmockaLib/cmocka/` |
+| `googletest.tar.gz` | https://codeload.github.com/google/googletest/tar.gz/86add13493e5c881d7e4ba77fb91c1f57752b3a4 | `Mu-Silicium/Mu_Basecore/UnitTestFrameworkPkg/Library/GoogleTestLib/googletest/` |
+| `edk2-subhook.tar.gz` | https://codeload.github.com/tianocore/edk2-subhook/tar.gz/83d4e1ebef3588fae48b69a7352cc21801cb70bc | `Mu-Silicium/Mu_Basecore/UnitTestFrameworkPkg/Library/SubhookLib/subhook/` |
 
 ## Notes
 
-- `Device-Binaries` is only needed for `Binaries/alioth/**/*.inf` templates; the PE32/RAW
-  payloads themselves are extracted from the phone's own `bootloader.img` by `extract.py`.
+- `Device-Binaries` is optional when the 88 `Binaries/alioth/` INF templates are already
+  staged (`stage-downloads.sh` skips the tarball in that case). `extract.py` extracts every
+  PE32/DXE_DEPEX/RAW section from the phone's own `bootloader.img` and fetches the 6
+  remaining pinned static binaries (`*.patched.efi`, `XBLCore.te`) by exact path.
 - `oosexgang/hakios-uefi` was rewritten upstream for U-Boot, so the pinned Mu-Silicium
   overlay (`BASE`, `hakios.patch`, `XnuLoader.c`, `branding/banner.py`, `files/`) is kept
   verbatim in `devices/nio/uefi/common-snapshot/`.

@@ -48,19 +48,38 @@ Never copy Xiaomi's `umi.dtb`, `MemoryMapLib.c`, or XBL modules onto nio.
 
 ## Steps
 
-Check the host toolchain first (`check-build-env.sh`); EDK2 needs `clang`,
-`nasm`, and the Python modules `edk2toolext`, `edk2toollib`, `uefi_firmware`.
-As of 2026-12-23 the current Windows host is missing those tools, so `apply.sh`
-/ `build.sh` have **not** been run and no `SILICIUM_UEFI.fd` has been produced.
+EDK2 needs `clang`, `nasm`, and the Python modules `edk2toolext`, `edk2toollib`,
+`uefi_firmware`. On WSL Ubuntu-24.04 all of those are available (clang 18, nasm 2.16,
+`venv-uefi/`). `oosexgang/hakios-uefi` was rewritten upstream for U-Boot, so the pinned
+15-file Mu-Silicium overlay is preserved verbatim in `common-snapshot/` and restored
+automatically; download the pinned archives listed in `DOWNLOADS.md` and run:
 
 ```sh
 devices/nio/uefi/check-build-env.sh
 export NIO_DTB=/path/to/nio.dtb
-export NIO_XBL=/path/to/xbl_a.img
 export NIO_BOOTLOADER=/path/to/bootloader.img
-devices/nio/uefi/apply.sh      # stages Mu-Silicium + nioPkg + 88 GUID-matched modules
+devices/nio/uefi/stage-downloads.sh /path/to/download-folder
 devices/nio/uefi/build.sh      # produces SILICIUM_UEFI.fd
 ```
+
+## Build and on-device result (2026-12-24)
+
+- `SILICIUM_UEFI.fd` built successfully: 3,145,728 bytes (0x300000),
+  SHA-256 `707e2e741342fa552194173a2b1749f88e6606174822d086318d15bc3d434fdf`,
+  48 images verified by post-build validation, `FVMAIN` 99% full.
+- Packed with `scripts/mkxnuimg.py -d nio --fd-base 0x9fc00000 --fd-size 0x300000
+  --payload-base 0xf0000000` into `out/nio-uefi-test.img` (1,593,344 bytes) using
+  `devices/nio/tools/bootshim.S`, the NIO FDT and the pinned `mkbootimg.py`.
+- `fastboot boot out/nio-uefi-test.img` on `ZY22DC5C7D` returned OKAY and the phone
+  returned safely to Android (`slot_a`).
+- Original `boot_b` (96 MiB) backed up to `E:/nio-hakios-port/.scratch/backup/boot_b.img`
+  (SHA-256 `9bb6cf3743803c0b92c6888bbd4c3e331fafc483c73377760b123654f7cdccf2`), then
+  the HakiOS UEFI image was flashed to `boot_b` only and read back byte-for-byte;
+  `current-slot` remains `a` so Android boots normally with no boot loop.
+- **Remaining blocker**: nio has no HakiOS XNU kernel / root+system image yet, so no
+  `XNUP` payload can be supplied; the phone cannot reach a HakiOS desktop until a
+  device-specific HakiOS kernel bundle is available. Do not substitute thyme's or
+  iPadOS's kernel.
 
 The built FD and vendor binaries stay in the gitignored `Mu-Silicium` tree;
 only the source overlay in `devices/nio/uefi/files/` is tracked.
