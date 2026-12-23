@@ -60,6 +60,22 @@ devices/nio/uefi/build.sh
 The built FD and vendor binaries stay in the gitignored `Mu-Silicium` tree;
 only the source overlay in `devices/nio/uefi/files/` is tracked.
 
+## Pre-build verification (2026-12-23)
+
+Checked against the pinned Mu-Silicium tree `e51cd877e31c8fbb322032dc4cb6715e83d25ad3`
+and `Silicium-ACPI` `2d465ad77c25de908f0ec7bdfcb57f865b61233c` (tree-only):
+
+- All 9 `PackagesPath` entries exist, including `Platforms/Motorola` and
+  `Silicium-ACPI/Platforms/Motorola`; `Silicon/Qualcomm/KonaPkg/KonaPkg.dsc.inc`
+  and `Silicon/Silicium/SiliciumPkg/Common.fdf.inc` are present.
+- `APRIORI.inc`: 43 exact GUID-matched INF lines, 0 mismatches; `DXE.inc`: 45
+  exact, 0 mismatches; `RAW.inc`: 9 FREEFORM GUIDs all present in NIO's FFS.
+- `nio.dsc` (1080×2520, `Motorola/nio/XT2125-4`, `SOC_TYPE=2`), `nio.toml` and
+  `build.sh` agree on `FD_BASE=0x9FC00000 / FD_SIZE=0x300000`.
+
+The remaining gate is an actual EDK2 build after `apply.sh` stages Mu-Silicium
+and its submodules on the host.
+
 ## Safety
 
 `apply.sh` and `build.sh` only stage and build on the host; they never write to
