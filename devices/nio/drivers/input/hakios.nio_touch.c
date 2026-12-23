@@ -264,10 +264,10 @@ hakios_nio_touch_irq(void)
 	nvt_publish(rx + 2u);
 }
 
-static void *
-nio_touch_thread(void *arg)
+static void
+nio_touch_thread(void *arg, wait_result_t result)
 {
-	(void)arg;
+	(void)arg; (void)result;
 	static const uint64_t tlmm_bases[2] = { 0x0f100000ULL, 0x0f500000ULL };
 	bool handshake_ok = false;
 
@@ -282,11 +282,11 @@ nio_touch_thread(void *arg)
 	}
 	if (!handshake_ok) {
 		printf("nio_touch: chip ID handshake failed on both TLMM bases; stopping\n");
-		return NULL;
+		return;
 	}
 	if (nvt_set_page(NVT_EVENT_BUF_ADDR)) {
 		printf("nio_touch: event page setup failed\n");
-		return NULL;
+		return;
 	}
 	nvt.id_ok = true;
 	hakios_nio_touch_irq_enable(NIO_TOUCH_GPIO_IRQ);
@@ -298,7 +298,7 @@ nio_touch_thread(void *arg)
 		nvt_wait_ms(10);
 		hakios_nio_touch_irq();
 	}
-	return NULL;
+	return;
 }
 
 /* Called by the common input core (hakios.input.c) when HAKIOS_GOODIX is off

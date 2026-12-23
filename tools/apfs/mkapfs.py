@@ -332,9 +332,10 @@ class Volume:
         forks = iter(())
         if self.compress:
             # compressed by as many processes as there are processors, taken in the files' order
-            pool = concurrent.futures.ProcessPoolExecutor()
+            workers = int(os.environ.get('MKAPFS_WORKERS', '0')) or None
+            pool = concurrent.futures.ProcessPoolExecutor(max_workers=workers)
             forks = pool.map(compressed_fork, [n.source for n in files if n.size > 0 and not self.is_plain(n)],
-                             chunksize=16)
+                             chunksize=1 if workers == 1 else 16)
         for node in files:
             if node.size == 0:
                 continue

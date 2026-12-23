@@ -231,3 +231,44 @@ hakios_nio_brightness_init(void)
 	       ctrl_channel, sink_channel, ((uint32_t)msb << 8) | lsb);
 	apply_brightness(brightness_permille);
 }
+
+/* Video-mode GOP framebuffer inherited from the bootloader: no command-mode
+ * TE synchronization. These are the weak hooks MiniIOMobileFramebuffer calls
+ * (see xnu/files/iokit/Kernel/MiniIOMobileFramebuffer.cpp); NIO's Tianma LCD
+ * is DSI video-mode, so reporting no TE scan leaves the framebuffer pacing at
+ * the safe 60 Hz default rather than guessing register values. */
+struct hakios_display_scan {
+	int ok;
+	uint32_t lines;
+	uint32_t shown;
+	uint32_t millihz;
+	uint64_t line_ns, frame_ns;
+};
+
+int hakios_panel_refresh_hz = 60;
+
+int
+hakios_display_command_mode(void)
+{
+	return 0;
+}
+
+const struct hakios_display_scan *
+hakios_display_scan(void)
+{
+	return NULL;
+}
+
+uint64_t
+hakios_display_next_frame_ns(void)
+{
+	return 0;
+}
+
+int
+hakios_display_wait_copy(uint64_t copy_ns, uint64_t limit_ns)
+{
+	(void)copy_ns;
+	(void)limit_ns;
+	return 0;
+}

@@ -151,10 +151,10 @@ keys_wait(void)
 	thread_block(THREAD_CONTINUE_NULL);
 }
 
-static void *
-nio_keys_thread(void *arg)
+static void
+nio_keys_thread(void *arg, wait_result_t result)
 {
-	(void)arg;
+	(void)arg; (void)result;
 	int state[3] = { -1, -1, -1 };
 	bool live[3] = { false, false, false };
 	unsigned errors = 0;
@@ -189,7 +189,7 @@ nio_keys_thread(void *arg)
 		}
 		keys_wait();
 	}
-	return NULL;
+	return;
 }
 
 /* Called by the common input core (hakios.input.c) when HAKIOS_BUTTONS is off

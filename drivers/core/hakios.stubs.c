@@ -77,14 +77,28 @@ void hakios_battery_guard_state(int *soc, int *present, int *charger, int *charg
 	*present = *charger = *charging = 0;
 }
 void hakios_battery_report(__unused const struct hakios_battery_state *state) {}
+const char *hakios_battery_temperature_observation(uint32_t *poll, int *temperature)
+{
+	*poll = 0;
+	*temperature = -273;
+	return "unavailable";
+}
 #endif
 
-#if !defined(HAKIOS_CPUFREQ) && !defined(HAKIOS_THYME_POWER)
+#ifndef HAKIOS_THYME_USB
+void hakios_thyme_usb_quiesce(void) {}
+#endif
+
+#ifndef HAKIOS_THYME_INPUT
+void hakios_wdt_quiesce(void) {}
+#endif
+
+#if !defined(HAKIOS_CPUFREQ) && !defined(HAKIOS_THYME_POWER) && !defined(HAKIOS_NIO_POWER)
 void hakios_cpufreq_init(void) {}
 void hakios_ddr_quiesce(void) {}
 #endif
 
-#if !defined(HAKIOS_ADRENO) && !defined(HAKIOS_THYME_ADRENO)
+#if !defined(HAKIOS_ADRENO) && !defined(HAKIOS_THYME_ADRENO) && !defined(HAKIOS_NIO_ADRENO)
 void hakios_adreno_init(void) {}
 void hakios_adreno_quiesce(void) {}
 void hakios_adreno_stop(void) {}
