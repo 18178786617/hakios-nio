@@ -71,10 +71,16 @@ adb shell su -c 'ls /sys/bus/spi/drivers/ /sys/bus/i2c/drivers/'
 
 ## 6. XBL / UEFI platform — partial
 
-`xbl_a` (4.1 MB) was extracted read-only via
-`adb exec-out su -c 'cat /dev/block/by-name/xbl_a' > xbl_a.img`. The exact
-`uefiplat.cfg` memory map and DXE module GUIDs still need to be derived from
-this XBL before `devices/nio/uefi/files/Platforms/Motorola/nioPkg` can be ported.
+- `uefiplat.cfg` (174 lines) was extracted from the local `bootloader.img` and
+  already generated `devices/nio/uefi/files/Platforms/Motorola/nioPkg/Library/MemoryMapLib/MemoryMapLib.c`
+  (48 descriptors, including HakiOS's `XNU Payload` coda). `uefi_fd` base
+  `0x9FC00000` / size `0x300000` and `NumCpus = 8` come from the same cfg.
+- `xbl_a` (4.1 MB) was extracted read-only via
+  `adb exec-out su -c 'cat /dev/block/by-name/xbl_a' > xbl_a.img`. The DXE
+  module GUIDs for `UFSDxe` / `DiskIoDxe` / `PartitionDxe` still need to be
+  derived from this XBL before `nioPkg` can be built.
+- The downloaded `twrp-3.5.2_11.0-2-nio.img` Recovery is an Android boot image
+  (kernel + ramdisk) and does not contain `uefiplat.cfg` or XBL.
 
 ## Rule
 
