@@ -1,0 +1,20 @@
+# NIO Mu-Silicium configuration skeleton.
+# FD base/size and boot-image header version must be derived from the phone's
+# own XBL uefiplat.cfg and boot.img before building; do not copy umi.toml's
+# Xiaomi values.
+
+[boot_shim]
+requires_kernel_header = true
+
+[uefi_fd]
+# TODO: from NIO XBL uefiplat.cfg (not Xiaomi umi's 0x9FC00000 / 0x300000)
+base = 0
+size = 0
+
+[boot_image_kernel]
+kernel_compression = "gzip"
+append_dtb = true
+
+[boot_image]
+# TODO: NIO's boot.img header version (vendor_boot v3 on this phone)
+header_version = 0

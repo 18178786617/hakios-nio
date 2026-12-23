@@ -22,6 +22,7 @@ Physical reference: `XT2125-4`, `nio_retcn`, Android 12 `S1RN32.55-16-13`, 8 GB 
 | `check-layout.py` | read-only UFS LUN/LBA layout report against `fastboot oem partition` output |
 | `docs/dual-boot.md` | current dual-system (Android + HakiOS) layout on 6 LUNs + A/B slots; future HakiOS-only option |
 | `docs/hardware-survey.md` | read-only on-phone checklist for the remaining board constants (GPU zap region, firmware, LUN4, IRQ24) |
+| `uefi/` | Mu-Silicium platform slot for nio (starting skeleton; nioPkg to be derived from NIO's own XBL/DTB) |
 
 ## Hardware map: thyme → nio
 

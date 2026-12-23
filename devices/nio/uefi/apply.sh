@@ -1,0 +1,41 @@
+#!/bin/bash
+# Stage an isolated Mu-Silicium source tree for the MOTO Edge S (nio).
+# Host-only: no phone storage is touched.
+set -euo pipefail
+
+HERE=$(cd "$(dirname "$(readlink -f "$0")")" && pwd)
+ROOT=$(cd "$HERE/../.." && pwd)
+MU=${MU:-$ROOT/Mu-Silicium}
+COMMON=$ROOT/uefi
+DTB=${NIO_DTB:-}
+XBL=${NIO_XBL:-}
+PYTHON=${UEFI_PYTHON:-$ROOT/venv-uefi/bin/python}
+
+[ -d "$COMMON/.git" ] || "$ROOT/tools/hakios-device.py" sync hakios-uefi
+[ -n "$DTB" -a -f "$DTB" ] || { echo "nio-uefi: set NIO_DTB to the phone's own device tree" >&2; exit 1; }
+[ -n "$XBL" -a -f "$XBL" ] || { echo "nio-uefi: set NIO_XBL to the phone's own xbl_a image" >&2; exit 1; }
+[ ! -e "$MU" ] || { echo "nio-uefi: $MU already exists" >&2; exit 1; }
+if [ ! -x "$PYTHON" ]; then
+	python3 -m venv "$ROOT/venv-uefi"
+fi
+"$PYTHON" -m pip install -q --disable-pip-version-check uefi_firmware==1.16
+
+git clone https://github.com/Project-Silicium/Mu-Silicium.git "$MU"
+git -C "$MU" checkout -q "$(tr -d '\r\n' < "$COMMON/BASE")"
+git -c http.version=HTTP/1.1 -C "$MU" submodule update --init --depth 1 \
+	Binaries Common/Mu Common/Mu_OEM_Sample Mu_Basecore Silicium-ACPI \
+	Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl
+git -c http.version=HTTP/1.1 -C "$MU/Mu_Basecore" submodule update --init --depth 1 \
+	BaseTools/Source/C/BrotliCompress/brotli \
+	MdeModulePkg/Library/BrotliCustomDecompressLib/brotli \
+	MdeModulePkg/Universal/RegularExpressionDxe/oniguruma \
+	MdePkg/Library/BaseFdtLib/libfdt
+
+git -C "$MU" apply --whitespace=nowarn "$COMMON/hakios.patch"
+cp -r "$COMMON/files/." "$MU/"
+python3 "$COMMON/branding/banner.py" "$MU/Silicon/Silicium/SiliciumPkg/Include/Resources"
+cp -r "$HERE/files/." "$MU/"
+cp "$DTB" "$MU/Resources/DTBs/nio.dtb"
+echo "nio-uefi: staged at $MU (DTB installed as nio.dtb)"
+echo "nio-uefi: XBL $XBL is available for deriving the nioPkg memory map and DXE GUIDs"
+echo "nio-uefi: port files/Platforms/Motorola/nioPkg before running build.sh"
