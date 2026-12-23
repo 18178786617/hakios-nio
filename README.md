@@ -72,7 +72,7 @@ python3 tools/hakios-config.py defconfig nio_defconfig
 1. 真机验证 TLMM GPIO bit-bang 传输与 NT36672C 芯片 ID 握手，再接 GPIO24 中断后端替换 10 ms 轮询。
 2. 建立 nio 的 Mu-Silicium UEFI 平台，验证继承 GOP framebuffer（`0x9c000000`）与最小 RAM 启动。
 3. 接入按键、亮度、LUN4 UFS，再逐项启用 Adreno 650 / QCA6390 / 音频 / 震动 / 传感器。
-4. 按 nio 的 6 LUN 与 A/B 双槽设计持久化双启动；绝不写 `boot_a`、GPT 或 `userdata`，除非已完成备份与单独授权。
+4. **现阶段保持 Android + HakiOS 双系统**：按 nio 的 6 LUN 与 A/B 双槽设计，HakiOS 引导放 `boot_b`（LUN5），`darwin` 持久存储放 LUN4 `userdata` 尾部，详见 [`devices/nio/docs/dual-boot.md`](devices/nio/docs/dual-boot.md)；绝不写 `boot_a`、GPT 或 `userdata`，除非已完成备份与单独授权。以后可另行选择纯 HakiOS（不要 Android）模式，当前不启用。
 
 ## 6. 法律与致谢
 

@@ -19,6 +19,8 @@ Physical reference: `XT2125-4`, `nio_retcn`, Android 12 `S1RN32.55-16-13`, 8 GB 
 | `soc/` | its SoC family's layer (sm8250): `soc.conf`, `configs/sm8250.config`; carried here so that this one repository is all the device needs |
 | `drivers/` | drivers of its own (`drivers/<subsystem>/conf`, as in the common repository) |
 | `pull-firmware.sh` | read-only firmware survey helper |
+| `check-layout.py` | read-only UFS LUN/LBA layout report against `fastboot oem partition` output |
+| `docs/dual-boot.md` | current dual-system (Android + HakiOS) layout on 6 LUNs + A/B slots; future HakiOS-only option |
 
 ## Hardware map: thyme → nio
 
@@ -56,7 +58,9 @@ Physical reference: `XT2125-4`, `nio_retcn`, Android 12 `S1RN32.55-16-13`, 8 GB 
 3. TLMM GPIO bit-bang transport on SE13 GPIO36-39 (no GENI clock driver needed) → NT36672C chip-ID handshake (`0C ?? ?? 72 66 03`) → HID touch; GPIO24 interrupt backend replaces the 10 ms poll.
 4. Inherited framebuffer + brightness, then LUN4 UFS and the assist key (GPIO14).
 5. UFS on LUN4 (read-only first), then Adreno 650 / zap, Wi-Fi QCA6390, audio, haptics, sensors.
-6. Persistent/dual-boot design that respects nio's 6 LUNs and A/B slots; never write `boot_a`,
-   `userdata`, or GPT without an explicit verified backup.
+6. **Dual system now** (Android + HakiOS): boot image in `boot_b` (LUN5), `darwin` store at the
+   tail of LUN4 `userdata`, respecting the 6 LUNs and A/B slots; see [`docs/dual-boot.md`](docs/dual-boot.md).
+   Never write `boot_a`, `userdata`, or GPT without a verified backup and separate authorization.
+   A future HakiOS-only mode (no Android) remains an explicit later option.
 
 Status: **written, not yet booted on hardware**. See `device.conf` for the honest per-subsystem status.
