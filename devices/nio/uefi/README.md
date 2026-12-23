@@ -11,7 +11,7 @@ third-party platform sources are copied.
 
 | thyme (`umiPkg`) | nio (`nioPkg`) | Status |
 |---|---|---|
-| `apply.sh`, `build.sh`, `extract.py` | `apply.sh`, `build.sh` | skeleton here; `extract.py` waits for NIO DXE GUIDs |
+| `apply.sh`, `build.sh`, `extract.py` | `apply.sh`, `build.sh`, `extract.py` | DONE: extracts `UFSDxe`, `DiskIoDxe`, `PartitionDxe` from `NIO_BOOTLOADER` |
 | `files/Platforms/Xiaomi/umiPkg/DeviceBuild.py` | `files/Platforms/Motorola/nioPkg/DeviceBuild.py` | to port from NIO XBL/ABL |
 | `Library/MemoryMapLib/MemoryMapLib.c` + `.inf` | same under `nioPkg` | **DONE**: 48 descriptors from NIO's own `bootloader.img` `uefiplat.cfg` + HakiOS `XNU Payload` |
 | `Library/ConfigurationMapLib/` | same under `nioPkg` | to port |
@@ -31,11 +31,14 @@ third-party platform sources are copied.
   appended, matching thyme's coda and `docs/uefi-boot.md`.
 - **NIO DTB**: 642010 bytes read-only from `/sys/firmware/fdt` (md5
   `9a43d9e12df16ed17826224390b100f3`); used to generate `devices/nio/soc.args`.
-- **NIO `xbl_a`**: 4.1 MB read-only partition dump; DXE module GUIDs for
-  `UFSDxe` / `DiskIoDxe` / `PartitionDxe` still need to be derived from it.
+- **NIO `bootloader.img`**: 112 modules in 2 FVs; `UFSDxe`, `DiskIoDxe` and
+  `PartitionDxe` were extracted read-only with HakiOS's `tools/uefi-modules.py`.
+  Their GUIDs match thyme's but their PE32 hashes differ, so NIO's own binaries
+  must be used. See [`../docs/uefi-ufs-modules.md`](../docs/uefi-ufs-modules.md).
+- **NIO `xbl_a`**: 4.1 MB read-only partition dump (only 2 FV modules on nio).
 - Note: the downloaded `twrp-3.5.2_11.0-2-nio.img` Recovery is an Android boot
-  image (kernel + ramdisk) and does **not** contain `uefiplat.cfg` or XBL; the
-  local `bootloader.img` is the right source for the memory map.
+  image (kernel + ramdisk) and does **not** contain `uefiplat.cfg` or the DXE
+  stack; the local `bootloader.img` is the right source for both.
 
 Never copy Xiaomi's `umi.dtb`, `MemoryMapLib.c`, or XBL modules onto nio.
 
@@ -44,6 +47,7 @@ Never copy Xiaomi's `umi.dtb`, `MemoryMapLib.c`, or XBL modules onto nio.
 ```sh
 export NIO_DTB=/path/to/nio.dtb
 export NIO_XBL=/path/to/xbl_a.img
+export NIO_BOOTLOADER=/path/to/bootloader.img
 devices/nio/uefi/apply.sh
 # port devices/nio/uefi/files/Platforms/Motorola/nioPkg from the NIO XBL/ABL/DTB
 devices/nio/uefi/build.sh
