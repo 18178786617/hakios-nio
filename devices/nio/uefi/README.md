@@ -3,21 +3,24 @@
 This directory is the HakiOS UEFI platform slot for the MOTO Edge S (`nio`),
 following the same layout as the Mi 10S (`thyme`) reference in
 `devices/thyme/uefi/`. Its memory map, configuration map, SMBIOS/framebuffer
-settings, and DXE/RAW candidate lists are all derived from NIO's own
-`bootloader.img`; **it is not yet buildable** because the `Binaries/nio/` INF
-paths still need FILE_GUID verification against Mu-Silicium's `Binaries/alioth/`
-templates. No Xiaomi `umiPkg` values or third-party platform sources are copied.
+settings, and DXE/RAW lists are all derived from NIO's own `bootloader.img`.
+`nio-inf-guids.json` records the **88 exact GUID matches** between NIO's FFS
+modules and Mu-Silicium's `Binaries/alioth/*.inf` FILE_GUIDs (out of 91 INF
+templates); `extract.py` uses that map to install all 88 binaries and their
+INF files into `Binaries/nio/`. The platform is still **unverified by an actual
+EDK2 build** (needs the Mu-Silicium tree staged by `apply.sh`). No Xiaomi
+`umiPkg` values or third-party platform sources are copied.
 
 ## Reference layout (from `devices/thyme/uefi/`)
 
 | thyme (`umiPkg`) | nio (`nioPkg`) | Status |
 |---|---|---|
-| `apply.sh`, `build.sh`, `extract.py` | `apply.sh`, `build.sh`, `extract.py` | DONE: extracts `UFSDxe`, `DiskIoDxe`, `PartitionDxe` from `NIO_BOOTLOADER` |
+| `apply.sh`, `build.sh`, `extract.py` | `apply.sh`, `build.sh`, `extract.py`, `nio-inf-guids.json` | DONE: 88 exact GUID→INF matches; extracts all 88 modules from `NIO_BOOTLOADER` |
 | `files/Platforms/Xiaomi/umiPkg/DeviceBuild.py` | `files/Platforms/Motorola/nioPkg/DeviceBuild.py` | DONE: `nioPkg`, `Platforms/Motorola` |
 | `Library/MemoryMapLib/MemoryMapLib.c` + `.inf` | same under `nioPkg` | **DONE**: 48 descriptors from NIO's own `bootloader.img` `uefiplat.cfg` + HakiOS `XNU Payload` |
 | `Library/ConfigurationMapLib/` | same under `nioPkg` | DONE: 38 `ConfigParameters` from NIO `uefiplat.cfg` |
 | `Library/BootManagerLib/` (`EfiBootManagerConnectAll()` hook) | same under `nioPkg` | DONE: `NioXnu.c` RAM payload handoff at `0xF0000000` |
-| `Include/{APRIORI,DXE,RAW}.inc`, `umi.{dec,dsc,fdf}` | `nio.{dec,dsc,fdf}` | DONE as candidate: 1080×2520, SMBIOS `Motorola/nio/XT2125-4`, `SOC_TYPE=2`; APRIORI 39 / DXE 41 / RAW 9 entries from NIO's 108 modules — **INF paths still need FILE_GUID verification in the Mu-Silicium tree before building** |
+| `Include/{APRIORI,DXE,RAW}.inc`, `umi.{dec,dsc,fdf}` | `nio.{dec,dsc,fdf}` | DONE: 1080×2520, SMBIOS `Motorola/nio/XT2125-4`, `SOC_TYPE=2`; APRIORI 43 / DXE 45 exact GUID-matched INF lines + RAW 9 entries from NIO's own FFS |
 | `Resources/Configs/umi.toml` | `Resources/Configs/nio.toml` | `uefi_fd` base `0x9FC00000` / size `0x300000` from NIO `uefiplat.cfg`; boot.img header version pending |
 
 ## Where the NIO hardware facts come from

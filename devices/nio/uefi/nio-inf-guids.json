@@ -1,0 +1,446 @@
+{
+  "count": 88,
+  "modules": {
+    "0401b830-bff9-44a2-a5f6-95734a33c017": {
+      "inf": "QcomPkg/Drivers/PwrUtilsDxe/PwrUtilsDxe.inf",
+      "name": "PwrUtilsDxe",
+      "type": "07"
+    },
+    "040e1e61-0afb-411b-9ec9-00f3fc59cc13": {
+      "inf": "QcomPkg/Drivers/QcomWDogDxe/QcomWDogDxe.inf",
+      "name": "QcomWDogDxe",
+      "type": "07"
+    },
+    "04de8591-d2b3-4077-bbbe-b12070094eb6": {
+      "inf": "QcomPkg/Drivers/I2CDxe/I2CDxe.inf",
+      "name": "I2C",
+      "type": "07"
+    },
+    "0a134f0e-075e-40b3-9c63-3b3906804663": {
+      "inf": "QcomPkg/Drivers/UsbInitDxe/UsbInitDxe.inf",
+      "name": "UsbInitDxe",
+      "type": "07"
+    },
+    "0d35cd8e-97ea-4f9a-96af-0f0d89f76567": {
+      "inf": "QcomPkg/Drivers/UFSDxe/UFSDxe.inf",
+      "name": "UFSDxe",
+      "type": "07"
+    },
+    "10e193df-9966-44e7-b17c-59dd831e20fc": {
+      "inf": "QcomPkg/Drivers/ChipInfoDxe/ChipInfoDxe.inf",
+      "name": "ChipInfo",
+      "type": "07"
+    },
+    "11faed4c-b21f-4d88-8e48-c4c28a1e50df": {
+      "inf": "QcomPkg/Drivers/UsbPwrCtrlDxe/UsbPwrCtrlDxe.inf",
+      "name": "UsbPwrCtrlDxe",
+      "type": "07"
+    },
+    "1b52138d-3fa3-4e50-b958-20887353f809": {
+      "inf": "QcomPkg/Drivers/CPRDxe/CPRDxe.inf",
+      "name": "CPRDxe",
+      "type": "07"
+    },
+    "1d317734-4083-47c6-83ea-e3a42f2a6bff": {
+      "inf": "QcomPkg/Drivers/PILDxe/PILDxe.inf",
+      "name": "PILDxe",
+      "type": "07"
+    },
+    "1fa1f39e-feff-4aae-bd7b-38a070a3b609": {
+      "inf": "MdeModulePkg/Universal/Disk/PartitionDxe/PartitionDxe.inf",
+      "name": "PartitionDxe",
+      "type": "07"
+    },
+    "20583a66-3c26-4d9e-9a8c-e2dfa2914015": {
+      "inf": "QcomPkg/Drivers/MacDxe/MacDxe.inf",
+      "name": "MacDxe",
+      "type": "07"
+    },
+    "240612b7-a063-11d4-9a3a-0090273fc14d": {
+      "inf": "QcomPkg/Drivers/UsbBusDxe/UsbBusDxe.inf",
+      "name": "UsbBusDxe",
+      "type": "07"
+    },
+    "2a7b4bef-80cd-49e1-b473-374ba4d673fc": {
+      "inf": "QcomPkg/Drivers/SPMIDxe/SPMIDxe.inf",
+      "name": "SPMI",
+      "type": "07"
+    },
+    "2b0ecdce-01ae-446e-9ffd-c4217de0340f": {
+      "inf": "QcomPkg/Drivers/VariableDxe/VariableDxe.inf",
+      "name": "VariableDxe",
+      "type": "07"
+    },
+    "2d2e62cf-9ecf-43b7-8219-94e7fc713dfe": {
+      "inf": "QcomPkg/Drivers/UsbKbDxe/UsbKbDxe.inf",
+      "name": "UsbKbDxe",
+      "type": "07"
+    },
+    "2d7a83e3-e343-4ffb-9109-631f2ee11694": {
+      "inf": "QcomPkg/Drivers/TzDxe/ScmDxeLA.inf",
+      "name": "ScmDxe",
+      "type": "07"
+    },
+    "2e3042f3-2bb9-463f-8866-56d75b7c4ab0": {
+      "inf": "QcomPkg/Drivers/ChargerExDxe/ChargerExDxe.inf",
+      "name": "ChargerExDxe",
+      "type": "07"
+    },
+    "3299a266-15f0-4346-8318-716336736d3e": {
+      "inf": "QcomPkg/Drivers/UsbDeviceDxe/UsbDeviceDxe.inf",
+      "name": "UsbDeviceDxe",
+      "type": "07"
+    },
+    "32c71e68-83a8-46ed-aed1-094e71b12057": {
+      "inf": "QcomPkg/Drivers/SecRSADxe/SecRSADxe.inf",
+      "name": "SecRSADxe",
+      "type": "07"
+    },
+    "348c4d62-bfbd-4882-9ece-c80bb1c4783b": {
+      "inf": "MdeModulePkg/Universal/HiiDatabaseDxe/HiiDatabaseDxe.inf",
+      "name": "HiiDatabase",
+      "type": "07"
+    },
+    "37795ba0-e1cf-4ed5-bd8b-16df6bcb1e1a": {
+      "inf": "QcomPkg/Drivers/EmbeddedMonotonicCounter/EmbeddedMonotonicCounter.inf",
+      "name": "EmbeddedMonotonicCounter",
+      "type": "07"
+    },
+    "3adf8dda-1850-44c5-8c63-bb991849bc6f": {
+      "inf": "QcomPkg/Drivers/HashDxe/HashDxe.inf",
+      "name": "HashDxe",
+      "type": "07"
+    },
+    "3ae17db7-3cc5-4b89-9304-9549211057ef": {
+      "inf": "QcomPkg/Drivers/ResetRuntimeDxe/ResetRuntimeDxe.inf",
+      "name": "ResetRuntimeDxe",
+      "type": "07"
+    },
+    "408edcec-cf6d-477c-a5a8-b4844e3de281": {
+      "inf": "MdeModulePkg/Universal/Console/ConSplitterDxe/ConSplitterDxe.inf",
+      "name": "ConSplitterDxe",
+      "type": "07"
+    },
+    "4138022f-06c7-4f79-9c94-7e33b511a4e7": {
+      "inf": "QcomPkg/Drivers/DisplayDxe/DisplayDxe.inf",
+      "name": "DisplayDxe",
+      "type": "07"
+    },
+    "42857f0a-13f2-4b21-8a23-53d3f714b840": {
+      "inf": "MdeModulePkg/Universal/CapsuleRuntimeDxe/CapsuleRuntimeDxe.inf",
+      "name": "CapsuleRuntimeDxe",
+      "type": "07"
+    },
+    "49ea041e-6752-42ca-b0b1-7344fe2546b7": {
+      "inf": "ArmPkg/Drivers/TimerDxe/TimerDxe.inf",
+      "name": "ArmTimerDxe",
+      "type": "07"
+    },
+    "4bce7f36-428e-4393-99e3-7e0844404dba": {
+      "inf": "QcomPkg/Drivers/QcomChargerDxe/QcomChargerDxeLA.inf",
+      "name": "QcomChargerDxeLA",
+      "type": "07"
+    },
+    "4c6e0267-c77d-410d-8100-1495911a989d": {
+      "inf": "EmbeddedPkg/MetronomeDxe/MetronomeDxe.inf",
+      "name": "MetronomeDxe",
+      "type": "07"
+    },
+    "4db5dea6-5302-4d1a-8a82-677a683b0d29": {
+      "inf": "QcomPkg/Drivers/ClockDxe/ClockDxe.inf",
+      "name": "ClockDxe",
+      "type": "07"
+    },
+    "51ccf399-4fdf-4e55-a45b-e123f84d456a": {
+      "inf": "MdeModulePkg/Universal/Console/ConPlatformDxe/ConPlatformDxe.inf",
+      "name": "ConPlatformDxe",
+      "type": "07"
+    },
+    "569ea0de-b557-4043-84cf-01103fe516e5": {
+      "inf": "QcomPkg/Drivers/GpiDxe/GpiDxe.inf",
+      "name": "GpiDxe",
+      "type": "07"
+    },
+    "5776232e-082d-4b75-9a0e-fe1d13f7a5d9": {
+      "inf": "QcomPkg/Drivers/PmicDxe/PmicDxeLa.inf",
+      "name": "PmicDxe",
+      "type": "07"
+    },
+    "5a50aa81-c3ae-4608-a0e3-41a2e69baf94": {
+      "inf": "QcomPkg/Drivers/QcomBds/QcomBds.inf",
+      "name": "QcomBds",
+      "type": "07"
+    },
+    "5a5cb8ca-9382-4e0c-b383-77fb517cd9eb": {
+      "inf": "QcomPkg/Drivers/AdcDxe/AdcDxe.inf",
+      "name": "AdcDxe",
+      "type": "07"
+    },
+    "5af77f10-90df-4e7e-8325-a17ec09d5443": {
+      "inf": "QcomPkg/Drivers/UsbMsdDxe/UsbMsdDxe.inf",
+      "name": "UsbMsdDxe",
+      "type": "07"
+    },
+    "5bd181db-0487-4f1a-ae73-820e165611b3": {
+      "inf": "QcomPkg/Drivers/ButtonsDxe/ButtonsDxe.inf",
+      "name": "ButtonsDxe",
+      "type": "07"
+    },
+    "5d787b6c-6254-43f5-a7a8-cb25329cf97e": {
+      "inf": "QcomPkg/Drivers/SPSSDxe/SPSSDxe.inf",
+      "name": "SPSSDxe",
+      "type": "07"
+    },
+    "5f0937cd-73f9-445e-b320-bb6fd5d3cbde": {
+      "inf": "QcomPkg/Drivers/CipherDxe/CipherDxe.inf",
+      "name": "CipherDxe",
+      "type": "07"
+    },
+    "6925fad3-e243-4b69-ad61-3f978c8abc60": {
+      "inf": "QcomPkg/Drivers/TzDxe/TzDxeLA.inf",
+      "name": "TzDxe",
+      "type": "07"
+    },
+    "6b38f7b4-ad98-40e9-9093-aca2b5a253c4": {
+      "inf": "MdeModulePkg/Universal/Disk/DiskIoDxe/DiskIoDxe.inf",
+      "name": "DiskIoDxe",
+      "type": "07"
+    },
+    "6c2004ef-4e0e-4be4-b14c-340eb4aa5891": {
+      "inf": "MdeModulePkg/Universal/StatusCodeHandler/RuntimeDxe/SCHandlerRtDxe.inf",
+      "name": "SCHandlerRtDxe",
+      "type": "07"
+    },
+    "79e4a61c-ed73-4312-94fe-e3e7563362a9": {
+      "inf": "MdeModulePkg/Universal/PrintDxe/PrintDxe.inf",
+      "name": "PrintDxe",
+      "type": "07"
+    },
+    "7a32bd23-f735-4f57-aa1a-447d2fe3be0d": {
+      "inf": "QcomPkg/Drivers/SPIDxe/SPIDxe.inf",
+      "name": "SPI",
+      "type": "07"
+    },
+    "7db0793a-4402-4be1-906e-d0fabad2707e": {
+      "inf": "QcomPkg/Drivers/DDRInfoDxe/DDRInfoDxe.inf",
+      "name": "DDRInfoDxe",
+      "type": "07"
+    },
+    "857a8741-0eec-43bd-9482-27d14ed47d72": {
+      "inf": "QcomPkg/Drivers/SimpleTextInOutSerialDxe/SimpleTextInOutSerial.inf",
+      "name": "SimpleTextInOutSerial",
+      "type": "07"
+    },
+    "8681cc5a-0df6-441e-b4b8-e915c538f067": {
+      "inf": "QcomPkg/Drivers/TLMMDxe/TLMMDxe.inf",
+      "name": "DALTLMM",
+      "type": "07"
+    },
+    "8af09f13-44c5-96ec-1437-dd899cb5ee5d": {
+      "inf": "QcomPkg/XBLCore/XBLCore.inf",
+      "name": "-",
+      "type": "03"
+    },
+    "8bd3b475-401a-4b0b-9315-edee61a1eae5": {
+      "inf": "QcomPkg/Drivers/VcsDxe/VcsDxe.inf",
+      "name": "VcsDxe",
+      "type": "07"
+    },
+    "8cf9c920-d5e6-4dac-bef9-6e6a4eec7add": {
+      "inf": "QcomPkg/Drivers/PILProxyDxe/PILProxyDxe.inf",
+      "name": "PILProxyDxe",
+      "type": "07"
+    },
+    "8e9bd160-b184-11df-94e2-0800200c9a66": {
+      "inf": "QcomPkg/Drivers/DALSYSDxe/DALSYSDxe.inf",
+      "name": "DALSys",
+      "type": "07"
+    },
+    "907125c0-a5f1-11e3-a3fe-a3198b49350c": {
+      "inf": "MdeModulePkg/Universal/FvSimpleFileSystemDxe/FvSimpleFileSystemDxe.inf",
+      "name": "FvSimpleFileSystem",
+      "type": "07"
+    },
+    "90a49afd-422f-08ae-9611-e788d3804845": {
+      "inf": "QcomPkg/Drivers/EnvDxe/EnvDxe.inf",
+      "name": "EnvDxe",
+      "type": "07"
+    },
+    "94f8a6a7-dc34-4101-88c1-99179cceae83": {
+      "inf": "QcomPkg/Drivers/UsbfnDwc3Dxe/UsbfnDwc3Dxe.inf",
+      "name": "UsbfnDwc3Dxe",
+      "type": "07"
+    },
+    "961578fe-b6b7-44c3-af35-6bc705cd2b1f": {
+      "inf": "FatPkg/EnhancedFatDxe/Fat.inf",
+      "name": "Fat",
+      "type": "07"
+    },
+    "9a00771f-36d4-4dd5-8916-c48ed9b16b86": {
+      "inf": "QcomPkg/Drivers/HALIOMMUDxe/HALIOMMUDxe.inf",
+      "name": "HALIOMMU",
+      "type": "07"
+    },
+    "9b680fce-ad6b-4f3a-b60b-f59899003443": {
+      "inf": "MdeModulePkg/Universal/DevicePathDxe/DevicePathDxe.inf",
+      "name": "DevicePathDxe",
+      "type": "07"
+    },
+    "9c1eb71f-dd6c-4ed5-9f6a-5cc0ca789f16": {
+      "inf": "QcomPkg/Drivers/ShmBridgeDxe/ShmBridgeDxeLA.inf",
+      "name": "ShmBridgeDxe",
+      "type": "07"
+    },
+    "9fb4b4a7-42c0-4bcd-8540-9bcc6711f83e": {
+      "inf": "QcomPkg/Drivers/UsbMassStorageDxe/UsbMassStorageDxe.inf",
+      "name": "UsbMassStorageDxe",
+      "type": "07"
+    },
+    "a25f5839-4d55-428f-8f0b-5ce1d565f53e": {
+      "inf": "QcomPkg/Drivers/VerifiedBootDxe/VerifiedBootDxe.inf",
+      "name": "VerifiedBootDxe",
+      "type": "07"
+    },
+    "aba01ff8-2ccb-4e12-8b2e-cd3f4a742993": {
+      "inf": "QcomPkg/Drivers/CmdDbDxe/CmdDbDxe.inf",
+      "name": "CmdDbDxe",
+      "type": "07"
+    },
+    "af9763a2-033b-4109-8e17-56a98d380c92": {
+      "inf": "QcomPkg/Drivers/HWIODxe/HWIODxe.inf",
+      "name": "HWIODxeDriver",
+      "type": "07"
+    },
+    "b0d3689e-11f8-43c6-8ece-023a29cec35b": {
+      "inf": "QcomPkg/Drivers/RNGDxe/RngDxe.inf",
+      "name": "RngDxe",
+      "type": "07"
+    },
+    "b105211b-bbbd-4add-a3b0-d1cf4a52154c": {
+      "inf": "QcomPkg/Drivers/PlatformInfoDxe/PlatformInfoDxe.inf",
+      "name": "PlatformInfoDxeDriver",
+      "type": "07"
+    },
+    "b336f62d-4135-4a55-ae4e-4971bbf0885d": {
+      "inf": "EmbeddedPkg/RealTimeClockRuntimeDxe/RealTimeClockRuntimeDxe.inf",
+      "name": "RealTimeClock",
+      "type": "07"
+    },
+    "b43c22db-6333-490c-872d-0a73439059fd": {
+      "inf": "QcomPkg/Drivers/PdcDxe/PdcDxe.inf",
+      "name": "PdcDxe",
+      "type": "07"
+    },
+    "b601f8c4-43b7-4784-95b1-f4226cb40cee": {
+      "inf": "MdeModulePkg/Core/RuntimeDxe/RuntimeDxe.inf",
+      "name": "RuntimeDxe",
+      "type": "07"
+    },
+    "b7f50e91-a759-412c-ade4-dcd03e7f7c28": {
+      "inf": "QcomPkg/Drivers/XhciDxe/XhciDxe.inf",
+      "name": "XhciDxe",
+      "type": "07"
+    },
+    "b8d9777e-d72a-451f-9bdb-bafb52a68415": {
+      "inf": "ArmPkg/Drivers/CpuDxe/CpuDxe.inf",
+      "name": "ArmCpuDxe",
+      "type": "07"
+    },
+    "beb12bee-f6e1-11e1-9fb8-6c626de4aeb1": {
+      "inf": "QcomPkg/Drivers/XhciPciEmulationDxe/XhciPciEmulationDxe.inf",
+      "name": "XhciPciEmulation",
+      "type": "07"
+    },
+    "c2f9a4f5-f7b4-43e7-ba99-5ea804cc103a": {
+      "inf": "QcomPkg/Drivers/ASN1X509Dxe/ASN1X509Dxe.inf",
+      "name": "ASN1X509Dxe",
+      "type": "07"
+    },
+    "cb29f4d1-7f37-4692-a416-93e82e219711": {
+      "inf": "QcomPkg/Drivers/NpaDxe/NpaDxe.inf",
+      "name": "NpaDxe",
+      "type": "07"
+    },
+    "cb29f4d1-7f37-4692-a416-93e82e219766": {
+      "inf": "QcomPkg/Drivers/RpmhDxe/RpmhDxe.inf",
+      "name": "RpmhDxe",
+      "type": "07"
+    },
+    "cccb0c28-4b24-11d5-9a5a-0090273fc14d": {
+      "inf": "MdeModulePkg/Universal/Console/GraphicsConsoleDxe/GraphicsConsoleDxe.inf",
+      "name": "GraphicsConsoleDxe",
+      "type": "07"
+    },
+    "cd3bafb6-50fb-4fe8-8e4e-ab74d2c1a600": {
+      "inf": "MdeModulePkg/Universal/Disk/UnicodeCollation/EnglishDxe/EnglishDxe.inf",
+      "name": "EnglishDxe",
+      "type": "07"
+    },
+    "cd823a4d-7dec-4531-ae5d-4134fa4127b8": {
+      "inf": "QcomPkg/Drivers/UsbConfigDxe/UsbConfigDxe.inf",
+      "name": "UsbConfigDxe",
+      "type": "07"
+    },
+    "d6a2cb7f-6a18-4e2f-b43b-9920a733700a": {
+      "inf": "MdeModulePkg/Core/Dxe/DxeMain.inf",
+      "name": "DxeCore",
+      "type": "05"
+    },
+    "d93ce3d8-a7eb-4730-8c8e-cc466a9ecc3c": {
+      "inf": "MdeModulePkg/Universal/ReportStatusCodeRouter/RuntimeDxe/RscRtDxe.inf",
+      "name": "RscRtDxe",
+      "type": "07"
+    },
+    "de371f7c-dec4-4d21-adf1-593abcc15882": {
+      "inf": "ArmPkg/Drivers/ArmGic/ArmGicDxe.inf",
+      "name": "ArmGicDxe",
+      "type": "07"
+    },
+    "e43128a8-8692-42b6-8afa-676158578d18": {
+      "inf": "QcomPkg/Drivers/ULogDxe/ULogDxe.inf",
+      "name": "ULogDxe",
+      "type": "07"
+    },
+    "ed15ffd5-bc96-4107-9118-95366600188e": {
+      "inf": "QcomPkg/Drivers/FontDxe/FontDxe.inf",
+      "name": "FontDxe",
+      "type": "07"
+    },
+    "eee9c2b1-16ca-4f34-87ea-2e6d1e160cc4": {
+      "inf": "QcomPkg/Application/QcomChargerApp/QcomChargerApp.inf",
+      "name": "QcomChargerApp",
+      "type": "09"
+    },
+    "f099d67f-71ae-4c36-b2a3-dceb0eb2b7d8": {
+      "inf": "MdeModulePkg/Universal/WatchdogTimerDxe/WatchdogTimer.inf",
+      "name": "WatchdogTimer",
+      "type": "07"
+    },
+    "f09ad92e-485c-9cdb-3e05-3385c38f94cc": {
+      "inf": "QcomPkg/Drivers/TsensDxe/TsensDxe.inf",
+      "name": "TsensDxe",
+      "type": "07"
+    },
+    "f09ad92e-4e91-490f-ab99-e69939b840b2": {
+      "inf": "QcomPkg/Drivers/LimitsDxe/LimitsDxe.inf",
+      "name": "LimitsDxe",
+      "type": "07"
+    },
+    "f10f76db-42c1-533f-34a8-69be24653110": {
+      "inf": "QcomPkg/Drivers/SdccDxe/SdccDxe.inf",
+      "name": "SdccDxe",
+      "type": "07"
+    },
+    "f541d663-4a48-40aa-aabf-ff158ccae34c": {
+      "inf": "QcomPkg/Drivers/SmemDxe/SmemDxe.inf",
+      "name": "SmemDxe",
+      "type": "07"
+    },
+    "f80697e9-7fd6-4665-8646-88e33ef71dfc": {
+      "inf": "MdeModulePkg/Universal/SecurityStubDxe/SecurityStubDxe.inf",
+      "name": "SecurityStubDxe",
+      "type": "07"
+    }
+  },
+  "source": "intersection of NIO bootloader.img FFS GUIDs and Project-Silicium/Device-Binaries@a1501e0c2e642d6ac0d8f52c85af2a67b75a7799 alioth/*.inf FILE_GUID"
+}

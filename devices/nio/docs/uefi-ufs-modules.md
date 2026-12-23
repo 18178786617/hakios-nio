@@ -21,10 +21,12 @@ extract after `apply.sh`:
 ```sh
 export NIO_BOOTLOADER=/path/to/bootloader.img
 python3 devices/nio/uefi/extract.py
-# or directly:
-venv-uefi/bin/python tools/uefi-modules.py "$NIO_BOOTLOADER" \
-  --match UFSDxe --extract work/nio-firmware/modules
 ```
+
+`devices/nio/uefi/nio-inf-guids.json` holds the 88 exact GUID→INF matches
+between NIO's `bootloader.img` and `Project-Silicium/Device-Binaries@a1501e0c`
+`alioth/*.inf`, so `extract.py` installs all 88 binaries plus their INF files
+into `Binaries/nio/` in one pass. The three storage modules above are included.
 
 Next gate: include these three PE32 images in the active `nioPkg` DXE/FDF,
 include `EfiBootManagerConnectAll()` before starting XNU (as thyme's

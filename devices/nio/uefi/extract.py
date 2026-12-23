@@ -1,9 +1,14 @@
 #!/usr/bin/env python3
-"""Extract the three storage DXE modules from the MOTO Edge S (nio) bootloader.img.
+"""Extract NIO's firmware modules from the phone's own bootloader.img.
+
+GUIDs are matched exactly against `nio-inf-guids.json`: the intersection of
+NIO's FFS GUIDs and Project-Silicium/Device-Binaries@a1501e0c alioth/*.inf
+FILE_GUIDs (88 exact matches). For each match the PE32/RAW section is written to
+`Binaries/nio/<rel>` beside a copy of the matching INF from `Binaries/alioth/`.
 
 Following the HakiOS Mi 10S (thyme) reference in devices/thyme/uefi/extract.py,
-but reading the phone's own `bootloader.img` (which carries the 112-module ABL
-FV; xbl_a only carries 2 modules on this phone). Requires uefi_firmware==1.16.
+but reading `bootloader.img` (112 modules in 2 FVs; xbl_a has only 2 on nio).
+Requires uefi_firmware==1.16.
 
 usage: NIO_BOOTLOADER=/path/to/bootloader.img MU=/path/to/Mu-Silicium \\
        python3 devices/nio/uefi/extract.py
@@ -11,22 +16,15 @@ usage: NIO_BOOTLOADER=/path/to/bootloader.img MU=/path/to/Mu-Silicium \\
 import hashlib
 import json
 import os
-import re
 import shutil
 import uuid
 from pathlib import Path
 
 from uefi_firmware.uefi import FirmwareFile, FirmwareFileSystemSection, FirmwareVolume
 
-# GUIDs observed on the physical XT2125-4 bootloader.img and matching the
-# pinned Qualcomm/Silicium Kona INF templates (same GUIDs as thyme).
-WANTED = {
-    "UFSDxe": "0d35cd8e-97ea-4f9a-96af-0f0d89f76567",
-    "DiskIoDxe": "6b38f7b4-ad98-40e9-9093-aca2b5a253c4",
-    "PartitionDxe": "1fa1f39e-feff-4aae-bd7b-38a070a3b609",
-}
-
-ROOT = Path(__file__).resolve().parents[3]
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[2]
+MAP = json.loads((HERE / "nio-inf-guids.json").read_text(encoding="utf-8"))["modules"]
 MU = Path(os.environ.get("MU", ROOT / "Mu-Silicium")).resolve()
 IMG = Path(os.environ.get("NIO_BOOTLOADER", ""))
 
@@ -80,34 +78,41 @@ def main():
             continue
         for f in walk_files(fv):
             guid = str(uuid.UUID(bytes_le=f.guid)).lower()
-            if guid in WANTED.values():
+            if guid in MAP:
                 modules[guid] = f
 
-    missing = [name for name, guid in WANTED.items() if guid not in modules]
+    missing = sorted(set(MAP) - set(modules))
     if missing:
-        raise SystemExit("nio-uefi: missing modules in bootloader.img: " + ", ".join(missing))
+        raise SystemExit("nio-uefi: %d GUID-matched modules missing from bootloader.img: %s" %
+                         (len(missing), ", ".join(missing[:6])))
 
     report = {}
-    for name, guid in WANTED.items():
+    for guid, info in sorted(MAP.items()):
+        rel = info["inf"]
         ss = sections(modules[guid])
-        pe = next((s for s in ss if s.type == 0x10), None)
-        if pe is None:
-            raise SystemExit("nio-uefi: %s has no PE32 section" % name)
-        inf = next((p for p in (MU / "Binaries/alioth").rglob("*.inf")
-                    if (m := re.search(r"FILE_GUID\s*=\s*([\w-]+)", p.read_text(errors="replace")))
-                    and m.group(1).lower() == guid), None)
-        target = MU / "Binaries/nio" / (inf.relative_to(MU / "Binaries/alioth").parent if inf else Path("QcomPkg/Drivers"))
+        target = MU / "Binaries/nio" / Path(rel).parent
         target.mkdir(parents=True, exist_ok=True)
-        if inf:
-            shutil.copyfile(inf, target / inf.name)
-        (target / (name + ".efi")).write_bytes(pe.data)
-        report[name] = {"guid": guid, "size": len(pe.data),
-                        "sha256": hashlib.sha256(pe.data).hexdigest()}
-        print("nio-uefi: %s %s (%d bytes)" % (name, guid, len(pe.data)))
+        inf_src = MU / "Binaries/alioth" / rel
+        if inf_src.is_file():
+            shutil.copyfile(inf_src, target / Path(rel).name)
+        else:
+            print("nio-uefi: warning: INF template missing: %s" % inf_src)
+        for sec in ss:
+            if sec.type not in (0x10, 0x19):
+                continue
+            suffix = ".efi" if sec.type == 0x10 else ".raw"
+            out = target / (Path(rel).stem + suffix)
+            out.write_bytes(sec.data)
+            report[guid] = {"name": info["name"], "inf": rel, "section": sec.type,
+                            "size": len(sec.data), "sha256": hashlib.sha256(sec.data).hexdigest()}
+        if guid not in report:
+            raise SystemExit("nio-uefi: %s has no PE32/RAW section" % info["name"])
 
     out = ROOT / "work/nio-firmware/extracted"
     out.mkdir(parents=True, exist_ok=True)
-    (out / "storage-modules.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+    (out / "nio-modules.json").write_text(json.dumps(report, indent=2, sort_keys=True) + "\n",
+                                          encoding="utf-8")
+    print("nio-uefi: extracted %d GUID-matched modules to Binaries/nio/" % len(report))
 
 
 if __name__ == "__main__":
