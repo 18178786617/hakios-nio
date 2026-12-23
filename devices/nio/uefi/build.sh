@@ -28,8 +28,9 @@ printf 'version: 20016.1.1\n' > "$DEP/extdep_state.yaml"
 ln -sfn "$(command -v nasm)" "$DEP/Linux-x86-64/nasm"
 ln -sfn "$(command -v ndisasm)" "$DEP/Linux-x86-64/ndisasm"
 
-# FD_BASE / FD_SIZE / ENABLE_SECUREBOOT come from NIO's own XBL uefiplat.cfg;
-# the values below are placeholders and must be replaced after that survey.
+# FD_BASE / FD_SIZE / FD_BLOCKS come from NIO's own bootloader.img uefiplat.cfg
+# (UEFI FD at 0x9FC00000, size 0x300000 = 0x300 blocks of 4096 bytes).
 "$PYTHON" "$BUILD" --update -t RELEASE
-"$PYTHON" "$BUILD" TARGET=RELEASE ENABLE_SECUREBOOT=0 DEVICE_MODEL=0
+"$PYTHON" "$BUILD" TARGET=RELEASE ENABLE_SECUREBOOT=0 \
+	FD_BASE=0x9FC00000 FD_SIZE=0x300000 FD_BLOCKS=0x300 DEVICE_MODEL=0
 sha256sum "$MU/Build/nioPkg/RELEASE_CLANGPDB/FV/SILICIUM_UEFI.fd"
