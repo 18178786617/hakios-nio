@@ -294,7 +294,7 @@ Layers: **K** the kernel, **L** the loader, **U** user space (through `sysctl ke
 
 | Argument | Layer | Read by | Configuration | Set by |
 |---|---|---|---|---|
-| `buttons` | K | `hakios.buttons.c`, `hakios.thyme_keys.c` | `CONFIG_BUTTONS` |  |
+| `buttons` | K | `hakios.buttons.c`, `hakios.nio_keys.c`, `hakios.thyme_keys.c` | `CONFIG_BUTTONS` |  |
 | `buttons_steps` | K | `hakios.buttons.c` | `CONFIG_BUTTONS_STEPS` |  |
 | `cdsp` | K | `hakios.thyme_keys.c` | `CONFIG_CDSP` |  |
 | `epoch` | K | `GenericARMPE.cpp`, `hakios.thyme_keys.c` |  | xl (the host's clock) |
@@ -306,7 +306,7 @@ Layers: **K** the kernel, **L** the loader, **U** user space (through `sysctl ke
 | `touch_poll_us` | K | `hakios.goodix.c` | `CONFIG_TOUCH_POLL_US` |  |
 | `touch_rate` | K | `hakios.goodix.c` | `CONFIG_TOUCH_RATE` |  |
 | `touch_spi_hz` | K | `hakios.goodix.c` | `CONFIG_TOUCH_SPI_HZ` |  |
-| `touchscreen` | K | `hakios.buttons.c`, `hakios.goodix.c`, `hakios.thyme_touch.c` | `CONFIG_TOUCHSCREEN` |  |
+| `touchscreen` | K | `hakios.buttons.c`, `hakios.goodix.c`, `hakios.nio_touch.c`, `hakios.thyme_touch.c` | `CONFIG_TOUCHSCREEN` |  |
 | `umi_keys` | K | `hakios.thyme_keys.c` | `CONFIG_UMI_KEYS` |  |
 | `umi_touch` | K | `hakios.thyme_touch.c` | `CONFIG_UMI_TOUCH` |  |
 | `umifts_scan` | K | `hakios.thyme_touch.c` | `CONFIG_UMIFTS_SCAN` |  |

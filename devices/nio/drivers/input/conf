@@ -6,3 +6,8 @@ driver NIO_TOUCH
 	help    Novatek NT36672C on the MOTO Edge S qupv3_se13 SPI host @0xa94000
 	help    (9.6 MHz MODE_0, reset GPIO50, IRQ GPIO24 edge, touchscreen=1),
 	help    with the SE13 lines driven as TLMM GPIOs by hakios.nio_spi.c.
+
+driver NIO_KEYS
+	file    bsd/dev/hakios.nio_keys.c
+	help    PM8150 PON power/volume-down and PM8150 GPIO6 volume-up on nio
+	help    (buttons=1), using the same observer-channel read as thyme.

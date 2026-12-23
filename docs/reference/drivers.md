@@ -23,160 +23,167 @@ Every driver the kernel can be built with. `CONFIG_HAKIOS_<NAME>=y` in a defconf
 
 ## audio
 
-| Driver | Files | Requires | Boot arguments | qemu | redwood | thyme | |
+| Driver | Files | Requires | Boot arguments | nio | qemu | thyme | |
 |---|---|---|---|---|---|---|
-| **`HAKIOS_ADSP`**<br>the audio DSP started and linked (adsp=1, adsp_step=N); the battery's state comes through it too. Needs the DSP's firmware from the phone (fw-audio/) | `hakios.adsp.c` |  | `adsp=`, `adsp_again=`, `adsp_apr_wait=`, `adsp_keep=`, `adsp_listen=`, `adsp_new=`, `adsp_pause=`, `adsp_return=` and 3 more |  | built |  | |
-| **`HAKIOS_SPEAKER`**<br>the two speaker amplifiers on I2C, and their watch of temperature and battery | `hakios.speaker.c` |  | `speaker_probe=` |  | built |  | |
-| **`HAKIOS_SOUND`**<br>the speakers playing (sound=N): what the DSP's services are told, the feeder, and the speakers' guard that limits what the amplifiers get | `hakios.sound.c`<br>`hakios.guard.c` | `HAKIOS_ADSP`, `HAKIOS_SPEAKER` | `sound=`, `sound_below=`, `sound_gain=`, `sound_guard_as=`, `sound_pause=`, `sound_secs=` |  | built |  | |
-| **`HAKIOS_MIC`**<br>the microphones, through the audio DSP (mic=N) | `hakios.mic.c` | `HAKIOS_ADSP`, `HAKIOS_SOUND` | `mic=`, `mic_adc=`, `mic_input=`, `mic_main=`, `mic_secs=`, `mic_tap=`, `mic_test=` |  | built |  | |
+| **`HAKIOS_ADSP`**<br>the audio DSP started and linked (adsp=1, adsp_step=N); the battery's state comes through it too. Needs the DSP's firmware from the phone (fw-audio/) | `hakios.adsp.c` |  | `adsp=`, `adsp_again=`, `adsp_apr_wait=`, `adsp_keep=`, `adsp_listen=`, `adsp_new=`, `adsp_pause=`, `adsp_return=` and 3 more |  |  |  | |
+| **`HAKIOS_SPEAKER`**<br>the two speaker amplifiers on I2C, and their watch of temperature and battery | `hakios.speaker.c` |  | `speaker_probe=` |  |  |  | |
+| **`HAKIOS_SOUND`**<br>the speakers playing (sound=N): what the DSP's services are told, the feeder, and the speakers' guard that limits what the amplifiers get | `hakios.sound.c`<br>`hakios.guard.c` | `HAKIOS_ADSP`, `HAKIOS_SPEAKER` | `sound=`, `sound_below=`, `sound_gain=`, `sound_guard_as=`, `sound_pause=`, `sound_secs=` |  |  |  | |
+| **`HAKIOS_MIC`**<br>the microphones, through the audio DSP (mic=N) | `hakios.mic.c` | `HAKIOS_ADSP`, `HAKIOS_SOUND` | `mic=`, `mic_adc=`, `mic_input=`, `mic_main=`, `mic_secs=`, `mic_tap=`, `mic_test=` |  |  |  | |
 | **`HAKIOS_VIRTIO_SOUND`**<br>QEMU's virtio sound device as the player of /dev/hakios-audio (virtio_sound=1). QEMU only | `hakios.virtio_sound.c` |  | `virtio_sound=` | built | built | built | |
 
 ## bluetooth
 
-| Driver | Files | Requires | Boot arguments | qemu | redwood | thyme | |
+| Driver | Files | Requires | Boot arguments | nio | qemu | thyme | |
 |---|---|---|---|---|---|---|
-| **`HAKIOS_BT`**<br>the Bluetooth half of the WCN6750: step one, a read-only look at its three pins (bt=1) | `hakios.bt.c` |  | `bt=`, `bt_again=` |  | built |  | |
+| **`HAKIOS_BT`**<br>the Bluetooth half of the WCN6750: step one, a read-only look at its three pins (bt=1) | `hakios.bt.c` |  | `bt=`, `bt_again=` |  |  |  | |
 
 ## camera
 
-| Driver | Files | Requires | Boot arguments | qemu | redwood | thyme | |
+| Driver | Files | Requires | Boot arguments | nio | qemu | thyme | |
 |---|---|---|---|---|---|---|
-| **`HAKIOS_CAMERA`**<br>the cameras (cam=N): the sensors on the CCI bus and the ISP's interface. The sensors, their tables (fw-camera/) and the pins are the POCO X5 Pro's | `hakios.camera.c` |  | `cam_after=`, `cam_fake=`, `cam_fake_fps=`, `cam_frames=`, `cam_gain=`, `cam_keep_mb=`, `cam_mode=`, `cam_pattern=` and 4 more |  | built |  | |
-| **`HAKIOS_TORCH`**<br>the flashlight: the flash LED module of the PM8350C (torch=1); it stays off while the battery is too warm | `hakios.torch.c` |  | `torch_max_s=`, `torch_secs=` |  | built |  | |
+| **`HAKIOS_CAMERA`**<br>the cameras (cam=N): the sensors on the CCI bus and the ISP's interface. The sensors, their tables (fw-camera/) and the pins are the POCO X5 Pro's | `hakios.camera.c` |  | `cam_after=`, `cam_fake=`, `cam_fake_fps=`, `cam_frames=`, `cam_gain=`, `cam_keep_mb=`, `cam_mode=`, `cam_pattern=` and 4 more |  |  |  | |
+| **`HAKIOS_TORCH`**<br>the flashlight: the flash LED module of the PM8350C (torch=1); it stays off while the battery is too warm | `hakios.torch.c` |  | `torch_max_s=`, `torch_secs=` |  |  |  | |
 
 ## core
 
-| Driver | Files | Requires | Boot arguments | qemu | redwood | thyme | |
+| Driver | Files | Requires | Boot arguments | nio | qemu | thyme | |
 |---|---|---|---|---|---|---|
-| **`HAKIOS_SOCINFO`**<br>the chip's identity from the firmware's shared memory: kern.hakios.soc_* (socinfo=1). Any Qualcomm SoC that keeps SMEM item 137; where the shared memory is comes from soc_smem= | `hakios.socinfo.c` |  | `soc_smem=`, `soc_smem_size=`, `socinfo=` |  | built |  | |
+| **`HAKIOS_SOCINFO`**<br>the chip's identity from the firmware's shared memory: kern.hakios.soc_* (socinfo=1). Any Qualcomm SoC that keeps SMEM item 137; where the shared memory is comes from soc_smem= | `hakios.socinfo.c` |  | `soc_smem=`, `soc_smem_size=`, `socinfo=` |  |  |  | |
 
 ## gpu
 
-| Driver | Files | Requires | Boot arguments | qemu | redwood | thyme | |
+| Driver | Files | Requires | Boot arguments | nio | qemu | thyme | |
 |---|---|---|---|---|---|---|
-| **`HAKIOS_ADRENO`**<br>the Adreno 642L of the SC7280 woken step by step (adreno=N), and HakiosGPU, the IOKit service Mesa, Metal and the window server draw through (gpu=1, adreno_keep=1; docs/reference/metal.md). Needs the GPU's firmware from the phone (fw-gpu/) | `hakios.adreno.c`<br>`hakios.gpu.cpp` |  | `adreno=`, `adreno_blind=`, `adreno_dirty=`, `adreno_fine=`, `adreno_keep=`, `adreno_only=`, `adreno_pause=`, `adreno_return=` and 10 more |  | built |  | |
+| **`HAKIOS_ADRENO`**<br>the Adreno 642L of the SC7280 woken step by step (adreno=N), and HakiosGPU, the IOKit service Mesa, Metal and the window server draw through (gpu=1, adreno_keep=1; docs/reference/metal.md). Needs the GPU's firmware from the phone (fw-gpu/) | `hakios.adreno.c`<br>`hakios.gpu.cpp` |  | `adreno=`, `adreno_blind=`, `adreno_dirty=`, `adreno_fine=`, `adreno_keep=`, `adreno_only=`, `adreno_pause=`, `adreno_return=` and 10 more |  |  |  | |
 
 ## haptic
 
-| Driver | Files | Requires | Boot arguments | qemu | redwood | thyme | |
+| Driver | Files | Requires | Boot arguments | nio | qemu | thyme | |
 |---|---|---|---|---|---|---|
-| **`HAKIOS_HAPTIC`**<br>the vibration motor: an Awinic AW86927 driving a linear resonant actuator (haptic=N), its waveforms from fw-haptic/ | `hakios.haptic.c` |  | `haptic=`, `haptic_effect=` |  | built |  | |
+| **`HAKIOS_HAPTIC`**<br>the vibration motor: an Awinic AW86927 driving a linear resonant actuator (haptic=N), its waveforms from fw-haptic/ | `hakios.haptic.c` |  | `haptic=`, `haptic_effect=` |  |  |  | |
 
 ## input
 
-| Driver | Files | Requires | Boot arguments | qemu | redwood | thyme | |
+| Driver | Files | Requires | Boot arguments | nio | qemu | thyme | |
 |---|---|---|---|---|---|---|
 | **`HAKIOS_VIRTIO_INPUT`**<br>QEMU's virtio tablet and keyboard as the touch screen and the buttons (virtio_input=1). QEMU only | `hakios.virtio_input.c` |  | `virtio_input=` | built | built | built | |
-| **`HAKIOS_GOODIX`**<br>the touch screen: a Goodix GT9916 ("Berlin-D") or a FocalTech FT3680 on SPI (touchscreen=1). The bus, pins and supplies are the POCO X5 Pro's; another phone with one of these controllers changes those | `hakios.goodix.c` |  | `touch_flip=`, `touch_poll_us=`, `touch_rate=`, `touch_spi_hz=`, `touchscreen=` |  | built |  | |
-| **`HAKIOS_BUTTONS`**<br>the power and volume keys, read from the PMIC through the SPMI arbiter (buttons=1) | `hakios.buttons.c` |  | `buttons=`, `buttons_steps=`, `press_power=`, `press_power_ms=`, `touchscreen=` |  | built |  | |
+| **`HAKIOS_GOODIX`**<br>the touch screen: a Goodix GT9916 ("Berlin-D") or a FocalTech FT3680 on SPI (touchscreen=1). The bus, pins and supplies are the POCO X5 Pro's; another phone with one of these controllers changes those | `hakios.goodix.c` |  | `touch_flip=`, `touch_poll_us=`, `touch_rate=`, `touch_spi_hz=`, `touchscreen=` |  |  |  | |
+| **`HAKIOS_BUTTONS`**<br>the power and volume keys, read from the PMIC through the SPMI arbiter (buttons=1) | `hakios.buttons.c` |  | `buttons=`, `buttons_steps=`, `press_power=`, `press_power_ms=`, `touchscreen=` |  |  |  | |
 
 ## modem
 
-| Driver | Files | Requires | Boot arguments | qemu | redwood | thyme | |
+| Driver | Files | Requires | Boot arguments | nio | qemu | thyme | |
 |---|---|---|---|---|---|---|
-| **`HAKIOS_QMI`**<br>QMI messages over the IPC router: how the Wi-Fi firmware's service and the modem's are spoken to | `hakios.qmi.c` |  |  |  | built |  | |
-| **`HAKIOS_MODEM`**<br>the modem (modem=1): started, its file systems served from the flash, the IPA's data path as en1, the SIM and the network registration. Research; needs fw-modem/ from the phone | `hakios.mpss.c`<br>`hakios.cell.c`<br>`hakios.ipa.c` | `HAKIOS_QMI`, `HAKIOS_UFS` | `modem=`, `modem_again=`, `modem_apn=`, `modem_buffer=`, `modem_data_nobind=`, `modem_data_off=`, `modem_data_wait=`, `modem_dpm_off=` and 45 more |  | built |  | |
+| **`HAKIOS_QMI`**<br>QMI messages over the IPC router: how the Wi-Fi firmware's service and the modem's are spoken to | `hakios.qmi.c` |  |  |  |  |  | |
+| **`HAKIOS_MODEM`**<br>the modem (modem=1): started, its file systems served from the flash, the IPA's data path as en1, the SIM and the network registration. Research; needs fw-modem/ from the phone | `hakios.mpss.c`<br>`hakios.cell.c`<br>`hakios.ipa.c` | `HAKIOS_QMI`, `HAKIOS_UFS` | `modem=`, `modem_again=`, `modem_apn=`, `modem_buffer=`, `modem_data_nobind=`, `modem_data_off=`, `modem_data_wait=`, `modem_dpm_off=` and 45 more |  |  |  | |
 
 ## net
 
-| Driver | Files | Requires | Boot arguments | qemu | redwood | thyme | |
+| Driver | Files | Requires | Boot arguments | nio | qemu | thyme | |
 |---|---|---|---|---|---|---|
 | **`HAKIOS_VIRTIO_NET`**<br>QEMU's virtio network device as the link behind en0 (virtio_net=1). QEMU only | `hakios.virtio_net.c` |  | `virtio_net=` | built | built | built | |
 
 ## power
 
-| Driver | Files | Requires | Boot arguments | qemu | redwood | thyme | |
+| Driver | Files | Requires | Boot arguments | nio | qemu | thyme | |
 |---|---|---|---|---|---|---|
-| **`HAKIOS_BATTERY`**<br>the battery: kern.hakios.battery_*, and HakiosBattery, the IOPMPowerSource Darwin reads the charge from (the state comes from the audio DSP's battery manager, with adsp=1) | `hakios.battery.c`<br>`hakios.battery.cpp` |  | `battery_shared_pa=` |  | built | built | |
-| **`HAKIOS_CPUFREQ`**<br>the clock of the cores the kernel runs on (cpufreq=1), and the memory bus's votes (ddr=) | `hakios.cpufreq.c` |  | `cpufreq=`, `cpuload=`, `ddr=`, `ddr_rest=`, `ddr_vote=`, `membench=` |  | built |  | |
-| **`HAKIOS_THERMAL`**<br>the SoC's temperature sensors (thermal=1): kern.hakios.thermal_*, and the run handed back to the loader when the phone gets too hot (thermal_stop=) | `hakios.thermal.c` |  | `thermal=`, `thermal_log=`, `thermal_poll=`, `thermal_stop=`, `thermal_tm0=`, `thermal_tm1=` |  | built |  | |
-| **`HAKIOS_PMIC`**<br>the blocks of the power-management chips the SPMI arbiter shows, and the PMIC's clock (pmic=1); read only | `hakios.pmic.c` |  | `pmic=`, `pmic_charge=`, `pmic_charger=`, `pmic_fg=`, `pmic_list=`, `pmic_modem_pon=`, `pmic_modem_pon_sid=` |  | built | built | |
-| **`HAKIOS_BATTGUARD`**<br>the run handed back to the loader before the battery is flat (battery_stop=<percent>) | `hakios.battguard.c` |  | `battery_stop=`, `battery_stop_poll=` |  | built | built | |
+| **`HAKIOS_BATTERY`**<br>the battery: kern.hakios.battery_*, and HakiosBattery, the IOPMPowerSource Darwin reads the charge from (the state comes from the audio DSP's battery manager, with adsp=1) | `hakios.battery.c`<br>`hakios.battery.cpp` |  | `battery_shared_pa=` |  |  | built | |
+| **`HAKIOS_CPUFREQ`**<br>the clock of the cores the kernel runs on (cpufreq=1), and the memory bus's votes (ddr=) | `hakios.cpufreq.c` |  | `cpufreq=`, `cpuload=`, `ddr=`, `ddr_rest=`, `ddr_vote=`, `membench=` |  |  |  | |
+| **`HAKIOS_THERMAL`**<br>the SoC's temperature sensors (thermal=1): kern.hakios.thermal_*, and the run handed back to the loader when the phone gets too hot (thermal_stop=) | `hakios.thermal.c` |  | `thermal=`, `thermal_log=`, `thermal_poll=`, `thermal_stop=`, `thermal_tm0=`, `thermal_tm1=` |  |  |  | |
+| **`HAKIOS_PMIC`**<br>the blocks of the power-management chips the SPMI arbiter shows, and the PMIC's clock (pmic=1); read only | `hakios.pmic.c` |  | `pmic=`, `pmic_charge=`, `pmic_charger=`, `pmic_fg=`, `pmic_list=`, `pmic_modem_pon=`, `pmic_modem_pon_sid=` | built |  | built | |
+| **`HAKIOS_BATTGUARD`**<br>the run handed back to the loader before the battery is flat (battery_stop=<percent>) | `hakios.battguard.c` |  | `battery_stop=`, `battery_stop_poll=` | built |  | built | |
 
 ## storage
 
-| Driver | Files | Requires | Boot arguments | qemu | redwood | thyme | |
+| Driver | Files | Requires | Boot arguments | nio | qemu | thyme | |
 |---|---|---|---|---|---|---|
-| **`HAKIOS_UFS`**<br>the phone's UFS flash: a block device for each GPT partition (ufs=1, ufs=2), and the UFS host controller driven from the kernel (ufs_native=). THE ONLY CODE OF THE KERNEL THAT MAY WRITE TO THE PHONE (ufs_write=1, the partition `darwin` only): see tools/provenance.allow | `hakios.ufs.c`<br>`hakios.ufshc.c` |  | `mdm_dump=`, `ufs_bench=`, `ufs_check=`, `ufs_native_bench=`, `ufs_native_buffer=`, `ufs_native_check=`, `ufs_native_hang=`, `ufs_native_leave=` and 5 more |  | built | built | |
+| **`HAKIOS_UFS`**<br>the phone's UFS flash: a block device for each GPT partition (ufs=1, ufs=2), and the UFS host controller driven from the kernel (ufs_native=). THE ONLY CODE OF THE KERNEL THAT MAY WRITE TO THE PHONE (ufs_write=1, the partition `darwin` only): see tools/provenance.allow | `hakios.ufs.c`<br>`hakios.ufshc.c` |  | `mdm_dump=`, `ufs_bench=`, `ufs_check=`, `ufs_native_bench=`, `ufs_native_buffer=`, `ufs_native_check=`, `ufs_native_hang=`, `ufs_native_leave=` and 5 more | built |  | built | |
 | **`HAKIOS_VIRTIO_BLK`**<br>a disk image of the host as /dev/rvblk0 (virtio_blk=1). QEMU only | `hakios.virtio_blk.c` |  | `virtio_blk=` | built | built | built | |
 
 ## wifi
 
-| Driver | Files | Requires | Boot arguments | qemu | redwood | thyme | |
+| Driver | Files | Requires | Boot arguments | nio | qemu | thyme | |
 |---|---|---|---|---|---|---|
-| **`HAKIOS_WIFI`**<br>Wi-Fi of the WCN6750 (wifi=1, wifi_step=N): the DSP that runs the radio's firmware, Linux's ath11k (its object, made by tools/mk-ath11k.sh, is linked in only with this), a station, and the Apple80211 surface Darwin's wifid talks to. Needs fw-wifi/ from the phone | `hakios.wifi.c`<br>`hakios.wlfw.c`<br>`hakios.lx.c`<br>`hakios.sta.c`<br>`hakios.apple80211.c`<br>`hakios.wlan.cpp` | `HAKIOS_QMI` | `wifi=`, `wifi_again=`, `wifi_ask=`, `wifi_cal=`, `wifi_dirty=`, `wifi_file=`, `wifi_fine=`, `wifi_keep=` and 14 more |  | built |  | |
+| **`HAKIOS_WIFI`**<br>Wi-Fi of the WCN6750 (wifi=1, wifi_step=N): the DSP that runs the radio's firmware, Linux's ath11k (its object, made by tools/mk-ath11k.sh, is linked in only with this), a station, and the Apple80211 surface Darwin's wifid talks to. Needs fw-wifi/ from the phone | `hakios.wifi.c`<br>`hakios.wlfw.c`<br>`hakios.lx.c`<br>`hakios.sta.c`<br>`hakios.apple80211.c`<br>`hakios.wlan.cpp` | `HAKIOS_QMI` | `wifi=`, `wifi_again=`, `wifi_ask=`, `wifi_cal=`, `wifi_dirty=`, `wifi_file=`, `wifi_fine=`, `wifi_keep=` and 14 more |  |  |  | |
 
-## audio (devices/thyme)
+## input (devices\nio)
 
-| Driver | Files | Requires | Boot arguments | qemu | redwood | thyme | |
+| Driver | Files | Requires | Boot arguments | nio | qemu | thyme | |
 |---|---|---|---|---|---|---|
-| **`HAKIOS_THYME_AUDIO`**<br>the Xiaomi Mi 10S audio DSP, CS35L41 speaker amplifiers, TDM/MI2S stream, guard and microphone path (adsp=1 sound=4 mic=4). Needs fw-audio/ from the phone. | `hakios.thyme_adsp.c`<br>`hakios.thyme_speaker.c`<br>`hakios.thyme_sound.c`<br>`hakios.thyme_mic.c`<br>`hakios.thyme_guard.c` |  | `adsp=`, `adsp_again=`, `adsp_apr_wait=`, `adsp_keep=`, `adsp_listen=`, `adsp_new=`, `adsp_pause=`, `adsp_return=` and 32 more | built | built | built | |
+| **`HAKIOS_NIO_TOUCH`**<br>Novatek NT36672C on the MOTO Edge S qupv3_se13 SPI host @0xa94000 (9.6 MHz MODE_0, reset GPIO50, IRQ GPIO24 edge, touchscreen=1), with the SE13 lines driven as TLMM GPIOs by hakios.nio_spi.c. | `hakios.nio_touch.c`<br>`hakios.nio_spi.c` |  | `touchscreen=` | built | built | built | |
+| **`HAKIOS_NIO_KEYS`**<br>PM8150 PON power/volume-down and PM8150 GPIO6 volume-up on nio (buttons=1), using the same observer-channel read as thyme. | `hakios.nio_keys.c` |  | `buttons=` | built | built | built | |
 
-## bluetooth (devices/thyme)
+## audio (devices\thyme)
 
-| Driver | Files | Requires | Boot arguments | qemu | redwood | thyme | |
+| Driver | Files | Requires | Boot arguments | nio | qemu | thyme | |
 |---|---|---|---|---|---|---|
-| **`HAKIOS_THYME_BT`**<br>QCA6390 over QUP6 UART, volatile HCI firmware/NVM bootstrap, the H4 kernel-control transport and its Bluetooth IOService (bt=1). Needs htbtfw20.tlv and htnv20.bin under fw/qca6390-bt/. | `hakios.thyme_bluetooth.c`<br>`hakios.thyme_bluetooth.cpp` |  | `bt=`, `bt_baud=`, `umi_bt=`, `umi_bt_probe=` | built | built | built | |
+| **`HAKIOS_THYME_AUDIO`**<br>the Xiaomi Mi 10S audio DSP, CS35L41 speaker amplifiers, TDM/MI2S stream, guard and microphone path (adsp=1 sound=4 mic=4). Needs fw-audio/ from the phone. | `hakios.thyme_adsp.c`<br>`hakios.thyme_speaker.c`<br>`hakios.thyme_sound.c`<br>`hakios.thyme_mic.c`<br>`hakios.thyme_guard.c` |  | `adsp=`, `adsp_again=`, `adsp_apr_wait=`, `adsp_keep=`, `adsp_listen=`, `adsp_new=`, `adsp_pause=`, `adsp_return=` and 32 more |  | built | built | |
 
-## camera (devices/thyme)
+## bluetooth (devices\thyme)
 
-| Driver | Files | Requires | Boot arguments | qemu | redwood | thyme | |
+| Driver | Files | Requires | Boot arguments | nio | qemu | thyme | |
 |---|---|---|---|---|---|---|
-| **`HAKIOS_THYME_CAMERA`**<br>the Xiaomi Mi 10S S5KHMX sensor, PM8150L rails, CCI/MCLK, Kona CamCC and IFE-lite/CSID-lite diagnostics (cam=1..4,6). | `hakios.thyme_camera.c`<br>`hakios.thyme_umi_camera.c`<br>`hakios.thyme_camera_dma.c` |  | `cam_after=`, `cam_dump=`, `cam_fake=`, `cam_fake_fps=`, `cam_focus=`, `cam_frame_lines=`, `cam_frame_min=`, `cam_frames=` and 15 more | built | built | built | |
-| **`HAKIOS_THYME_TORCH`**<br>the Xiaomi Mi 10S PM8150L flash LED module, channel 0 only (torch=1 read, torch=2 bounded pulse, torch=3 /dev/hakios-torch). | `hakios.thyme_torch.c` |  | `torch_max_s=`, `torch_secs=` | built | built | built | |
+| **`HAKIOS_THYME_BT`**<br>QCA6390 over QUP6 UART, volatile HCI firmware/NVM bootstrap, the H4 kernel-control transport and its Bluetooth IOService (bt=1). Needs htbtfw20.tlv and htnv20.bin under fw/qca6390-bt/. | `hakios.thyme_bluetooth.c`<br>`hakios.thyme_bluetooth.cpp` |  | `bt=`, `bt_baud=`, `umi_bt=`, `umi_bt_probe=` |  | built | built | |
 
-## display (devices/thyme)
+## camera (devices\thyme)
 
-| Driver | Files | Requires | Boot arguments | qemu | redwood | thyme | |
+| Driver | Files | Requires | Boot arguments | nio | qemu | thyme | |
 |---|---|---|---|---|---|---|
-| **`HAKIOS_THYME_DISPLAY`**<br>the Xiaomi Mi 10S command-mode DSI panel's DCS 0x51 backlight and the kern.hakios.brightness sysctl used by backboardd. | `hakios.thyme_display.c` |  | `fb_hz=`, `fb_te_sync=`, `panel_dsi_probe=`, `panel_rate_gpio=`, `panel_seq=`, `panel_te_dcs=`, `panel_te_probe=`, `panel_te_rate=` | built | built | built | |
+| **`HAKIOS_THYME_CAMERA`**<br>the Xiaomi Mi 10S S5KHMX sensor, PM8150L rails, CCI/MCLK, Kona CamCC and IFE-lite/CSID-lite diagnostics (cam=1..4,6). | `hakios.thyme_camera.c`<br>`hakios.thyme_umi_camera.c`<br>`hakios.thyme_camera_dma.c` |  | `cam_after=`, `cam_dump=`, `cam_fake=`, `cam_fake_fps=`, `cam_focus=`, `cam_frame_lines=`, `cam_frame_min=`, `cam_frames=` and 15 more |  | built | built | |
+| **`HAKIOS_THYME_TORCH`**<br>the Xiaomi Mi 10S PM8150L flash LED module, channel 0 only (torch=1 read, torch=2 bounded pulse, torch=3 /dev/hakios-torch). | `hakios.thyme_torch.c` |  | `torch_max_s=`, `torch_secs=` |  | built | built | |
 
-## gpu (devices/thyme)
+## display (devices\thyme)
 
-| Driver | Files | Requires | Boot arguments | qemu | redwood | thyme | |
+| Driver | Files | Requires | Boot arguments | nio | qemu | thyme | |
 |---|---|---|---|---|---|---|
-| **`HAKIOS_THYME_ADRENO`**<br>the XIAOMI Mi 10S Adreno 650, zap shader and GMU path, and the HakiosGPU service Mesa and the window server draw through (gpu=1). Needs a650 firmware from fw-gpu/. | `hakios.thyme_adreno.c`<br>`hakios.thyme_gpu.cpp` |  | `adreno=`, `adreno_blind=`, `adreno_dirty=`, `adreno_fine=`, `adreno_keep=`, `adreno_only=`, `adreno_pause=`, `adreno_return=` and 12 more | built | built | built | |
+| **`HAKIOS_THYME_DISPLAY`**<br>the Xiaomi Mi 10S command-mode DSI panel's DCS 0x51 backlight and the kern.hakios.brightness sysctl used by backboardd. | `hakios.thyme_display.c` |  | `fb_hz=`, `fb_te_sync=`, `panel_dsi_probe=`, `panel_rate_gpio=`, `panel_seq=`, `panel_te_dcs=`, `panel_te_probe=`, `panel_te_rate=` |  | built | built | |
 
-## haptic (devices/thyme)
+## gpu (devices\thyme)
 
-| Driver | Files | Requires | Boot arguments | qemu | redwood | thyme | |
+| Driver | Files | Requires | Boot arguments | nio | qemu | thyme | |
 |---|---|---|---|---|---|---|
-| **`HAKIOS_THYME_HAPTIC`**<br>the Xiaomi Mi 10S AW8697 motor, Android waveforms and /dev/hakios-haptic actuator service (haptic=1..5, umi_haptic=1..5). | `hakios.thyme_haptic.c` |  | `haptic=`, `haptic_effect=`, `haptic_f0_probe=`, `haptic_f0_trace=`, `haptic_gain=`, `umi_haptic=` | built | built | built | |
+| **`HAKIOS_THYME_ADRENO`**<br>the XIAOMI Mi 10S Adreno 650, zap shader and GMU path, and the HakiosGPU service Mesa and the window server draw through (gpu=1). Needs a650 firmware from fw-gpu/. | `hakios.thyme_adreno.c`<br>`hakios.thyme_gpu.cpp` |  | `adreno=`, `adreno_blind=`, `adreno_dirty=`, `adreno_fine=`, `adreno_keep=`, `adreno_only=`, `adreno_pause=`, `adreno_return=` and 12 more |  | built | built | |
 
-## input (devices/thyme)
+## haptic (devices\thyme)
 
-| Driver | Files | Requires | Boot arguments | qemu | redwood | thyme | |
+| Driver | Files | Requires | Boot arguments | nio | qemu | thyme | |
 |---|---|---|---|---|---|---|
-| **`HAKIOS_THYME_INPUT`**<br>ST FTS521 over the THYME I2C GPIOs and PM8150 power/volume keys (touchscreen=1, buttons=1). This replaces GOODIX and BUTTONS on THYME. | `hakios.thyme_touch.c`<br>`hakios.thyme_touch_boost.c`<br>`hakios.thyme_rpmh.c`<br>`hakios.thyme_keys.c` |  | `buttons=`, `cdsp=`, `epoch=`, `press_power=`, `press_power_gap=`, `press_power_ms=`, `touchscreen=`, `umi_keys=` and 3 more | built | built | built | |
+| **`HAKIOS_THYME_HAPTIC`**<br>the Xiaomi Mi 10S AW8697 motor, Android waveforms and /dev/hakios-haptic actuator service (haptic=1..5, umi_haptic=1..5). | `hakios.thyme_haptic.c` |  | `haptic=`, `haptic_effect=`, `haptic_f0_probe=`, `haptic_f0_trace=`, `haptic_gain=`, `umi_haptic=` |  | built | built | |
 
-## modem (devices/thyme)
+## input (devices\thyme)
 
-| Driver | Files | Requires | Boot arguments | qemu | redwood | thyme | |
+| Driver | Files | Requires | Boot arguments | nio | qemu | thyme | |
 |---|---|---|---|---|---|---|
-| **`HAKIOS_THYME_MODEM_PCIE`**<br>the Mi 10S's modem on PCIe2 (0002:01:00.0): its GCC clocks and GDSC, the PHY's own sequence from the phone's DTB, link training, MHI/QRTR/IP_HW0 and the AppleBaseband CommCenter bridge (pcie2_mhi=2). | `hakios.thyme_pcie2.c`<br>`hakios.thyme_baseband.cpp` |  | `_pcie2_call=`, `_pcie2_calltype=`, `pcie2_addr=`, `pcie2_bhi=`, `pcie2_bhi_bad=`, `pcie2_cardsub=`, `pcie2_dsds_probe=`, `pcie2_eetrace=` and 31 more | built | built | built | |
+| **`HAKIOS_THYME_INPUT`**<br>ST FTS521 over the THYME I2C GPIOs and PM8150 power/volume keys (touchscreen=1, buttons=1). This replaces GOODIX and BUTTONS on THYME. | `hakios.thyme_touch.c`<br>`hakios.thyme_touch_boost.c`<br>`hakios.thyme_rpmh.c`<br>`hakios.thyme_keys.c` |  | `buttons=`, `cdsp=`, `epoch=`, `press_power=`, `press_power_gap=`, `press_power_ms=`, `touchscreen=`, `umi_keys=` and 3 more |  | built | built | |
 
-## power (devices/thyme)
+## modem (devices\thyme)
 
-| Driver | Files | Requires | Boot arguments | qemu | redwood | thyme | |
+| Driver | Files | Requires | Boot arguments | nio | qemu | thyme | |
 |---|---|---|---|---|---|---|
-| **`HAKIOS_THYME_POWER`**<br>THYME board address overrides, EPSS/RPMh CPU frequency control and TSENS thermal governors (cpufreq=1, thermal=1). | `hakios.thyme_board.c`<br>`hakios.thyme_cpufreq.c`<br>`hakios.thyme_thermal.c` |  | `cpufreq=`, `cpufreq_dvfs=`, `cpufreq_startup=`, `cpuload=`, `ddr=`, `ddr_rest=`, `ddr_vote=`, `membench=` and 5 more | built | built | built | |
+| **`HAKIOS_THYME_MODEM_PCIE`**<br>the Mi 10S's modem on PCIe2 (0002:01:00.0): its GCC clocks and GDSC, the PHY's own sequence from the phone's DTB, link training, MHI/QRTR/IP_HW0 and the AppleBaseband CommCenter bridge (pcie2_mhi=2). | `hakios.thyme_pcie2.c`<br>`hakios.thyme_baseband.cpp` |  | `_pcie2_call=`, `_pcie2_calltype=`, `pcie2_addr=`, `pcie2_bhi=`, `pcie2_bhi_bad=`, `pcie2_cardsub=`, `pcie2_dsds_probe=`, `pcie2_eetrace=` and 31 more |  | built | built | |
 
-## sensor (devices/thyme)
+## power (devices\thyme)
 
-| Driver | Files | Requires | Boot arguments | qemu | redwood | thyme | |
+| Driver | Files | Requires | Boot arguments | nio | qemu | thyme | |
 |---|---|---|---|---|---|---|
-| **`HAKIOS_THYME_SLPI`**<br>the Xiaomi Mi 10S SLPI sensor core: its signed firmware from fw-slpi/, TrustZone startup, GLINK and the QRTR services (slpi=1, slpi_step=N). The SNS sensor protocol is the layer above it. | `hakios.thyme_slpi.c`<br>`hakios.thyme_slpi_dma.cpp` |  | `battmgr=`, `diag_mask=`, `fastrpc_assign=`, `fastrpc_attach0=`, `fastrpc_attach_client=`, `fastrpc_attach_delay=`, `fastrpc_attach_late=`, `fastrpc_attach_mid=` and 67 more | built | built | built | |
+| **`HAKIOS_THYME_POWER`**<br>THYME board address overrides, EPSS/RPMh CPU frequency control and TSENS thermal governors (cpufreq=1, thermal=1). | `hakios.thyme_board.c`<br>`hakios.thyme_cpufreq.c`<br>`hakios.thyme_thermal.c` |  | `cpufreq=`, `cpufreq_dvfs=`, `cpufreq_startup=`, `cpuload=`, `ddr=`, `ddr_rest=`, `ddr_vote=`, `membench=` and 5 more |  | built | built | |
 
-## usb (devices/thyme)
+## sensor (devices\thyme)
 
-| Driver | Files | Requires | Boot arguments | qemu | redwood | thyme | |
+| Driver | Files | Requires | Boot arguments | nio | qemu | thyme | |
 |---|---|---|---|---|---|---|
-| **`HAKIOS_THYME_USB`**<br>RAM Boot USB 2.0 device-mode probe with bulk loopback and a user-space Lockdown channel (usb_gadget=1 or 2 with an explicit EFI USB handoff). | `hakios.thyme_usb.c`<br>`hakios.thyme_usbmux.c` |  | `usb_gadget=` | built | built | built | |
+| **`HAKIOS_THYME_SLPI`**<br>the Xiaomi Mi 10S SLPI sensor core: its signed firmware from fw-slpi/, TrustZone startup, GLINK and the QRTR services (slpi=1, slpi_step=N). The SNS sensor protocol is the layer above it. | `hakios.thyme_slpi.c`<br>`hakios.thyme_slpi_dma.cpp` |  | `battmgr=`, `diag_mask=`, `fastrpc_assign=`, `fastrpc_attach0=`, `fastrpc_attach_client=`, `fastrpc_attach_delay=`, `fastrpc_attach_late=`, `fastrpc_attach_mid=` and 67 more |  | built | built | |
 
-## wifi (devices/thyme)
+## usb (devices\thyme)
 
-| Driver | Files | Requires | Boot arguments | qemu | redwood | thyme | |
+| Driver | Files | Requires | Boot arguments | nio | qemu | thyme | |
 |---|---|---|---|---|---|---|
-| **`HAKIOS_THYME_WIFI`**<br>QCA6390 PCIe/MHI, QMI/WLFW, station and Apple80211 surface (wifi=1). Needs QCA6390 firmware from fw-wifi/. | `hakios.thyme_wifi.c`<br>`hakios.thyme_wlfw.c`<br>`hakios.thyme_lx.c`<br>`hakios.thyme_apple80211.c`<br>`hakios.thyme_qmi.c`<br>`hakios.thyme_qca6390.c`<br>`hakios.thyme_mhi.c`<br>`hakios.thyme_pcie.c`<br>`hakios.thyme_sta.c`<br>`hakios.thyme_wlan.cpp` |  | `umi_wifi_return=`, `umi_wifi_step=`, `wifi=`, `wifi_again=`, `wifi_ask=`, `wifi_cal=`, `wifi_dirty=`, `wifi_file=` and 16 more | built | built | built | |
+| **`HAKIOS_THYME_USB`**<br>RAM Boot USB 2.0 device-mode probe with bulk loopback and a user-space Lockdown channel (usb_gadget=1 or 2 with an explicit EFI USB handoff). | `hakios.thyme_usb.c`<br>`hakios.thyme_usbmux.c` |  | `usb_gadget=` |  | built | built | |
+
+## wifi (devices\thyme)
+
+| Driver | Files | Requires | Boot arguments | nio | qemu | thyme | |
+|---|---|---|---|---|---|---|
+| **`HAKIOS_THYME_WIFI`**<br>QCA6390 PCIe/MHI, QMI/WLFW, station and Apple80211 surface (wifi=1). Needs QCA6390 firmware from fw-wifi/. | `hakios.thyme_wifi.c`<br>`hakios.thyme_wlfw.c`<br>`hakios.thyme_lx.c`<br>`hakios.thyme_apple80211.c`<br>`hakios.thyme_qmi.c`<br>`hakios.thyme_qca6390.c`<br>`hakios.thyme_mhi.c`<br>`hakios.thyme_pcie.c`<br>`hakios.thyme_sta.c`<br>`hakios.thyme_wlan.cpp` |  | `umi_wifi_return=`, `umi_wifi_step=`, `wifi=`, `wifi_again=`, `wifi_ask=`, `wifi_cal=`, `wifi_dirty=`, `wifi_file=` and 16 more |  | built | built | |
 
 The columns on the right are the devices' defconfigs: "built" means that defconfig builds the driver in.

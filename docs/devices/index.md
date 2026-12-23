@@ -7,8 +7,8 @@ Every device with a repository, and how far each part of it works. A device of y
 
 | Device | SoC | display | touch | buttons | cpu | gpu | storage | audio | battery | haptic | camera | torch | wifi | bluetooth | cellular | network | thermal | usb | sensors |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| [MOTO Edge S (XT2125-4)](nio.md) | `sm8250` | partly | partly | partly | partly | partly | partly | no | partly | no | no | no | no | no | no | no | partly | no | no |
 | [QEMU virt (aarch64)](qemu.md) | `none` | yes | yes | yes |  | no | yes | yes |  |  |  |  |  |  |  | yes |  |  |  |
-| [POCO X5 Pro 5G](redwood.md) | `sc7280` | yes | yes | yes | yes | yes | yes | yes | partly | yes | yes | partly | yes | no | partly |  | partly |  |  |
 | [Xiaomi Mi 10S](thyme.md) | `sm8250` | partly | partly | partly | yes | yes | partly | partly | partly | partly | partly | yes | yes | partly | no | partly | yes | partly | no |
 
 An empty cell is a part nobody has looked at on that device yet.
@@ -17,5 +17,4 @@ An empty cell is a part nobody has looked at on that device yet.
 
 | SoC | What | |
 |---|---|---|
-| `sc7280` | Qualcomm SC7280 family (SM7325 "Snapdragon 778G", QCM6490; "yupik", "kodiak") | carried by redwood (`devices/redwood/soc/`) |
-| `sm8250` | Qualcomm SM8250 (Snapdragon 865/870) | carried by thyme (`devices/thyme/soc/`) |
+| `sm8250` | Qualcomm SM8250 (Snapdragon 865/870) | carried by nio, thyme (`devices/nio/soc/`) |

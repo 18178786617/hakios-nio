@@ -45,7 +45,7 @@ void hakios_goodix_init(void) {}
 void umi_bluetooth_init(void) {}
 #endif
 
-#if !defined(HAKIOS_BUTTONS) && !defined(HAKIOS_THYME_INPUT)
+#if !defined(HAKIOS_BUTTONS) && !defined(HAKIOS_THYME_INPUT) && !defined(HAKIOS_NIO_KEYS)
 void hakios_buttons_init(void) {}
 #endif
 

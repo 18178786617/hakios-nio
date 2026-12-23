@@ -64,7 +64,7 @@ BATTMGR	arg	battmgr	Audio and battery	k	hakios.adsp.c,hakios.thyme_adsp.c,hakios
 BT	arg	bt	Bluetooth	k	hakios.bt.c,hakios.thyme_bluetooth.c	start the Bluetooth controller path selected by the build
 BT_AGAIN	arg	bt_again	User space	k	hakios.bt.c	the second look this many seconds later (0: no second look; 30)
 BT_BAUD	arg	bt_baud	Bluetooth	k	hakios.thyme_bluetooth.c	
-BUTTONS	arg	buttons	Touch and buttons	k	hakios.buttons.c,hakios.thyme_keys.c	
+BUTTONS	arg	buttons	Touch and buttons	k	hakios.buttons.c,hakios.nio_keys.c,hakios.thyme_keys.c	
 BUTTONS_STEPS	arg	buttons_steps	Touch and buttons	k	hakios.buttons.c	
 CA_METALLIB	arg	ca_metallib	User space	u	inject.c	
 CA_PROF	arg	ca_prof	User space	u	HakiosMetalCA.m	

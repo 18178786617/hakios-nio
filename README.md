@@ -46,8 +46,11 @@
   与 TLMM GPIO bit-bang 传输后端（SE13 GPIO36/37/38/39，MODE_0，双 TLMM 基址探测
   `0x0f100000` / `0x0f500000`，reset GPIO50 / IRQ GPIO24），`touchscreen=1` 门控；
   中断后端待接，当前用 10 ms 轮询。
-- `drivers/core/hakios.stubs.c`：一行条件扩展 `&& !defined(HAKIOS_NIO_TOUCH)`，使 NIO 触摸驱动
-  接入公共 input core 的 `hakios_goodix_init()` hook。
+- `devices/nio/drivers/input/hakios.nio_keys.c`：按 HakiOS 10S 的 PM8150 观察者通道读取方式实现
+  电源/音量键（PON.0 电源、GPIO6.0 音量加、PON.1 音量减），`buttons=1` 门控；GPIO14 助手键待接。
+- `devices/nio/ram.args`：与 `nio_defconfig` 对齐的 RAM 启动参数。
+- `drivers/core/hakios.stubs.c`：两处条件扩展（`!defined(HAKIOS_NIO_TOUCH)` /
+  `!defined(HAKIOS_NIO_KEYS)`），使 NIO 驱动接入公共 input core 的 hook。
 - `Makefile` 默认 `DEVICE ?= nio`，`devices/manifest.conf` 注册 `device nio`。
 
 ## 4. 静态门禁
